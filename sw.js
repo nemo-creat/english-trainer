@@ -1,6 +1,6 @@
 'use strict';
 // Офлайн-кэш. cards.json — сначала сеть (чтобы новые карточки появлялись сразу), остальное — из кэша с фоновым обновлением.
-const CACHE = 'english-trainer-v2';
+const CACHE = 'english-trainer-v3';
 const SHELL = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('english-trainer-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -41,13 +41,13 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.open(CACHE).then(c => c.match(req)))
     );
     return;
   }
 
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true })).then((cached) => {
       const network = fetch(req)
         .then((res) => {
           if (res.ok) {

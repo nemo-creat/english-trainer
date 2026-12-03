@@ -64,7 +64,7 @@ C(2, "Do you ___ the app every day?", ["use", "uses", "using", "used"], "use", "
 C(3, "Right now I ___ on the dictionary.", ["am working", "work", "working", "works"], "am working",
   "right now = прямо сейчас: am + working.")
 C(3, "She ___ breakfast right now.", ["is cooking", "cooks", "cooking", "cook"], "is cooking", "she → is; прямо сейчас → -ing.")
-C(3, "Какое предложение верное?", ["I use it every day.", "I'm use it every day.", "I using it every day.", "I'm using it every day."],
+C(3, "Как сказать о постоянной привычке?", ["I use it every day.", "I'm use it every day.", "I using it every day.", "I'm using it every day."],
   "I use it every day.", "every day = привычка. I'm + простой глагол всегда ошибка. Ошибка из занятия: «I'm use this every day».", mine=True)
 C(3, "Какое предложение верное?", ["I'm working today.", "I working today.", "I am work today.", "I'm work today."],
   "I'm working today.", "Перед -ing нужен am / I'm. Ошибка из занятия: «I working today».", mine=True)
@@ -76,8 +76,7 @@ B(3, "Сейчас я работаю над словарём.", "Right now I'm w
   "I'm + working; над = on; словарь один → a dictionary.")
 T(3, "Я сейчас делаю словарь.", "I'm making a dictionary now",
   ["I am making a dictionary now", "I'm making a dictionary right now", "I am making a dictionary right now",
-   "Now I'm making a dictionary", "Right now I'm making a dictionary", "Now I am making a dictionary", "Right now I am making a dictionary",
-   "I'm making an English dictionary", "I am making an English dictionary"],
+   "Now I'm making a dictionary", "Right now I'm making a dictionary", "Now I am making a dictionary", "Right now I am making a dictionary"],
   "Прямо сейчас: am + making; словарь один: a dictionary.")
 
 # ---------------- 4. Past Simple ----------------
@@ -109,7 +108,7 @@ T(5, "Я проверю продажи завтра.", "I will check sales tomor
 
 # ---------------- 6. Вопросы ----------------
 C(6, "___ you use the app every day?", ["Do", "Does", "Are", "Is"], "Do", "I / you / we / they: Do.")
-C(6, "___ she work at 1 p.m.?", ["Does", "Do", "Is", "Did"], "Does", "he / she / it: Does.")
+C(6, "___ she usually work at 1 p.m.?", ["Does", "Do", "Is", "Did"], "Does", "he / she / it: Does.")
 C(6, "Does it ___ profit?", ["show", "shows", "showing", "showed"], "show",
   "-s «переехало» в does, глагол без -s. Ошибка-ловушка из учебника.", mine=False)
 C(6, "___ you fix the bug yesterday?", ["Did", "Do", "Does", "Are"], "Did", "Прошлое: Did + глагол без -ed.")
@@ -117,7 +116,7 @@ C(6, "Did you ___ it?", ["fix", "fixed", "fixes", "fixing"], "fix", "После 
 C(6, "___ the program beautiful?", ["Is", "Does", "Do", "Are"], "Is", "С глаголом «быть» меняем порядок: Is + предмет + ...?")
 B(6, "Ты пользуешься этим каждый день?", "Do you use it every day", ["uses", "does"], "Do + you + глагол без -s.")
 B(6, "Что ты делаешь утром?", "What do you do in the morning", ["does", "doing"], "Вопросительное слово + do + кто + глагол.")
-T(6, "Почему ты работаешь?", "Why do you work", ["Why do you work today", "Why do you work?"],
+T(6, "Почему ты работаешь?", "Why do you work", ["Why do you work?"],
   "Why + do + you + глагол.")
 
 # ---------------- 7. Отрицание ----------------
@@ -125,7 +124,7 @@ C(7, "I ___ know.", ["don't", "doesn't", "am not", "not"], "don't", "I don't kno
 C(7, "She ___ use the app.", ["doesn't", "don't", "isn't", "not"], "doesn't", "he / she / it: doesn't + глагол без -s.")
 C(7, "I ___ fix the bug yesterday.", ["didn't", "don't", "doesn't", "wasn't"], "didn't", "Прошлое: didn't + глагол без -ed.")
 C(7, "The software ___ beautiful.", ["isn't", "doesn't", "don't", "not"], "isn't", "С глаголом «быть»: is + not = isn't.")
-C(7, "I ___ work tomorrow.", ["won't", "don't", "didn't", "am not"], "won't", "Будущее отрицание: will not = won't.")
+C(7, "I ___ work tomorrow. (отрицание с will)", ["won't", "don't", "didn't", "am not"], "won't", "Будущее отрицание: will not = won't.")
 T(7, "Я не знаю.", "I don't know", ["I do not know", "I don't know."], "don't + know.", mine=True)
 
 # ---------------- 8. Артикли ----------------
@@ -201,7 +200,7 @@ for d in D:
         assert 2 <= len(d["options"]) <= 4
     if d["type"] == "build":
         assert len(d["answer"].split()) >= 3, d["id"]
-json.dump({"version": 1, "updated": "2026-11-14", "chapters": {str(k): v for k, v in chapters.items()}, "drills": D},
+json.dump({"version": 1, "updated": "2026-12-03", "chapters": {str(k): v for k, v in chapters.items()}, "drills": D},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 from collections import Counter
 print(len(D), "упражнений", dict(Counter(d["ch"] for d in D)), dict(Counter(d["type"] for d in D)))

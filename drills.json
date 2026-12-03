@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-14",
+ "updated": "2026-12-03",
  "chapters": {
   "1": "Предложение и глагол",
   "2": "Present Simple",
@@ -334,7 +334,7 @@
    "id": "d03-03",
    "ch": 3,
    "type": "choice",
-   "q": "Какое предложение верное?",
+   "q": "Как сказать о постоянной привычке?",
    "options": [
     "I use it every day.",
     "I'm use it every day.",
@@ -437,9 +437,7 @@
     "Now I'm making a dictionary",
     "Right now I'm making a dictionary",
     "Now I am making a dictionary",
-    "Right now I am making a dictionary",
-    "I'm making an English dictionary",
-    "I am making an English dictionary"
+    "Right now I am making a dictionary"
    ],
    "why": "Прямо сейчас: am + making; словарь один: a dictionary.",
    "mine": false,
@@ -694,7 +692,7 @@
    "id": "d06-02",
    "ch": 6,
    "type": "choice",
-   "q": "___ she work at 1 p.m.?",
+   "q": "___ she usually work at 1 p.m.?",
    "options": [
     "Does",
     "Do",
@@ -805,7 +803,6 @@
    "ru": "Почему ты работаешь?",
    "answer": "Why do you work",
    "alts": [
-    "Why do you work today",
     "Why do you work?"
    ],
    "why": "Why + do + you + глагол.",
@@ -880,7 +877,7 @@
    "id": "d07-05",
    "ch": 7,
    "type": "choice",
-   "q": "I ___ work tomorrow.",
+   "q": "I ___ work tomorrow. (отрицание с will)",
    "options": [
     "won't",
     "don't",
