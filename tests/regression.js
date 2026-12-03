@@ -227,3 +227,13 @@ assert.ok(p.COACH_TOPICS.quantifiers.tasks.length>=12);
 assert.ok(p.vocabSearch(ref,'most of them').some(x=>x.score===0));
 for(const id of ["d10-10","d10-11","d10-12","d10-13","d10-14","d10-15","d10-16","d10-17","d10-18","d10-19","d10-20","d10-21","d10-22","d10-23","d10-24"])assert.equal(p.coachTopic({d:drills.find(d=>d.id===id)},[]),'quantifiers');
 console.log('Quantifier-specific feedback, alternatives, and exercises passed');
+
+const silent=p.silentTiles('What do you do when sales go down?',()=>0);
+assert.equal(silent.tiles.length,8);assert.equal(silent.tiles.filter(w=>w==='do').length,2);
+assert.equal(silent.byLetters,false);
+for(const w of 'What do you do when sales go down?'.split(' '))silent.picked.push(silent.tiles.findIndex((x,i)=>x===w&&!silent.picked.includes(i)));
+assert.equal(p.silentAnswer(silent),'What do you do when sales go down?');
+assert.equal(p.checkText(p.silentAnswer(silent),['What do you do when sales go down?'],false),'ok');
+assert.equal(p.silentTiles('apple',()=>0).byLetters,true);
+assert.equal(p.silentTiles('I',()=>0).byLetters,false);
+console.log('Quiet recall tiles and duplicate tokens passed');

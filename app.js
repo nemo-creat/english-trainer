@@ -343,6 +343,11 @@
     return out;
   }
 
+  function silentTiles(text,rng){
+    var clean=String(text||'').trim(),byLetters=/^[a-z]+$/i.test(clean)&&clean.length>1&&clean.length<=18;
+    return {tiles:makeTiles(clean,[],byLetters,rng),picked:[],byLetters:byLetters};
+  }
+  function silentAnswer(ex){return ex.picked.map(function(i){return ex.tiles[i];}).join(ex.byLetters?'':' ');}
   function checkBuild(tokens, answer, byLetters) {
     var joined = tokens.join(byLetters ? '' : ' ');
     return checkText(joined, [answer], false) === 'ok';
@@ -904,7 +909,7 @@
   }
 
   var pure = {
-    shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
+    shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,silentTiles:silentTiles,silentAnswer:silentAnswer,
     sentenceTasks: sentenceTasks, extendedSentenceTasks:extendedSentenceTasks, selectSentenceTasks: selectSentenceTasks,
     markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,COACH_TOPICS:COACH_TOPICS,coachTopic:coachTopic,coachExercise:coachExercise,scheduleCoach:scheduleCoach,dueCoach:dueCoach,markCoach:markCoach,lookupWord:lookupWord,ratingDays:ratingDays,intervalLabel:intervalLabel,resultProgress:resultProgress,COACH_COMPARE:COACH_COMPARE,
     checkBuild: checkBuild, chapterStats: chapterStats,
@@ -922,7 +927,7 @@
   var cards = [], baseCards=[], referenceCards=[], lexData=null, lexCards=[];
   var meta = {};
   var state = normalizeState(loadJSON(LS.progress, null));
-  var settings = Object.assign({ newPerDay: 10, rate: 0.9, packs: {} }, loadJSON(LS.settings, {}));
+  var settings = Object.assign({ newPerDay: 10, rate: 0.9, packs: {}, quiet:false }, loadJSON(LS.settings, {}));
   if (!settings.packs || typeof settings.packs !== 'object') settings.packs = {};
   function isOn(c) { return c.personal||focused(state,c.id)||packOn(c, settings.packs); }
   var view = 'home';
@@ -1047,9 +1052,10 @@
       '" aria-label="' + (slow ? 'Медленно' : 'Озвучить') + '">' + (slow ? '🐢' : '🔊') + '</button>';
   }
   function micBtn(target) {
-    if (!SR) return '';
-    return '<button class="btn small ghost" data-act="say" data-text="' + esc(target) + '">🎤 Повтори вслух</button>' +
-      '<div id="say-result" class="small muted"></div>';
+    var h='<div class="rehearsal"><div class="coach-kicker">ЗАКРЕПИ ФРАЗУ</div>';
+    if(SR&&!settings.quiet)h+='<button class="btn small ghost" data-act="say" data-text="'+esc(target)+'">🎤 Повтори вслух</button><div id="say-result" class="small muted"></div>';
+    h+='<p class="small muted">'+(settings.quiet?'Тихий режим: без микрофона и автоматической озвучки.':'Неудобно говорить? Выбери другой способ.')+'</p><div class="row"><button class="btn small ghost" data-act="silent-build">Собрать из слов</button><button class="btn small ghost" data-act="silent-type">Написать самому</button></div></div>';
+    return h;
   }
   function stageDots(stage) {
     var s = '';
@@ -1202,6 +1208,7 @@
     var rows=routeRows(), done=rows.filter(function(r){return r.complete;}).length, next=recommendation();
     var weak=visibleWeak().length, live=(state.journal[day]||{}).live;
     var h='<main class="home-screen"><header class="home-head"><div><div class="eyebrow">ENGLISH TRAINER</div><h1>Let’s learn!</h1><p class="muted small">Твой английский · каждый день</p></div><div class="head-actions"><span class="streak-pill" aria-label="Дней подряд: '+streak(state.days,day)+'">'+uiIcon('flame')+streak(state.days,day)+'</span><button class="head-settings" data-act="settings" aria-label="Настройки">'+uiIcon('gear')+'</button></div></header>';
+    h+=quietToggleHTML();
     var headline=next?'Шаг за шагом к разговорному английскому':done===rows.length?'План практики выполнен!':'Продолжим в удобном темпе';
     h+='<section class="lesson-hero"><div class="hero-top"><span class="eyebrow">УРОК НА СЕГОДНЯ</span><span class="hero-pill">'+done+'/'+rows.length+' блоков</span></div><h2>'+headline+'</h2><div class="hero-progress" role="progressbar" aria-label="Блоки урока" aria-valuemin="0" aria-valuemax="'+rows.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/rows.length*100)+'%"></i></div><div class="hero-next">'+(next?'Следующий шаг: '+esc(next.title):!live?'Живой разговор и журнал доступны в плане.':'Можно разобрать ошибки или повторить материал.')+'</div><button class="btn primary hero-cta" data-act="continue">'+(next?'Продолжить обучение':'Открыть план дня')+uiIcon('arrow')+'</button>'+(next?'<button class="hero-link" data-act="plan">Весь план дня</button>':'')+'</section>';
     h+='<button class="personal-quick" data-act="personal"><span class="personal-plus">+</span><span><b>Мне не хватило слова</b><small>Добавить или вернуть в повторение</small></span>'+uiIcon('arrow')+'</button>';
@@ -1307,6 +1314,42 @@
     return '<section class="coach-explain"><h3>Почему правильно?</h3>'+(why?'<p class="coach-context">'+escBr(why)+'</p>':'')+'<p>'+esc(def.rule)+'</p>'+comparisonHTML(topic)+'</section>';
   }
 
+  function quietToggleHTML(){
+    return '<button class="btn small ghost quiet-toggle" data-act="quiet-toggle" aria-pressed="'+(settings.quiet?'true':'false')+'">'+(settings.quiet?'🔇 Тихий режим включён':'🔇 Тихий режим')+'</button>';
+  }
+  function toggleQuiet(){
+    settings.quiet=!settings.quiet;saveJSON(LS.settings,settings);
+    if(settings.quiet){try{if(ttsOk)speechSynthesis.cancel();}catch(e){}}
+    render();
+  }
+  function beginSilent(kind){
+    var item=view==='session'&&session&&session.queue[0];
+    if(!item||!item.card.en||!(item.mode==='learn'||(item.mode==='flash'&&session.step==='result')))return;
+    item.mode=kind==='build'?'silentBuild':'type';item.silent=kind;
+    if(kind==='build')item.exercise=silentTiles(item.card.en);
+    session.step='ask';session.result=null;render();
+  }
+  function silentPick(i,remove){
+    var item=session&&session.queue[0],ex=item&&item.exercise;
+    if(view!=='session'||!ex||item.mode!=='silentBuild'||session.step!=='ask'||!Number.isInteger(i))return;
+    if(remove){if(i>=0&&i<ex.picked.length)ex.picked.splice(i,1);}
+    else if(i>=0&&i<ex.tiles.length&&!ex.picked.includes(i))ex.picked.push(i);
+    render();
+  }
+  function silentCheck(){
+    var item=session&&session.queue[0];
+    if(view!=='session'||!item||item.mode!=='silentBuild'||session.step!=='ask')return;
+    if(!item.exercise.picked.length){toast('Сначала собери ответ');return;}
+    submitAnswer(silentAnswer(item.exercise));
+  }
+  function silentHTML(item){
+    var ex=item.exercise,h='<div class="tag">'+(ex.byLetters?'Собери из букв':'Собери из слов')+'</div><p class="ru">'+esc(item.card.ru)+'</p><p class="muted small">Вспомни английский вариант. Нажимай на элементы; чтобы убрать выбранный — нажми на него ещё раз.</p><div class="ans-line'+(ex.byLetters?' letters':'')+'">';
+    if(!ex.picked.length)h+='<span class="muted small">Твой ответ</span>';
+    ex.picked.forEach(function(i,pos){h+='<button class="tile picked" data-act="silent-remove" data-i="'+pos+'">'+esc(ex.tiles[i])+'</button>';});
+    h+='</div><div class="tiles'+(ex.byLetters?' letters':'')+'">';
+    ex.tiles.forEach(function(w,i){h+='<button class="tile" data-act="silent-pick" data-i="'+i+'"'+(ex.picked.includes(i)?' disabled':'')+'>'+esc(w)+'</button>';});
+    return h+'</div><button class="btn primary" data-act="silent-check">Проверить</button><button class="btn ghost small" data-act="silent-switch">Лучше написать самому</button><button class="btn ghost small" data-act="idk">Не знаю</button>';
+  }
   function sessionHTML() {
     var item = session.queue[0];
     if (!item) return doneHTML();
@@ -1322,7 +1365,7 @@
     h += '<div class="panel">';
 
     if (mode === 'learn') {
-      h += '<div class="tag">Новое</div>' + answerBlock(card,true) + glossHint() + '<div class="stack" style="margin-top:14px">' + micBtn(card.en) + '</div></div>';
+      h += '<div class="tag">Новое</div>'+quietToggleHTML() + answerBlock(card,true) + glossHint() + '<div class="stack" style="margin-top:14px">' + micBtn(card.en) + '</div></div>';
       h += '<div class="row">'+ratingButton(card,'easy','Уже знаю','ghost')+ratingButton(card,'good','Запомню','primary')+'</div>';
       return h;
     }
@@ -1355,7 +1398,7 @@
     if (mode === 'type') {
       h += '<div class="tag">Напиши по-английски</div><div class="ru" style="margin-top:0">' + esc(card.ru) + '</div>';
     } else if (mode === 'listen') {
-      h += '<div class="tag">Послушай и напиши</div><div class="row" style="margin-top:6px">' +
+      h += '<div class="tag">Послушай и напиши</div>'+(settings.quiet?'<p class="muted small">Звук только по нажатию. Если сейчас слушать неудобно, выбери письменный перевод.</p><button class="btn small ghost" data-act="listen-to-type">Перевести письменно вместо аудио</button>':'')+'<div class="row" style="margin-top:6px">' +
         speakBtn(card.en) + speakBtn(card.en, true) + '</div>';
     } else if (mode === 'cloze') {
       var parts = card.text.split('___');
@@ -1364,6 +1407,7 @@
       if (card.ru) h += '<div class="muted small">' + esc(card.ru) + '</div>';
     }
 
+    if(asking&&mode==='silentBuild')return h+silentHTML(item)+'</div>';
     if (asking) {
       h += '<form data-form="answer" style="margin-top:14px"><input type="text" id="ans" autocomplete="off" autocapitalize="off" ' +
         'autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Твой ответ">' +
@@ -1531,6 +1575,7 @@
       h += '<p class="muted small" style="margin-top:12px">Озвучка в этом браузере недоступна.</p>';
     }
     h += '</div>';
+    h += '<div class="panel"><h2>Тихий режим</h2><p class="muted small">Отключает автоматическое воспроизведение и кнопку микрофона. Озвучка по твоему нажатию остаётся доступной.</p>'+quietToggleHTML()+'</div>';
     h += packsPanelHTML();
     h += '<div class="panel"><h2>Прогресс</h2><p class="muted small">Прогресс хранится в браузере телефона. Если очистить данные Chrome, он пропадёт — сохраняй копию.</p>' +
       '<div class="stack"><button class="btn" data-act="report">📋 Отчёт для бади</button><button class="btn" data-act="export">Сохранить копию прогресса</button>' +
@@ -1568,8 +1613,7 @@
     if (!item) return;
     var inp = document.getElementById('ans');
     if (inp) setTimeout(function () { inp.focus(); }, 60);
-    if (item.mode === 'listen' && session.step === 'ask') setTimeout(function () { speak(item.card.en); }, 200);
-    if (item.mode === 'learn') setTimeout(function () { speak(item.card.en); }, 200);
+    if (!settings.quiet&&(item.mode==='listen'||item.mode==='learn')&&session.step==='ask')setTimeout(function(){if(!settings.quiet&&view==='session'&&session&&session.queue[0]===item&&session.step==='ask'&&(item.mode==='listen'||item.mode==='learn'))speak(item.card.en);},200);
   }
 
   /* ---------- сессия ---------- */
@@ -1607,6 +1651,7 @@
     saveJSON(LS.progress, state);
     session.stats[rating]++;
     if (rating === 'again' && item.tries < MAX_AGAIN) {
+      if(item.mode==='silentBuild')item.exercise=silentTiles(item.card.en);
       item.tries++;
       session.queue.splice(Math.min(3, session.queue.length), 0, item);
     } else {
@@ -1622,7 +1667,7 @@
     var card = item.card;
     var targets = item.mode === 'cloze' ? [card.answer].concat(card.alts || []) : [card.en].concat(card.alts || []);
     known();
-    var status = checkText(text, targets, item.mode !== 'cloze');
+    var status = checkText(text, targets, item.mode !== 'cloze'&&item.mode!=='silentBuild');
     if (status === 'empty') { toast('Напиши ответ или нажми «Не знаю»'); return; }
     var diag = null;
     if (status !== 'ok') {
@@ -2219,7 +2264,7 @@
     if (!it) return;
     var inp = document.getElementById('tans');
     if (inp) setTimeout(function () { inp.focus(); }, 60);
-    if (it.autoSpeak && ts.step === 'ask') setTimeout(function () { speak(it.speak); }, 200);
+    if (!settings.quiet&&it.autoSpeak&&ts.step==='ask')setTimeout(function(){if(!settings.quiet&&view==='tsession'&&ts&&ts.items[0]===it&&ts.step==='ask')speak(it.speak);},200);
   }
 
   /* ---------- события ---------- */
@@ -2272,6 +2317,14 @@
       case 'speak': speak(el.getAttribute('data-text')); break;
       case 'slow': speak(el.getAttribute('data-text'), 0.6); break;
       case 'say': startListening(el.getAttribute('data-text')); break;
+      case 'quiet-toggle': toggleQuiet();break;
+      case 'silent-build': beginSilent('build');break;
+      case 'silent-type': beginSilent('type');break;
+      case 'silent-pick': silentPick(parseInt(el.getAttribute('data-i'),10),false);break;
+      case 'silent-remove': silentPick(parseInt(el.getAttribute('data-i'),10),true);break;
+      case 'silent-check': silentCheck();break;
+      case 'listen-to-type': if(view==='session'&&session&&session.step==='ask'&&session.queue[0].mode==='listen'){session.queue[0].mode='type';session.queue[0].silent='type';render();}break;
+      case 'silent-switch': if(view==='session'&&session&&session.step==='ask'&&session.queue[0].mode==='silentBuild'){session.queue[0].mode='type';session.queue[0].silent='type';render();}break;
       case 'export': exportProgress(); break;
       case 'reload':
         Promise.all([loadCards(), loadDrills(),loadLexicon()]).then(function (data) {
@@ -2335,7 +2388,7 @@
   /* ---------- распознавание речи ---------- */
   function startListening(target) {
     var out = document.getElementById('say-result');
-    if (!SR) return;
+    if (!SR||settings.quiet) return;
     var rec = new SR();
     rec.lang = 'en-US';
     rec.interimResults = false;

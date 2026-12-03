@@ -290,3 +290,5 @@ textarea, input[type="number"] { width:100%;padding:10px 12px;border:1px solid v
 .lex-summary h2{margin-bottom:5px}.lex-summary p{margin:5px 0}.lex-summary b{color:#6acff8}
 
 .accepted-answer{color:#87dfb6;overflow-wrap:anywhere}.natural-tip{border-color:#426783}.natural-tip .coach-context{margin-top:8px}.natural-tip .compare-en{color:#8bd9f8}
+
+.rehearsal{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.rehearsal p{margin:0}.rehearsal .row .btn{min-height:48px;white-space:normal;line-height:1.3}.quiet-toggle{width:100%;margin-bottom:8px;text-align:center}.quiet-toggle[aria-pressed=true]{border-color:#59c7f8;color:#8bd9f8}.rehearsal .coach-kicker{margin-bottom:2px}
