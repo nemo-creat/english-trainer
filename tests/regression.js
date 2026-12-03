@@ -260,3 +260,11 @@ assert.equal(p.studyMilestones(p.engagementSummary(e0,'2026-12-04'))[1].done,fal
 assert.deepEqual(p.normalizeState(JSON.parse(JSON.stringify({engagement:e0}))).engagement,e0);
 assert.equal(p.engagementSummary(p.normalizeState({days:{'2026-12-01':50}}).engagement,'2026-12-03').totalMs,0);
 console.log('Active study time, visits, idle cutoff, midnight and backup tests passed');
+
+assert.deepEqual(p.trainingTotals({ok:1,bad:1}),{correct:1,close:0,wrong:1,total:2});
+assert.deepEqual(p.trainingTotals({ok:2,bad:1,close:1}),{correct:1,close:1,wrong:1,total:3});
+assert.deepEqual(p.uniqueExplanations('Правило.',[{note:'Правило.'},{note:'Другое.'}]),['Правило.','Другое.']);
+assert.equal(p.generatedSpeechTip({form:'negative',answer:'You do not buy food every day.'}).en,"You don't buy food every day.");
+assert.equal(p.generatedSpeechTip({form:'negative',tense:'past',answer:'She did not work yesterday.'}).en,"She didn't work yesterday.");
+assert.equal(p.generatedSpeechTip({form:'positive',answer:'I work.'}),null);
+console.log('Completion totals, duplicate feedback and conversational contractions passed');

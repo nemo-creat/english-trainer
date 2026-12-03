@@ -970,7 +970,31 @@
     return L.join('\n');
   }
 
+
+  function uniqueExplanations(why,issues){
+    var list=[],seen=new Set();
+    function add(v){if(!v)return;var key=norm(v);if(key&&!seen.has(key)){seen.add(key);list.push(v);}}
+    add(why);(issues||[]).forEach(function(i){add(i.note||(i.got&&i.want?i.got+' → '+i.want:''));});
+    return list;
+  }
+  function generatedSpeechTip(task){
+    if(!task||task.form!=='negative')return null;
+    var text=task.answer,rule='';
+    if(!task.tense||task.tense==='simple'){
+      text=text.replace(/\bdo not\b/g,"don't").replace(/\bdoes not\b/g,"doesn't");
+      rule="В разговорном Present Simple обычно сокращают do not до don't и does not до doesn't. После них — основная форма смыслового глагола. Полная форма тоже правильная.";
+    }else if(task.tense==='past'){text=text.replace(/\bdid not\b/g,"didn't");rule="В обычном разговоре did not часто сокращают до didn't. Далее основная форма глагола.";}
+    else if(task.tense==='future'){text=text.replace(/\bwill not\b/g,"won't");rule="В обычном разговоре will not часто сокращают до won't.";}
+    else if(task.tense==='continuous'){text=text.replace(/^I am not\b/,"I'm not").replace(/\bis not\b/g,"isn't").replace(/\bare not\b/g,"aren't");rule="В обычном разговоре отрицательные формы be часто сокращают.";}
+    return text!==task.answer?{en:text,why:rule}:null;
+  }
+  function trainingTotals(stats){
+    var close=Math.min(stats.ok||0,stats.close||0);
+    return {correct:(stats.ok||0)-close,close:close,wrong:stats.bad||0,total:(stats.ok||0)+(stats.bad||0)};
+  }
+
   var pure = {
+    uniqueExplanations:uniqueExplanations,generatedSpeechTip:generatedSpeechTip,trainingTotals:trainingTotals,
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,silentTiles:silentTiles,silentAnswer:silentAnswer,
     sentenceTasks: sentenceTasks, extendedSentenceTasks:extendedSentenceTasks, selectSentenceTasks: selectSentenceTasks,
     markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,COACH_TOPICS:COACH_TOPICS,coachTopic:coachTopic,coachExercise:coachExercise,scheduleCoach:scheduleCoach,dueCoach:dueCoach,markCoach:markCoach,lookupWord:lookupWord,ratingDays:ratingDays,intervalLabel:intervalLabel,resultProgress:resultProgress,COACH_COMPARE:COACH_COMPARE,
@@ -1570,16 +1594,12 @@
   }
 
   function doneHTML() {
-    var day = today();
-    var tomorrow = addDays(day, 1);
-    var tomorrowCount = cards.filter(function (c) { var r = state.cards[c.id]; return r && r.due <= tomorrow; }).length;
-    var s = session.stats;
-    return '<div class="panel center" style="margin-top:30px"><div style="font-size:54px">🎉</div><h2>Сессия закончена</h2>' +
-      '<p class="muted">Верно: ' + (s.good + s.easy) + ' · Ошибок: ' + s.again + '</p>' +
-      '<p class="muted">Завтра к повторению: ' + tomorrowCount + '</p></div>' +
-      '<div class="stack"><button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>'; 
+    var day=today(),tomorrow=addDays(day,1),todayCount=0,tomorrowCount=0,stats=session.stats;
+    cards.forEach(function(c){var r=state.cards[c.id];if(!r)return;if(r.due<=day)todayCount++;else if(r.due<=tomorrow)tomorrowCount++;});
+    return summaryHero('Карточки пройдены','Каждое повторение помогает запоминать.',[[session.done,'Карточек'],[stats.good+stats.easy,'Успешных оценок'],[stats.again,'Повторных попыток']])+
+      '<section class="panel"><h2>Следующие повторения</h2><div class="line"><span>Осталось на сегодня</span><b>'+todayCount+'</b></div><div class="line"><span>Добавятся завтра</span><b>'+tomorrowCount+'</b></div><p class="small muted">Одна карточка может повторяться несколько раз. Оценки включают и самооценку при изучении новых слов.</p></section>'+
+      '<div class="stack"><button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
   }
-
 
   function personalHTML(){
     var list=vocabSearch(referenceCards,personalQuery), h=headerPage('Мои слова')+'<div class="panel"><h2>Мне не хватило слова</h2><p class="muted small">Введи слово или фразу по-русски или по-английски. Найденное слово можно вернуть в частое повторение.</p><form data-form="personal-search"><input id="personal-q" type="search" maxlength="240" value="'+esc(personalQuery)+'" placeholder="Например: зарядное устройство" required><button class="btn primary" type="submit" style="margin-top:8px">Найти в словаре</button></form></div>';
@@ -2071,7 +2091,7 @@
     }
     state.days[day] = (state.days[day] || 0) + 1;
     saveJSON(LS.progress, state);
-    if (ok) ts.stats.ok++; else { ts.stats.bad++; ts.wrong.push(it); }
+    if (ok) {ts.stats.ok++;if(it.result&&it.result.close){ts.stats.close=(ts.stats.close||0)+1;(ts.near||(ts.near=[])).push(it);}} else { ts.stats.bad++; ts.wrong.push(it); }
   }
 
   function diagForItem(it, ok, given) {
@@ -2169,10 +2189,10 @@
     if(!openDueCoach())render();
   }
   function tRetry() {
-    if (!ts || !ts.wrong.length) return;
+    if (!ts || !ts.wrong.length&&!(ts.near||[]).length) return;
     var pool = wordPool();
     if(/^pack/.test(ts.kind))pool=pool.filter(function(c){return c.pack===ts.ch;});
-    var items = ts.wrong.map(function (it) {
+    var items = ts.wrong.concat(ts.near||[]).map(function (it) {
       if (it.store === 'drills') return drillItem(it.d);
       if (it.task) return generatedItem(it.task,it.origKind);
       if (it.dialogue) {var clean=Object.assign({},it);delete clean.counted;delete clean.result;delete clean.diag;return clean;}
@@ -2191,12 +2211,12 @@
     if (other.id === id) {
       it.matched[id] = true;
       var c = it.pairs.filter(function (p) { return p.id === id; })[0];
-      if (c) speak(c.en);
+      if (c&&!settings.quiet) speak(c.en);
       if (Object.keys(it.matched).length === it.pairs.length) {
         it.pairs.forEach(function (p) {
           var okp = !it.bad[p.id];
           if (okp) noteOk('w:' + p.en.toLowerCase()); else noteIssues([wordIssue(p)]);
-          record({ id: p.id, store: 'train', card: p, origKind: 'en2ru', kind: 'choice', diag: okp ? null : [wordIssue(p)] }, okp);
+          record({ id: p.id, store: 'train', card: p, origKind: 'en2ru', kind: 'choice', answer:p.ru,q:p.en, pairReview:true, diag: okp ? null : [wordIssue(p)] }, okp);
         });
         ts.step = 'result';
         it.result = { ok: Object.keys(it.bad).length === 0 };
@@ -2286,7 +2306,7 @@
     if(!r.ok||r.close)h+=explanationHTML(it.diag,it.why||(it.card&&it.card.note),r.coach);
     else h+=correctRecap(it,it.why);
     if(it.card&&!it.task&&!it.dialogue&&it.card.ex)h+='<div class="ex"><div class="line"><div>'+tappableWords(it.card.ex)+'</div>'+speakBtn(it.card.ex)+'</div><div class="coach-translation">'+esc(it.card.exRu||'')+'</div></div>';
-    return h+naturalHTML(it.kind==='type'||it.kind==='build'?(!it.task&&it.card&&canon(it.answer)===canon(it.card.en||'')?it.card:null):null)+coachPracticeHTML(r.coach);
+    return h+naturalHTML(it.task?{recommendation:generatedSpeechTip(it.task)}:it.kind==='type'||it.kind==='build'?(it.card&&canon(it.answer)===canon(it.card.en||'')?it.card:null):null)+coachPracticeHTML(r.coach);
   }
 
   function tsessionHTML() {
@@ -2379,24 +2399,35 @@
     return h;
   }
 
+  function summaryHero(title,sub,counts){
+    return '<section class="panel finish-hero"><div class="finish-symbol">'+uiIcon('check')+'</div><div class="eyebrow">ТРЕНИРОВКА ЗАВЕРШЕНА</div><h2>'+esc(title)+'</h2><p class="muted small">'+esc(sub)+'</p><div class="finish-counts">'+counts.map(function(x){return '<div><strong>'+x[0]+'</strong><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></section>';
+  }
+  function summaryError(it){
+    var r=it.result||{},ans=it.answer||(it.card&&it.card.en)||'',left=it.task||it.dialogue?it.ru:it.store==='drills'?(it.q||it.ru||''):(it.ru||it.q||(it.card&&it.card.ru)||'');
+    var full=it.kind==='choice'&&it.q&&it.q.indexOf('___')>=0?it.q.replace('___',ans==='—'?'':ans):ans;
+    var english=/[A-Za-z]/.test(full)&&!/[А-Яа-яЁё]/.test(full);
+    var topic=r.coach&&r.coach.exercise.topic||coachTopic(it,it.diag),def=COACH_TOPICS[topic];
+    var lines=uniqueExplanations(it.why,it.diag);
+    if(def)lines=lines.filter(function(x){return norm(x)!==norm(def.rule);});
+    var tip=it.task?generatedSpeechTip(it.task):it.card&&canon(ans)===canon(it.card.en||'')?it.card.recommendation:null;
+    var h='<article class="panel summary-error"><div class="coach-kicker">'+(r.close?'ПРОВЕРИМ НАПИСАНИЕ':'ПОВТОРИМ')+'</div>'+(left?'<p class="coach-translation">'+esc(left)+'</p>':'');
+    h+='<div class="line"><div class="summary-answer">'+(english?tappableWords(full):esc(full))+'</div>'+(english?speakBtn(full):'')+'</div>';
+    h+='<div class="summary-given"><span>Твой ответ</span><b>'+esc(it.pairReview?'Была ошибка при выборе пары':r.given||'Ответ не введён')+'</b></div>';
+    h+='<div class="coach-explain summary-explain"><h3>'+esc(def?def.title:'Разбор')+'</h3>';
+    if(def)h+='<p>'+esc(def.rule)+'</p>';
+    lines.slice(0,3).forEach(function(x){h+='<p>'+escBr(x)+'</p>';});
+    if(!def&&!lines.length)h+='<p>Сравни свой ответ с образцом и попробуй снова.</p>';
+    if(def){var ex=COACH_COMPARE[topic]||[];if(ex.length)h+='<div class="summary-compare"><b>Сравни</b>'+ex.slice(0,2).map(function(x){return '<div>'+tappableWords(x[0])+'<div class="small muted">'+esc(x[1])+'</div></div>';}).join('')+'</div>';}
+    h+='</div>';
+    if(tip)h+=naturalHTML({recommendation:tip});
+    return h+'</article>';
+  }
   function tdoneHTML() {
-    var s = ts.stats, n = s.ok + s.bad;
-    var h = '<div class="panel center" style="margin-top:20px"><div style="font-size:54px">' + (s.bad === 0 ? '🏆' : '💪') + '</div>' +
-      '<h2>Готово: ' + s.ok + ' из ' + n + '</h2><p class="muted">' +
-      (s.bad === 0 ? 'Без ошибок. Так держать!' : 'Ошибки ниже: разберём и повторим.') + '</p></div>';
-    if (ts.wrong.length) {
-      h += '<div class="panel"><h2>Над чем поработать</h2>';
-      ts.wrong.forEach(function (it) {
-        var left = it.task || it.dialogue ? it.ru : it.store === 'drills' ? (it.q || it.ru || '') : (it.card ? it.card.en + ' — ' + it.card.ru : '');
-        h += '<div class="list-item"><div class="small muted">' + esc(left) + '</div><div class="en">' + esc(it.answer || (it.card && it.card.en) || '') + '</div>' +
-          (it.diag ? it.diag.map(function (i) { return '<div class="small diag-i">' + esc(issueText(i)) + '</div>'; }).join('') : '') +
-          (it.why ? '<div class="small muted">' + esc(it.why) + '</div>' : '') + '</div>';
-      });
-      h += '</div>';
-    }
-    h += '<div class="stack">' + (ts.wrong.length ? '<button class="btn good" data-act="tretry">Повторить ошибки · ' + ts.wrong.length + '</button>' : '') +
-      '<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn" data-act="tstart" data-kind="' + esc(ts.kind) + '" data-ch="' + esc(ts.ch || '') + '">Ещё раз</button>' +
-      '<button class="btn" data-act="train">В меню тренажёров</button><button class="btn ghost" data-act="plan">К плану дня</button></div>'; 
+    var a=trainingTotals(ts.stats),review=ts.wrong.concat(ts.near||[]),pairs=ts.kind==='pairs',unit=pairs?'пар':'заданий';
+    var h=summaryHero('Выполнено '+a.total+' '+unit,review.length?'Ошибки — часть обучения. Закрепим то, что пока трудно.':'Хорошая работа! Продолжай в своём темпе.',[[a.correct,'Верно'],[a.close,'Почти верно'],[a.wrong,'На повторение']]);
+    h+='<div class="stack finish-actions">'+(review.length?'<button class="btn primary" data-act="tretry">Закрепить ошибки · '+review.length+'</button><button class="btn" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>':'<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>')+'</div>';
+    if(review.length){h+='<div class="section-heading"><h2>Над чем поработать</h2></div>';review.forEach(function(it){h+=summaryError(it);});}
+    h+='<div class="stack"><button class="btn ghost" data-act="tstart" data-kind="'+esc(ts.kind)+'" data-ch="'+esc(ts.ch||'')+'">Новая тренировка этого типа</button><button class="btn ghost" data-act="train">В меню тренажёров</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
     return h;
   }
 
