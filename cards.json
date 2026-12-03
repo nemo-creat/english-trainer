@@ -38,7 +38,11 @@
    "note": "See you = «до встречи», это при прощании. При знакомстве: Nice to meet you.",
    "alts": [
     "Nice to meet you."
-   ]
+   ],
+   "recommendation": {
+    "en": "Nice to meet you too.",
+    "why": "При первом знакомстве так отвечают на Nice to meet you. See you — фраза прощания."
+   }
   },
   {
    "id": "c-shows",
@@ -92,14 +96,27 @@
    "lesson": "2026-11-12",
    "en": "I'm working on Imabu software right now.",
    "ru": "Я сейчас работаю над программой Imabu.",
-   "note": "I'm + глагол-ing = делаю прямо сейчас.",
+   "note": "I'm working = работаю сейчас. Imabu software — название продукта с родовым словом; the Imabu software — конкретное ПО, известное собеседнику. Оба варианта здесь допустимы. Software неисчисляемое: a software нельзя, но можно a program. Now = сейчас; right now = прямо сейчас.",
    "alts": [
     "I am working on Imabu software right now.",
     "I'm working on Imabu right now.",
     "Now I'm working on Imabu software.",
     "Right now I'm working on Imabu software.",
-    "I'm working on Imabu now."
-   ]
+    "I'm working on Imabu now.",
+    "I'm working on the Imabu software right now.",
+    "Now I'm working on the Imabu software.",
+    "Right now I'm working on the Imabu software.",
+    "I'm working on the Imabu program now.",
+    "I'm working on the Imabu app now.",
+    "I'm working on the Imabu application now.",
+    "I'm currently working on Imabu software.",
+    "I'm currently working on the Imabu software.",
+    "I'm currently working on Imabu."
+   ],
+   "recommendation": {
+    "en": "I'm working on Imabu now.",
+    "why": "Если собеседник знает название продукта, в разговоре достаточно Imabu. Слово software необязательно. Right now подчёркивает «прямо сейчас»."
+   }
   },
   {
    "id": "c-helps",
@@ -175,7 +192,7 @@
    "lesson": "2026-11-12",
    "front": "Когда нужен the?",
    "back": "The часто указывает на конкретный, уже известный или однозначно определяемый предмет/данные.",
-   "note": "I check all the statistics. (конкретные)\nI like statistics. (вообще)"
+   "note": "I develop software. — Я разрабатываю ПО вообще.\nI update the software. — Я обновляю конкретное ПО.\nImabu software / the Imabu software — оба варианта возможны в подходящем контексте.\nНазвание Imabu само по себе обычно без артикля."
   },
   {
    "id": "w-profit",
@@ -278,7 +295,11 @@
     "I use it daily.",
     "I use this every day.",
     "I use this daily."
-   ]
+   ],
+   "recommendation": {
+    "en": "I use it every day.",
+    "why": "Every day — два слова, когда речь о частоте. Daily тоже допустимо."
+   }
   },
   {
    "id": "c-thestats",
@@ -373,7 +394,15 @@
    "lesson": "2026-11-12",
    "en": "When sales go down, I check all the statistics.",
    "ru": "Когда продажи падают, я проверяю всю статистику.",
-   "note": "all the + statistics: перед конкретными данными нужен the."
+   "note": "All the statistics — вся конкретная статистика; all statistics — вся статистика без выделения конкретного набора. В исходном русском предложении возможны оба прочтения. All of the statistics тоже допустимо.",
+   "alts": [
+    "When sales go down, I check all statistics.",
+    "When sales go down, I check all of the statistics."
+   ],
+   "recommendation": {
+    "en": "When sales go down, I check all the statistics.",
+    "why": "Если речь о показателях твоего бизнеса, the естественно уточняет конкретный набор данных."
+   }
   },
   {
    "id": "c-and",
@@ -766,7 +795,11 @@
    "type": "phrase",
    "lesson": "2026-11-13",
    "en": "What do you do?",
-   "ru": "Чем ты занимаешься? (о работе)"
+   "ru": "Чем ты занимаешься? (о работе)",
+   "recommendation": {
+    "en": "What do you do?",
+    "why": "Обычный вопрос о профессии. What are you doing? — вопрос о том, чем человек занят сейчас."
+   }
   },
   {
    "id": "c-fixed",
@@ -822,7 +855,11 @@
    "ru": "Как прошёл твой день сегодня?",
    "alts": [
     "How was your day?"
-   ]
+   ],
+   "recommendation": {
+    "en": "How was your day?",
+    "why": "В повседневном разговоре today часто можно опустить: из контекста понятно, о каком дне речь."
+   }
   },
   {
    "id": "c-worked",
@@ -938,12 +975,20 @@
    "lesson": "2026-11-13",
    "en": "Today I worked on Imabu.",
    "ru": "Сегодня я работал над Imabu.",
-   "note": "Прошедшее время: work → worked (+ed).",
+   "note": "Work → worked. Можно сказать Imabu, Imabu software или the Imabu software, если речь о конкретном известном продукте.",
    "alts": [
     "I worked on Imabu today.",
     "Today I worked on Imabu software.",
-    "I worked on Imabu software today."
-   ]
+    "I worked on Imabu software today.",
+    "Today I worked on the Imabu software.",
+    "I worked on the Imabu software today.",
+    "I worked on the Imabu program today.",
+    "Today I worked on the Imabu program."
+   ],
+   "recommendation": {
+    "en": "I worked on Imabu today.",
+    "why": "В разговоре today часто ставят в конце, а название продукта не требует пояснения, если оно известно собеседнику."
+   }
   },
   {
    "id": "c-because",
@@ -1017,7 +1062,11 @@
     "I fixed small bugs today.",
     "Today I fixed some small bugs.",
     "I fixed some small bugs today."
-   ]
+   ],
+   "recommendation": {
+    "en": "I fixed a few minor bugs today.",
+    "why": "A few minor bugs — естественный способ сказать о нескольких небольших ошибках."
+   }
   },
   {
    "id": "c-better",
@@ -1083,8 +1132,14 @@
    "ru": "Мне нравится делать программу лучше.",
    "note": "После like допустимы -ing и to + глагол: I like making / I like to make.",
    "alts": [
-    "I like to make software better."
-   ]
+    "I like to make software better.",
+    "I like improving the software.",
+    "I like to improve the software."
+   ],
+   "recommendation": {
+    "en": "I like improving the software.",
+    "why": "В этом контексте improve естественно передаёт «делать лучше». Like making и like to make грамматически возможны."
+   }
   },
   {
    "id": "c-intheend",
@@ -1216,10 +1271,10 @@
    "type": "word",
    "lesson": "2026-11-14",
    "en": "app",
-   "ru": "приложение (на телефоне)",
+   "ru": "приложение (на телефоне или компьютере)",
    "ex": "I like the app.",
    "exRu": "Мне нравится приложение.",
-   "note": "Для небольшой программы на телефоне чаще говорят app. Software — «программное обеспечение» вообще, например Imabu software.",
+   "note": "App — исчисляемое: an app, the app, apps. Software — неисчисляемое: software или the software, но не a software. Для одного продукта можно сказать a program / an app.",
    "sentenceFrames": [
     {
      "id": "use",
@@ -1295,7 +1350,7 @@
    "lesson": "2026-11-14",
    "front": "app или software?",
    "back": "app — приложение на телефоне, компьютере и других устройствах; software — программное обеспечение.",
-   "note": "I like the app. (конкретное приложение)\nImabu software. (программное обеспечение)"
+   "note": "An app — одно приложение; the app — конкретное приложение.\nSoftware — ПО вообще; the software — конкретное ПО.\nImabu software / the Imabu software — зависит от контекста."
   },
   {
    "id": "k-need",
@@ -1338,8 +1393,14 @@
    "exRu": "Можешь помочь мне с этой ошибкой?",
    "note": "can + глагол без -s: «Can you help», не «Can you helps». help me, а не «help to me». Помочь с чем-то: with (гл. 11).",
    "alts": [
-    "Could you help me?"
-   ]
+    "Could you help me?",
+    "Could you help me, please?",
+    "Can you help me, please?"
+   ],
+   "recommendation": {
+    "en": "Could you help me, please?",
+    "why": "Can you help me? — правильно; could и please делают просьбу мягче."
+   }
   },
   {
    "id": "k-whatmean",
@@ -1354,7 +1415,11 @@
    "alts": [
     "What does the word mean?",
     "What does this mean?"
-   ]
+   ],
+   "recommendation": {
+    "en": "What does this word mean?",
+    "why": "Для вопроса о значении слова используется does + mean, без -s."
+   }
   },
   {
    "id": "k-howdoi",
@@ -1399,7 +1464,11 @@
     "Can you say that again?",
     "Could you repeat that?",
     "Could you say it again?"
-   ]
+   ],
+   "recommendation": {
+    "en": "Could you say that again?",
+    "why": "Could you…? — вежливый способ попросить повторить."
+   }
   },
   {
    "id": "k-notsure",
@@ -1413,7 +1482,11 @@
    "note": "am + not + прилагательное (гл. 1). Насчёт чего-то: about (гл. 11).",
    "alts": [
     "I am not sure."
-   ]
+   ],
+   "recommendation": {
+    "en": "I'm not sure.",
+    "why": "Естественная короткая реплика, когда не уверен."
+   }
   },
   {
    "id": "k-thinkso",
@@ -1453,7 +1526,11 @@
    "alts": [
     "Just a moment.",
     "One moment, please."
-   ]
+   ],
+   "recommendation": {
+    "en": "Just a moment, please.",
+    "why": "Короткая вежливая просьба подождать; please смягчает тон."
+   }
   },
   {
    "id": "k-makessense",
@@ -1531,8 +1608,13 @@
    "exRu": "Я ищу настройки.",
    "note": "look for = искать (предлог for, гл. 11). a new supplier: любой новый (a, гл. 8).",
    "alts": [
-    "I am looking for a new supplier."
-   ]
+    "I am looking for a new supplier.",
+    "I'm searching for a new supplier."
+   ],
+   "recommendation": {
+    "en": "I'm looking for a new supplier.",
+    "why": "Look for — искать; search for также возможно."
+   }
   },
   {
    "id": "k-goingto",
@@ -1546,7 +1628,11 @@
    "note": "Going to часто выражает заранее намеченный план; will — решение в момент речи или прогноз. Употребление зависит от контекста.",
    "alts": [
     "I am going to update the app."
-   ]
+   ],
+   "recommendation": {
+    "en": "I'm going to update the app.",
+    "why": "Going to удобно для заранее намеченного действия. Will тоже возможен в другом контексте, например при решении в момент речи."
+   }
   },
   {
    "id": "k-takes",
@@ -1574,7 +1660,11 @@
    "note": "Вопрос с does: take без -s (гл. 6). How long = как долго.",
    "alts": [
     "How long does it take?"
-   ]
+   ],
+   "recommendation": {
+    "en": "How long does it take?",
+    "why": "Для обычной продолжительности — does; How long will it take? — о конкретной будущей ситуации."
+   }
   },
   {
    "id": "k-looksgood",
@@ -1603,7 +1693,11 @@
    "note": "I'd like = вежливое I want (гл. 10). a question: a (гл. 8). ask a question, не «make».",
    "alts": [
     "I would like to ask a question."
-   ]
+   ],
+   "recommendation": {
+    "en": "I'd like to ask a question.",
+    "why": "I'd like — вежливое желание или просьба; I want звучит прямее."
+   }
   },
   {
    "id": "k-whatthink",
@@ -1643,7 +1737,11 @@
    "alts": [
     "Thank you for your help.",
     "Thanks for the help."
-   ]
+   ],
+   "recommendation": {
+    "en": "Thanks for your help.",
+    "why": "Thanks — неформально; Thank you for your help — чуть более нейтрально."
+   }
   },
   {
    "id": "k-noproblem",
@@ -1685,7 +1783,11 @@
    "note": "between + два предмета (гл. 11). the difference: the (гл. 8).",
    "alts": [
     "What is the difference between these two?"
-   ]
+   ],
+   "recommendation": {
+    "en": "What's the difference between these two?",
+    "why": "Between — между двумя объектами; сокращение what's естественно в разговоре."
+   }
   },
   {
    "id": "k-haveq",
@@ -1725,7 +1827,11 @@
    "note": "usually стоит перед глаголом (гл. 2). Утром: in the morning, а не «on» (гл. 11).",
    "alts": [
     "Usually I check sales in the morning."
-   ]
+   ],
+   "recommendation": {
+    "en": "I usually check sales in the morning.",
+    "why": "Usually обычно стоит перед смысловым глаголом."
+   }
   },
   {
    "id": "u-click",
@@ -1741,7 +1847,11 @@
     "Click on the button.",
     "Press the button.",
     "Tap the button."
-   ]
+   ],
+   "recommendation": {
+    "en": "Tap the button.",
+    "why": "На сенсорном экране tap; для мыши обычно click; для физической кнопки press."
+   }
   },
   {
    "id": "u-opensettings",
@@ -1756,7 +1866,11 @@
    "alts": [
     "Open settings.",
     "Open the settings."
-   ]
+   ],
+   "recommendation": {
+    "en": "Open Settings.",
+    "why": "Если Settings — название пункта меню, артикль обычно не нужен. Если речь о конкретных настройках, Open the settings тоже верно."
+   }
   },
   {
    "id": "u-closewindow",
@@ -1798,7 +1912,11 @@
    "note": "The changes — конкретные изменения. Одно изменение — a change.",
    "alts": [
     "Save your changes."
-   ]
+   ],
+   "recommendation": {
+    "en": "Save your changes.",
+    "why": "В интерфейсах часто обращаются к пользователю через your; Save the changes тоже правильно."
+   }
   },
   {
    "id": "u-copypaste",

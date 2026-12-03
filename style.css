@@ -288,3 +288,5 @@ textarea, input[type="number"] { width:100%;padding:10px 12px;border:1px solid v
 .personal-notice{padding:13px;background:#20364a;border:1px solid #415b75;border-radius:14px;margin:10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 
 .lex-summary h2{margin-bottom:5px}.lex-summary p{margin:5px 0}.lex-summary b{color:#6acff8}
+
+.accepted-answer{color:#87dfb6;overflow-wrap:anywhere}.natural-tip{border-color:#426783}.natural-tip .coach-context{margin-top:8px}.natural-tip .compare-en{color:#8bd9f8}

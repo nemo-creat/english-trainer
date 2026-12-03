@@ -228,7 +228,7 @@ CHAPTERS = [
              dict(h="Без артикля: вообще", blocks=[
                  ("p", "Когда говорим вообще (множественное число и неисчисляемые слова) артикль не нужен."),
                  ("ex", [("I like statistics.", "Мне нравится статистика."), ("Sales go down.", "Продажи падают.")]),
-                 ("warn", [("I check all statistics sheets", "I check all the statistics.", "речь о конкретных данных, нужен the")]),
+                 ("p", "All statistics — вся статистика в общем смысле; all the statistics — данные конкретного набора. Неисчисляемость запрещает a/an в обычном значении, но не the: I develop software / I update the software. Название Imabu обычно без артикля; Imabu software и the Imabu software допустимы в подходящем контексте."),
              ]),
          ]),
 
@@ -297,7 +297,7 @@ CHAPTERS = [
                  ], [0.35, 0.65]),
              ]),
              dict(h="app или software?", blocks=[
-                 ("p", "<b>app</b> это приложение на телефоне. <b>software</b> это программное обеспечение вообще, например Imabu software."),
+                 ("p", "<b>app</b> — исчисляемое приложение на телефоне или компьютере. <b>software</b> — неисчисляемое ПО: software или the software, но не a software. Для одного продукта: a program / an app."),
                  ("ex", [("I like the app.", "Мне нравится приложение."), ("Imabu software shows sales.", "Программа Imabu показывает продажи.")]),
              ]),
              dict(h="Слова, в которых легко ошибиться", blocks=[

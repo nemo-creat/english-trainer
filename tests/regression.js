@@ -200,3 +200,15 @@ assert.ok(p.vocabSearch(ref,'shelves').some(x=>x.card.en==='shelf'));
 assert.ok(p.vocabSearch(ref,'Could you say that again?').some(x=>x.score===0));
 const advancedWord=ref.find(c=>c.en==='marketplace');assert.ok(advancedWord);assert.ok(!study.some(c=>c.id===advancedWord.id));p.focusWord(ls,advancedWord.id,'2026-12-03');assert.ok(p.lexStudyCards(ref,ls,12).some(c=>c.id===advancedWord.id));
 console.log('Situation vocabulary and tier checks passed');
+
+const imabuCard=cards.find(c=>c.id==='p-workingnow');
+const imabuTargets=[imabuCard.en,...imabuCard.alts];
+for(const answer of ["I'm working on the imabu software now","I am working on the Imabu software right now","I'm working on Imabu now","I'm currently working on the Imabu software"])assert.equal(p.checkText(answer,imabuTargets,false),'ok');
+for(const answer of ["I'm working on a Imabu software now","I'm working on a software now","I'm working on an Imabu software now","I work on the Imabu software yesterday","I'm not working on the Imabu software now"])assert.equal(p.checkText(answer,imabuTargets,false),'bad');
+const statsCard=cards.find(c=>c.id==='p-whensalesdown');
+assert.equal(p.checkText("When sales go down, I check all statistics.",[statsCard.en,...statsCard.alts],false),'ok');
+assert.equal(p.checkText("I need a money",["I need money"],false),'bad');
+assert.equal(p.checkText("I found bug",["I found a bug"],false),'bad');
+assert.ok(p.COACH_TOPICS.article.rule.includes('Неисчисляемые'));
+for(const c of cards.filter(c=>c.recommendation))assert.ok(c.recommendation.en&&c.recommendation.why);
+console.log('Contextual article alternatives and natural speech recommendations passed');

@@ -907,7 +907,7 @@
    "id": "d08-01",
    "ch": 8,
    "type": "choice",
-   "q": "I'm making ___ dictionary.",
+   "q": "I'm making ___ dictionary. (один из многих)",
    "options": [
     "a",
     "an",
@@ -915,7 +915,7 @@
     "—"
    ],
    "answer": "a",
-   "why": "Один из многих словарей: a. Ошибка из занятия: «dictionary of English» без артикля.",
+   "why": "Один неконкретный словарь: a dictionary. Если речь об известном словаре, возможно the dictionary.",
    "mine": true,
    "cat": "rule"
   },
@@ -923,7 +923,7 @@
    "id": "d08-02",
    "ch": 8,
    "type": "choice",
-   "q": "It is ___ app.",
+   "q": "It is ___ app. (одно из многих)",
    "options": [
     "an",
     "a",
@@ -931,7 +931,7 @@
     "—"
    ],
    "answer": "an",
-   "why": "app начинается с гласного звука: an.",
+   "why": "Один неконкретный предмет: an app (гласный звук). The app — конкретное известное приложение.",
    "mine": false,
    "cat": "rule"
   },
@@ -955,7 +955,7 @@
    "id": "d08-04",
    "ch": 8,
    "type": "choice",
-   "q": "I need ___ money.",
+   "q": "I need ___ money. (деньги вообще, не конкретная сумма)",
    "options": [
     "—",
     "a",
@@ -963,7 +963,7 @@
     "the"
    ],
    "answer": "—",
-   "why": "money неисчисляемое слово: артикль не нужен. Ошибка из занятия: «I need a money».",
+   "why": "Money неисчисляемое: I need money. Если речь об известных деньгах, можно I need the money. A money в этом значении неверно.",
    "mine": true,
    "cat": "rule"
   },
@@ -979,7 +979,7 @@
     "—"
    ],
    "answer": "the",
-   "why": "Речь о конкретных данных: the. Ошибка из занятия: «I check all statistics sheets».",
+   "why": "Речь о конкретных данных: all the statistics. Без указания конкретного набора также возможно all statistics.",
    "mine": true,
    "cat": "rule"
   },
@@ -1003,7 +1003,7 @@
    "id": "d08-07",
    "ch": 8,
    "type": "choice",
-   "q": "He is ___ seller.",
+   "q": "He is ___ seller. (профессия)",
    "options": [
     "a",
     "an",
@@ -1011,7 +1011,7 @@
     "—"
    ],
    "answer": "a",
-   "why": "seller начинается с согласного звука: a.",
+   "why": "Когда называем профессию, обычно a seller. The seller — конкретный продавец, о котором уже знают.",
    "mine": false,
    "cat": "rule"
   },
@@ -1027,7 +1027,7 @@
     "—"
    ],
    "answer": "a",
-   "why": "Профессия: as + a + слово. taxi: согласный звук, значит a.",
+   "why": "Для профессии: as a taxi driver. The taxi driver может обозначать конкретного водителя, но здесь спрашивают о профессии.",
    "mine": true,
    "cat": "rule"
   },
@@ -1323,15 +1323,15 @@
    "id": "d11-05",
    "ch": 11,
    "type": "choice",
-   "q": "Imabu ___ shows sales.",
+   "q": "Imabu ___ shows sales. (выбери правильную форму слова software)",
    "options": [
     "software",
-    "app",
     "softwares",
-    "a software"
+    "a software",
+    "an software"
    ],
    "answer": "software",
-   "why": "software неисчисляемое: без a и без -s.",
+   "why": "Software — неисчисляемое существительное: software или the software, но не a software и не softwares в этом значении.",
    "mine": false,
    "cat": "word"
   },

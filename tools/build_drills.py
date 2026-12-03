@@ -128,17 +128,17 @@ C(7, "I ___ work tomorrow. (отрицание с will)", ["won't", "don't", "di
 T(7, "Я не знаю.", "I don't know", ["I do not know", "I don't know."], "don't + know.", mine=True)
 
 # ---------------- 8. Артикли ----------------
-C(8, "I'm making ___ dictionary.", ["a", "an", "the", "—"], "a",
-  "Один из многих словарей: a. Ошибка из занятия: «dictionary of English» без артикля.", mine=True)
-C(8, "It is ___ app.", ["an", "a", "the", "—"], "an", "app начинается с гласного звука: an.")
+C(8, "I'm making ___ dictionary. (один из многих)", ["a", "an", "the", "—"], "a",
+  "Один неконкретный словарь: a dictionary. Если речь об известном словаре, возможно the dictionary.", mine=True)
+C(8, "It is ___ app. (одно из многих)", ["an", "a", "the", "—"], "an", "Один неконкретный предмет: an app (гласный звук). The app — конкретное известное приложение.")
 C(8, "I found a bug. ___ bug is small.", ["The", "A", "An", "—"], "The", "Баг уже упоминали, он известен обоим: the.")
-C(8, "I need ___ money.", ["—", "a", "an", "the"], "—",
-  "money неисчисляемое слово: артикль не нужен. Ошибка из занятия: «I need a money».", mine=True)
+C(8, "I need ___ money. (деньги вообще, не конкретная сумма)", ["—", "a", "an", "the"], "—",
+  "Money неисчисляемое: I need money. Если речь об известных деньгах, можно I need the money. A money в этом значении неверно.", mine=True)
 C(8, "I check all ___ statistics. (конкретные данные)", ["the", "a", "an", "—"], "the",
-  "Речь о конкретных данных: the. Ошибка из занятия: «I check all statistics sheets».", mine=True)
+  "Речь о конкретных данных: all the statistics. Без указания конкретного набора также возможно all statistics.", mine=True)
 C(8, "I like ___ statistics. (вообще)", ["—", "the", "a", "an"], "—", "Говорим вообще: артикль не нужен.")
-C(8, "He is ___ seller.", ["a", "an", "the", "—"], "a", "seller начинается с согласного звука: a.")
-C(8, "She works as ___ taxi driver.", ["a", "an", "the", "—"], "a", "Профессия: as + a + слово. taxi: согласный звук, значит a.", mine=True)
+C(8, "He is ___ seller. (профессия)", ["a", "an", "the", "—"], "a", "Когда называем профессию, обычно a seller. The seller — конкретный продавец, о котором уже знают.")
+C(8, "She works as ___ taxi driver.", ["a", "an", "the", "—"], "a", "Для профессии: as a taxi driver. The taxi driver может обозначать конкретного водителя, но здесь спрашивают о профессии.", mine=True)
 
 # ---------------- 9. Сравнение ----------------
 C(9, "The app is ___ than before. (cool; форма -er)", ["cooler", "more cool", "coolest", "most cool"], "cooler",
@@ -174,8 +174,8 @@ C(11, "Maybe at ___.", ["1 p.m.", "13 o'clock", "one hour", "on 13"], "1 p.m.",
   "o'clock говорим с 1–12. Для 13:00 естественнее 1 p.m. или 13:00.", mine=True, prompt="Как сказать «в час дня»?")
 C(11, "I like the ___. (приложение на телефоне)", ["app", "software", "soft", "program of phone"], "app",
   "App — отдельное приложение на телефоне или компьютере. Software — программное обеспечение в более широком смысле.", cat="word")
-C(11, "Imabu ___ shows sales.", ["software", "app", "softwares", "a software"], "software",
-  "software неисчисляемое: без a и без -s.", cat="word")
+C(11, "Imabu ___ shows sales. (выбери правильную форму слова software)", ["software", "softwares", "a software", "an software"], "software",
+  "Software — неисчисляемое существительное: software или the software, но не a software и не softwares в этом значении.", cat="word")
 C(11, "Как пишется «программа» (software)?", ["software", "softweare", "sowtware", "softwere"], "software", "soft + ware. Ошибка из занятия: «softweare».", mine=True, cat="spell")
 C(11, "Как пишется «красивый»?", ["beautiful", "beautifull", "beutiful", "beatiful"], "beautiful", "В конце одна l: beautiful. Ошибка из занятия: «beautifull».", mine=True, cat="spell")
 C(11, "Как пишется «сегодня»?", ["today", "tooday", "todai", "to day"], "today", "Одно o в середине. Ошибка из занятия: «tooday».", mine=True, cat="spell")
