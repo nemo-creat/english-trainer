@@ -115,3 +115,25 @@ assert.equal(p.dueCoach(cs,'2026-12-04'),null);
 assert.equal(cs.coachStats.agreement.ok,2);
 for(const t of Object.values(p.COACH_TOPICS)){assert.ok(t.tasks.length>=3);for(const q of t.tasks)assert.ok(q[2].includes(q[3]));}
 console.log('Coach transfer and delayed review tests passed');
+
+const gday='2026-12-03';
+assert.equal(p.ratingDays({stage:0},'good',gday),1);
+assert.equal(p.ratingDays({stage:0},'easy',gday),3);
+assert.equal(p.ratingDays({stage:2},'good',gday),7);
+assert.equal(p.ratingDays({stage:2},'easy',gday),14);
+assert.equal(p.ratingDays({stage:5},'easy',gday),30);
+assert.equal(p.ratingDays({stage:5},'again',gday),0);
+assert.equal(p.intervalLabel(1),'Через 1 день');
+assert.equal(p.intervalLabel(3),'Через 3 дня');
+assert.equal(p.intervalLabel(14),'Через 14 дней');
+assert.equal(p.resultProgress(0,5,true),1);
+assert.equal(p.resultProgress(0,5,false),0);
+assert.equal(p.resultProgress(5,5,true),5);
+assert.ok(p.lookupWord('My',cards).some(x=>x.ru.includes('мой')));
+assert.ok(p.lookupWord('software',cards).some(x=>x.ru.includes('программа')));
+assert.ok(p.lookupWord('shows',cards).some(x=>x.ru.includes('показывать')));
+assert.ok(p.lookupWord('sales',cards).some(x=>x.ru.includes('продажи')));
+assert.ok(p.lookupWord("doesn't",cards).some(x=>x.ru.includes('does not')));
+assert.equal(p.lookupWord('zzunknown',cards).length,0);
+assert.ok(p.COACH_COMPARE.agreement.every(x=>x.length===2&&x[1]));
+console.log('Glossary, answer progress and review interval tests passed');

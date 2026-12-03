@@ -5,12 +5,12 @@
  async function run(){
   retry.disabled=true;status.textContent='Проверяю новую версию. Прогресс останется на месте.';
   try{
-    if(!('serviceWorker' in navigator)){location.replace('./?v=9');return;}
+    if(!('serviceWorker' in navigator)){location.replace('./?v=10');return;}
     const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
     await reg.update().catch(()=>{});
     for(let i=0;i<25;i++){
       if(Number((await version(navigator.serviceWorker.controller)).split('-v')[1])>=9){
-        status.textContent='Новая версия готова.';location.replace('./?v=9');return;
+        status.textContent='Новая версия готова.';location.replace('./?v=10');return;
       }
       await new Promise(r=>setTimeout(r,400));
     }

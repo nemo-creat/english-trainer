@@ -449,6 +449,33 @@
     }
   }
 
+
+  var BASIC_GLOSS={"i":"я","you":"ты; вы","he":"он","she":"она","it":"это; оно; он/она о предмете","we":"мы","they":"они","my":"мой, моя, моё, мои","your":"твой; ваш","his":"его","her":"её; ей","our":"наш","their":"их","me":"меня; мне","him":"его; ему","us":"нас; нам","them":"их; им","this":"этот; это","that":"тот; то; что","these":"эти","those":"те","a":"неопределённый артикль перед согласным звуком","an":"неопределённый артикль перед гласным звуком","the":"определённый артикль: конкретное или известное","am":"форма be с I: быть","is":"форма be с he/she/it: быть","are":"форма be с you/we/they: быть","be":"быть","was":"был, была, было","were":"были; был/была с you","do":"делать; вспомогательный глагол в вопросах и отрицаниях","does":"делает; вспомогательный глагол с he/she/it","did":"делал; вспомогательный глагол прошедшего времени","not":"не","no":"нет; никакой","yes":"да","will":"вспомогательный глагол будущего времени","can":"мочь; уметь","could":"мог; вежливое «могли бы»","would":"бы; в вежливых просьбах","should":"следует; стоило бы","have":"иметь; иногда вспомогательный глагол","has":"имеет; форма have с he/she/it","had":"имел; прошедшая форма have","i'm":"I am — я (форма be)","you're":"you are — ты/вы (форма be)","he's":"he is / he has — зависит от контекста","she's":"she is / she has — зависит от контекста","it's":"it is / it has — зависит от контекста","we're":"we are — мы (форма be)","they're":"they are — они (форма be)","don't":"do not — не (I/you/we/they)","doesn't":"does not — не (he/she/it)","didn't":"did not — не (прошедшее время)","isn't":"is not — не является","aren't":"are not — не являются","can't":"cannot — не могу/не может","won't":"will not — не буду/не будет","i'll":"I will — я буду","i'd":"I would / I had — зависит от контекста","that's":"that is / that has — зависит от контекста","where's":"where is — где находится","and":"и","or":"или","but":"но","because":"потому что","if":"если","when":"когда","where":"где; куда","what":"что; какой","why":"почему","how":"как","who":"кто","which":"который; какой","in":"в; внутри","on":"на; в (с днями и датами)","at":"в; у; в точке или в указанное время","to":"к; в; показатель инфинитива","from":"из; от","with":"с","without":"без","for":"для; на; в течение","by":"у; посредством; к сроку","of":"из; принадлежность или связь","about":"о; около","as":"как; в качестве","into":"внутрь; в","than":"чем (в сравнении)","before":"до; перед; раньше","after":"после","some":"немного; несколько","any":"какой-либо; любой","all":"все; весь","every":"каждый","many":"много (исчисляемое)","much":"много (неисчисляемое)","more":"больше; более","less":"меньше; менее","one":"один","two":"два","three":"три","eight":"восемь","day":"день","days":"дни","today":"сегодня","yesterday":"вчера","tomorrow":"завтра","now":"сейчас","right":"правый; правильный; прямо (right now)","morning":"утро","night":"ночь","week":"неделя","last":"прошлый; последний","home":"дом; домой","here":"здесь; сюда","there":"там; туда; there is/are сообщает о наличии","please":"пожалуйста","thanks":"спасибо","thank":"благодарить","very":"очень","too":"тоже; слишком","again":"снова","just":"просто; только что","only":"только","always":"всегда","never":"никогда","ready":"готовый","busy":"занятой","normal":"обычный, нормальный","good":"хороший","cool":"крутой; прохладный","big":"большой","new":"новый","old":"старый","small":"маленький","nearest":"ближайший","near":"рядом; близко","like":"нравиться; как, подобно","likes":"нравится (форма like с he/she/it)","make":"делать, создавать","makes":"делает, создаёт","making":"форма -ing от make — делать, создавать","use":"использовать; использование","uses":"использует (форма use с he/she/it)","using":"форма -ing от use — использовать","used":"использовал; использованный","open":"открывать; открытый","close":"закрывать; близкий","change":"изменять; изменение","stay":"оставаться; проживать","go":"идти; ехать","goes":"идёт; едет","went":"пошёл; поехал","get":"получать; добираться","know":"знать","knows":"знает","find":"находить","found":"нашёл","see":"видеть","meet":"встречать; знакомиться","take":"брать; делать (в устойчивых сочетаниях)","give":"давать","repeat":"повторять","say":"говорить; сказать","tell":"рассказывать; сообщать","ask":"спрашивать; просить","choose":"выбирать","select":"выбирать","set":"установить; настроить","check":"проверять","show":"показывать","help":"помогать","fix":"исправлять","cook":"готовить еду","cooking":"форма -ing от cook — готовить","read":"читать","reading":"читать, чтение (форма -ing)","learn":"изучать","study":"учиться; изучать","work":"работать; работа","phone":"телефон","program":"программа","computer":"компьютер","screen":"экран","button":"кнопка","file":"файл","language":"язык","dictionary":"словарь","word":"слово","words":"слова","sentence":"предложение","answer":"ответ; отвечать","question":"вопрос","money":"деньги","data":"данные","milk":"молоко","sugar":"сахар","ice":"лёд","cold":"холодный","hot":"горячий","bananas":"бананы","banana":"банан","eggs":"яйца","egg":"яйцо","fish":"рыба; рыбачить","sandwiches":"сэндвичи","sandwich":"сэндвич","lunch":"обед","dinner":"ужин","taxi":"такси","driver":"водитель","people":"люди","time":"время","place":"место","way":"способ; путь","thing":"вещь; дело","things":"вещи; дела","else":"ещё; другой","anything":"что-нибудь; что-либо","something":"что-то","slowly":"медленно","slower":"медленнее","available":"доступный; имеющийся","default":"по умолчанию","settings":"настройки","wi-fi":"Wi-Fi, беспроводная сеть","bluetooth":"Bluetooth, беспроводная связь"};
+  var COACH_COMPARE={"agreement":[["I show.","Я показываю."],["She shows.","Она показывает."],["They show.","Они показывают."]],"be":[["I am ready.","Я готов."],["She is busy.","Она занята."],["They are here.","Они здесь."]],"order":[["I drink tea.","Я пью чай."],["She checks sales.","Она проверяет продажи."]],"continuous":[["I work every day.","Я работаю каждый день."],["I am working now.","Я сейчас работаю."]],"past":[["I work every day.","Я работаю каждый день."],["I worked yesterday.","Я работал вчера."]],"future":[["I will work.","Я буду работать."],["She will work.","Она будет работать."]],"question":[["Do you work?","Ты работаешь?"],["Does she work?","Она работает?"]],"did":[["Did you work yesterday?","Ты работал вчера?"],["Did she check sales?","Она проверяла продажи?"]],"negative":[["I don't work.","Я не работаю."],["She doesn't work.","Она не работает."]],"pastnegative":[["I worked yesterday.","Я работал вчера."],["I didn't work yesterday.","Я не работал вчера."]],"article":[["a phone / an app","телефон / приложение (неконкретные)"],["I found a bug. The bug is small.","Я нашёл баг. Этот баг небольшой."]],"compare":[["small → smaller","маленький → меньше"],["good → better","хороший → лучше"],["beautiful → more beautiful","красивый → красивее"]],"like":[["I like reading.","Мне нравится читать."],["I like to read.","Мне нравится читать."]],"infinitive":[["I want to drink.","Я хочу пить."],["I need to work.","Мне нужно работать."]],"breakfast":[["I drink tea for breakfast.","Я пью чай на завтрак."],["I eat fish for dinner.","Я ем рыбу на ужин."]]};
+  function lookupWord(word,cards){
+    var key=norm(word),all=cards||[],out=[],seen=Object.create(null);
+    if(!key||key.indexOf(' ')!==-1)return [];
+    function add(base,ru,detail){if(!ru||seen[ru])return;seen[ru]=true;out.push({base:base,ru:ru,detail:detail});}
+    all.forEach(function(c){if(c.type==='word'&&c.en&&norm(c.en).replace(/^to /,'')===key)add(c.en,c.ru,'Из словаря');});
+    if(Object.prototype.hasOwnProperty.call(BASIC_GLOSS,key))add(key,BASIC_GLOSS[key],'Базовое значение');
+    // Only known lexical frames, not fuzzy matches, supply definitions of inflected verbs.
+    all.forEach(function(c){(c.sentenceFrames||[]).forEach(function(fr){
+      var v=norm(fr.verb||''),third=norm(fr.third||'');
+      if(!v||v.indexOf(' ')!==-1||key!==third||third===v)return;
+      var vc=all.find(function(x){return x.type==='word'&&x.en&&norm(x.en).replace(/^to /,'')===v;});
+      add(v,vc?vc.ru:BASIC_GLOSS[v],'Форма глагола с he/she/it');
+    });});
+    var explicit={worked:'work',working:'work',checked:'check',checking:'check',fixed:'fix',fixing:'fix',helped:'help',helping:'help',shown:'show',showing:'show',studies:'study',studied:'study',studying:'study',drinking:'drink',drank:'drink',eating:'eat',ate:'eat',bought:'buy',buying:'buy',paid:'pay',paying:'pay',spoke:'speak',speaking:'speak',learned:'learn',learning:'learn',wanted:'want',needed:'need',walked:'walk',walking:'walk',running:'run',running:'run',sellers:'seller',bugs:'bug',apps:'app',phones:'phone',notifications:'notification'};
+    if(!out.length&&Object.prototype.hasOwnProperty.call(explicit,key)){
+      var base=explicit[key],c=all.find(function(c){return c.type==='word'&&c.en&&norm(c.en).replace(/^to /,'')===base;});
+      add(base,c?c.ru:BASIC_GLOSS[base],'Основное слово; форма зависит от контекста');
+    }
+    return out.slice(0,4);
+  }
+  function ratingDays(rec,rating,day){return daysBetween(day,applyRating(rec,rating,day).due);}
+  function intervalLabel(n){if(n===0)return 'Сегодня';if(n===1)return 'Через 1 день';return 'Через '+n+' '+(n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'дня':'дней');}
+  function resultProgress(done,total,completed){return Math.min(total,done+(completed?1:0));}
+
   function chapterStats(drills, prog) {
     var res = {};
     drills.forEach(function (d) {
@@ -693,7 +720,7 @@
   var pure = {
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
     sentenceTasks: sentenceTasks, selectSentenceTasks: selectSentenceTasks,
-    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,COACH_TOPICS:COACH_TOPICS,coachTopic:coachTopic,coachExercise:coachExercise,scheduleCoach:scheduleCoach,dueCoach:dueCoach,markCoach:markCoach,
+    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,COACH_TOPICS:COACH_TOPICS,coachTopic:coachTopic,coachExercise:coachExercise,scheduleCoach:scheduleCoach,dueCoach:dueCoach,markCoach:markCoach,lookupWord:lookupWord,ratingDays:ratingDays,intervalLabel:intervalLabel,resultProgress:resultProgress,COACH_COMPARE:COACH_COMPARE,
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
@@ -838,7 +865,7 @@
     return 'через ' + d + ' дн.';
   }
 
-  function answerBlock(card) {
+  function answerBlock(card, interactive) {
     var h = '';
     if (card.type === 'rule') {
       h += '<div class="ru">' + escBr(card.back) + '</div>';
@@ -847,10 +874,10 @@
       h += '<div class="line"><div class="big">' + esc(full) + '</div>' + speakBtn(full) + '</div>';
       if (card.ru) h += '<div class="ru muted">' + esc(card.ru) + '</div>';
     } else {
-      h += '<div class="line"><div class="big">' + esc(card.en) + '</div><div>' + speakBtn(card.en) + '</div></div>';
+      h += '<div class="line"><div class="big">' + (interactive?tappableWords(card.en):esc(card.en)) + '</div><div>' + speakBtn(card.en) + '</div></div>';
       h += '<div class="ru">' + esc(card.ru) + '</div>';
       if (card.ex) {
-        h += '<div class="ex"><div class="line"><div>' + esc(card.ex) + '</div>' + speakBtn(card.ex) + '</div>' +
+        h += '<div class="ex"><div class="line"><div>' + (interactive?tappableWords(card.ex):esc(card.ex)) + '</div>' + speakBtn(card.ex) + '</div>' +
           (card.exRu ? '<div class="muted small">' + esc(card.exRu) + '</div>' : '') + '</div>';
       }
     }
@@ -1026,7 +1053,7 @@
     if(def){
       h+='<section class="coach-explain"><h3>Почему?</h3><p>'+esc(def.rule)+'</p>';
       if(why&&why!==def.rule)h+='<p class="coach-context">'+escBr(why)+'</p>';
-      h+='<div class="coach-examples"><div class="coach-kicker">СРАВНИ</div>'+def.examples.map(function(e){return '<div>'+esc(e)+'</div>';}).join('')+'</div></section>';
+      h+=comparisonHTML(c.exercise.topic)+'</section>';
     }else if(why||(issues&&issues.length)){
       h+='<section class="coach-explain"><h3>Разбор ответа</h3>'+(why?'<p>'+escBr(why)+'</p>':'')+((issues||[]).map(function(i){return '<div class="coach-detail">'+esc(i.note||((i.got||'—')+' → '+(i.want||'—')))+'</div>';}).join(''))+'</section>';
     }return h;
@@ -1040,22 +1067,58 @@
     return '<div class="topbar"><div><div class="eyebrow">ПОВТОРЕНИЕ</div><h2>'+esc(def.title)+'</h2></div></div><div class="panel exercise-card">'+coachPracticeHTML(c)+(c.selected!==null?explanationHTML([],null,c):'')+'</div><button class="btn primary" data-act="coach-finish">'+(c.selected===null?'Пропустить пока':'Продолжить')+'</button>';
   }
 
+
+  function tappableWords(text,highlight){
+    var str=String(text||''),re=/[A-Za-z]+(?:['’][A-Za-z]+)*(?:-[A-Za-z]+)*/g,last=0,h='',m;
+    while((m=re.exec(str))){var w=m[0];h+=esc(str.slice(last,m.index))+'<button type="button" class="gloss-word'+(highlight?' highlighted':'')+'" data-act="word-gloss" data-word="'+esc(w)+'" aria-label="'+esc(w+' — перевод и произношение')+'">'+esc(w)+'</button>';last=m.index+w.length;}
+    return h+esc(str.slice(last));
+  }
+  function glossHint(){return '<p class="gloss-hint">'+uiIcon('book')+' Нажми на слово, чтобы узнать перевод</p>';}
+  function openWordGloss(word){
+    if(!word)return;var old=document.getElementById('word-gloss-dialog');if(old)old.remove();
+    var defs=lookupWord(word,cards);
+    var h='<dialog id="word-gloss-dialog" class="word-gloss-dialog" aria-labelledby="word-gloss-title"><div class="gloss-sheet"><div class="gloss-head"><div><div class="eyebrow">СЛОВО И ПРОИЗНОШЕНИЕ</div><h2 id="word-gloss-title">'+esc(word)+'</h2></div><button type="button" class="icon-btn" data-act="word-close" aria-label="Закрыть">✕</button></div>';
+    h+=defs.length?defs.map(function(d){return '<div class="gloss-definition"><div class="gloss-base">'+esc(d.base)+'</div><b>'+esc(d.ru)+'</b><div class="small muted">'+esc(d.detail)+'</div></div>';}).join(''):'<p class="muted">В локальном словаре пока нет перевода этого слова. Разберём его на уроке с бади.</p>';
+    if(defs.length)h+='<p class="small muted">Словарные значения: точный перевод зависит от контекста.</p>';
+    h+=ttsOk?'<div class="row"><button class="btn primary" data-act="speak" data-text="'+esc(word)+'">Прослушать</button><button class="btn ghost" data-act="slow" data-text="'+esc(word)+'">Медленно</button></div>':'<p class="small muted">Озвучка в этом браузере недоступна.</p>';
+    h+='<button class="btn ghost small" data-act="word-close">Вернуться к заданию</button></div></dialog>';
+    root.insertAdjacentHTML('beforeend',h);
+    var dlg=document.getElementById('word-gloss-dialog');if(!dlg)return;
+    dlg.addEventListener('close',function(){dlg.remove();});dlg.addEventListener('click',function(e){if(e.target===dlg)closeWordGloss();});
+    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  }
+  function closeWordGloss(){var dlg=document.getElementById('word-gloss-dialog');if(dlg){if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.remove();}}
+  function ratingButton(card,rating,label,cls){
+    return '<button class="btn rating-btn '+cls+'" data-act="rate" data-rating="'+rating+'"><span>'+esc(label)+'</span><small>'+esc(intervalLabel(ratingDays(state.cards[card.id],rating,today())))+'</small></button>';
+  }
+  function comparisonHTML(topic){
+    var rows=COACH_COMPARE[topic];if(!rows)return '';
+    return '<div class="coach-examples"><div class="coach-kicker">СРАВНИ</div>'+rows.map(function(r){return '<div class="compare-row"><div class="compare-en">'+tappableWords(r[0])+'</div><div class="coach-translation">'+esc(r[1])+'</div></div>';}).join('')+'</div>';
+  }
+  function correctRecap(item,why){
+    var topic=coachTopic(item,[]);if(!topic&&item.task)topic=item.task.form==='question'?'question':item.task.form==='negative'?'negative':'agreement';
+    var def=COACH_TOPICS[topic];
+    if(!def)return why?'<p class="coach-context">'+escBr(why)+'</p>':'';
+    return '<section class="coach-explain"><h3>Почему правильно?</h3>'+(why?'<p class="coach-context">'+escBr(why)+'</p>':'')+'<p>'+esc(def.rule)+'</p>'+comparisonHTML(topic)+'</section>';
+  }
+
   function sessionHTML() {
     var item = session.queue[0];
     if (!item) return doneHTML();
     var card = item.card, mode = item.mode;
-    var pct = Math.round((session.done / session.total) * 100);
+    var answered=session.step==='result'&&session.result&&(session.result.status==='ok'||session.result.status==='close');
+    var complete=resultProgress(session.done,session.total,!!answered);
+    var pct = Math.round((complete / session.total) * 100);
     var h = '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Выйти">✕</button>' +
       '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="badge">' + session.done + '/' + session.total + '</div></div>';
+      '<div class="badge" aria-label="Завершено карточек">' + complete + '/' + session.total + '</div></div>';
 
     var asking = session.step === 'ask';
     h += '<div class="panel">';
 
     if (mode === 'learn') {
-      h += '<div class="tag">Новое</div>' + answerBlock(card) + '<div class="stack" style="margin-top:14px">' + micBtn(card.en) + '</div></div>';
-      h += '<div class="row"><button class="btn" data-act="rate" data-rating="easy">Уже знаю</button>' +
-        '<button class="btn primary" data-act="rate" data-rating="good">Запомню</button></div>';
+      h += '<div class="tag">Новое</div>' + answerBlock(card,true) + glossHint() + '<div class="stack" style="margin-top:14px">' + micBtn(card.en) + '</div></div>';
+      h += '<div class="row">'+ratingButton(card,'easy','Уже знаю','ghost')+ratingButton(card,'good','Запомню','primary')+'</div>';
       return h;
     }
 
@@ -1063,7 +1126,7 @@
       if (card.type === 'rule') {
         h += '<div class="tag">Правило</div><div class="big">' + escBr(card.front) + '</div>';
       } else {
-        h += '<div class="tag">Вспомни перевод</div><div class="line"><div class="big">' + esc(card.en) + '</div>' + speakBtn(card.en) + '</div>';
+        h += '<div class="tag">Вспомни перевод</div><div class="line"><div class="big">' + (asking?esc(card.en):tappableWords(card.en)) + '</div>' + speakBtn(card.en) + '</div>';
       }
       if (asking) {
         h += '</div><button class="btn primary" data-act="reveal">Показать ответ</button>';
@@ -1073,14 +1136,12 @@
           h += '<div class="ru">' + escBr(card.back) + '</div>' + (card.note ? '<div class="note">' + escBr(card.note) + '</div>' : '');
         } else {
           h += '<div class="ru">' + esc(card.ru) + '</div>';
-          if (card.ex) h += '<div class="ex"><div class="line"><div>' + esc(card.ex) + '</div>' + speakBtn(card.ex) + '</div>' +
+          if (card.ex) h += '<div class="ex"><div class="line"><div>' + tappableWords(card.ex) + '</div>' + speakBtn(card.ex) + '</div>' +
             (card.exRu ? '<div class="muted small">' + esc(card.exRu) + '</div>' : '') + '</div>';
           if (card.note) h += '<div class="note">' + escBr(card.note) + '</div>';
           h += '<div class="stack" style="margin-top:12px">' + micBtn(card.en) + '</div>';
         }
-        h += '</div><div class="row"><button class="btn bad" data-act="rate" data-rating="again">Не помню</button>' +
-          '<button class="btn good" data-act="rate" data-rating="good">Помню</button>' +
-          '<button class="btn" data-act="rate" data-rating="easy">Легко</button></div>';
+        h += '</div><div class="row rating-row">'+ratingButton(card,'again','Не помню','ghost')+ratingButton(card,'good','Помню','primary')+ratingButton(card,'easy','Легко','ghost')+'</div>';
       }
       return h;
     }
@@ -1105,14 +1166,15 @@
         '<button class="btn ghost small" data-act="idk" style="margin-top:8px">Не знаю</button></div>';
     } else {
       var r=session.result,ans=mode==='cloze'?card.answer:card.en,full=mode==='cloze'?card.text.replace('___',card.answer):card.en;
-      h='<div class="topbar exercise-top"><button class="icon-btn" data-act="home" aria-label="Выйти">✕</button><div class="progress"><i style="width:'+pct+'%"></i></div><div class="badge">'+session.done+'/'+session.total+'</div></div><div class="panel exercise-card"><div class="tag">'+(mode==='cloze'?'Вставь слово':mode==='listen'?'Аудирование':'Перевод')+'</div>'+
-      '<div class="line"><div class="exercise-answer">'+(mode==='cloze'?esc(card.text.split('___')[0])+'<mark>'+esc(card.answer)+'</mark>'+esc(card.text.split('___').slice(1).join('___')):esc(full))+'</div>'+speakBtn(full)+'</div>'+
-      (card.ru?'<p class="coach-translation">'+esc(card.ru)+'</p>':'')+feedbackHTML(r.status,r.given,ans);
-      if(r.status==='ok'){if(card.note)h+='<p class="coach-context">'+escBr(card.note)+'</p>';if(card.ex)h+='<div class="ex"><div class="line">'+esc(card.ex)+speakBtn(card.ex)+'</div><div class="coach-translation">'+esc(card.exRu||'')+'</div></div>';}
+      h='<div class="topbar exercise-top"><button class="icon-btn" data-act="home" aria-label="Выйти">✕</button><div class="progress"><i style="width:'+pct+'%"></i></div><div class="badge" aria-label="Завершено карточек">'+complete+'/'+session.total+'</div></div><div class="panel exercise-card"><div class="tag">'+(mode==='cloze'?'Вставь слово':mode==='listen'?'Аудирование':'Перевод')+'</div>'+
+      '<div class="line"><div class="exercise-answer">'+(mode==='cloze'?tappableWords(card.text.split('___')[0])+tappableWords(card.answer,true)+tappableWords(card.text.split('___').slice(1).join('___')):tappableWords(full))+'</div>'+speakBtn(full)+'</div>'+
+      (card.ru?'<p class="coach-translation">'+esc(card.ru)+'</p>':'')+glossHint()+feedbackHTML(r.status,r.given,ans);
+      if(r.status==='ok'){h+=correctRecap(item,card.note);if(card.ex)h+='<div class="ex"><div class="line"><div>'+tappableWords(card.ex)+'</div>'+speakBtn(card.ex)+'</div><div class="coach-translation">'+esc(card.exRu||'')+'</div></div>';}
       else h+=explanationHTML(r.diag&&r.diag.issues,card.note,r.coach);
       h+=coachPracticeHTML(r.coach)+'</div>';
-      if(r.status==='ok'||r.status==='close')h+='<div class="row"><button class="btn primary" data-act="rate" data-rating="good">Продолжить</button><button class="btn ghost" data-act="rate" data-rating="easy">Было легко</button></div>';
-      else h+='<div class="stack"><button class="btn primary" data-act="rate" data-rating="again">Продолжить · повторим</button>'+((r.status==='bad'&&mode==='type'&&!r.coach&&!(r.diag&&r.diag.issues.some(function(x){return x.t==='rule';})))?'<button class="btn ghost small" data-act="rate" data-rating="good">Другой допустимый перевод (самооценка)</button>':'')+'</div>';
+      if(r.status==='ok')h+='<div class="row">'+ratingButton(card,'good','Продолжить','primary')+ratingButton(card,'easy','Было легко','ghost')+'</div>';
+      else if(r.status==='close')h+='<div class="stack">'+ratingButton(card,'good','Продолжить','primary')+ratingButton(card,'again','Повторить написание','ghost')+'</div>';
+      else h+='<div class="stack">'+ratingButton(card,'again','Продолжить · повторим','primary')+((r.status==='bad'&&mode==='type'&&!r.coach&&!(r.diag&&r.diag.issues.some(function(x){return x.t==='rule';})))?'<button class="btn ghost small" data-act="rate" data-rating="good">Другой допустимый перевод (самооценка)</button>':'')+'</div>';
     }
     return h;
   }
@@ -1262,6 +1324,7 @@
     var item = session.queue.shift();
     var day = today();
     var res = session.result;
+    if(res&&res.status==='close'&&rating==='easy')rating='good';
     if(res&&(res.status==='bad'||res.status==='skip')&&(item.mode==='cloze'||res.coach||(res.diag&&res.diag.issues.some(function(i){return i.t==='rule';}))))rating='again';
     var isWord = item.card.type === 'word' || item.card.type === 'phrase';
     if (res && res.diag && (rating === 'again' || res.status === 'close')) noteIssues(res.diag.issues);
@@ -1758,10 +1821,12 @@
 
   function resultBlock(it){
     var r=it.result,h=feedbackHTML(r.close?'close':r.ok?'ok':'bad',r.given,it.answer);
-    if(it.kind==='type'||it.kind==='build')h+='<div class="line"><div class="exercise-answer">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>';
+    var answer=it.kind==='choice'&&it.q&&it.q.indexOf('___')!==-1?it.q.replace('___',it.answer==='—'?'':it.answer):it.answer;
+    if(/[A-Za-z]/.test(answer)&&!/[А-Яа-яЁё]/.test(answer))h+='<div class="line"><div class="exercise-answer">'+tappableWords(answer)+'</div>'+speakBtn(answer)+'</div>'+glossHint();
+    else if(it.kind==='type'||it.kind==='build')h+='<div class="exercise-answer">'+esc(it.answer)+'</div>';
     if(!r.ok||r.close)h+=explanationHTML(it.diag,it.why||(it.card&&it.card.note),r.coach);
-    else if(it.why)h+='<p class="coach-context">'+esc(it.why)+'</p>';
-    if(it.card&&!it.task&&!it.dialogue&&it.card.ex)h+='<div class="ex"><div class="line">'+esc(it.card.ex)+speakBtn(it.card.ex)+'</div><div class="coach-translation">'+esc(it.card.exRu||'')+'</div></div>';
+    else h+=correctRecap(it,it.why);
+    if(it.card&&!it.task&&!it.dialogue&&it.card.ex)h+='<div class="ex"><div class="line"><div>'+tappableWords(it.card.ex)+'</div>'+speakBtn(it.card.ex)+'</div><div class="coach-translation">'+esc(it.card.exRu||'')+'</div></div>';
     return h+coachPracticeHTML(r.coach);
   }
 
@@ -1769,10 +1834,11 @@
     var it = ts.items[0];
     if (!it) return tdoneHTML();
     var asking = ts.step === 'ask';
-    var pct = Math.round((ts.done / ts.total) * 100);
+    var complete=resultProgress(ts.done,ts.total,!asking);
+    var pct = Math.round((complete / ts.total) * 100);
     var h = '<div class="topbar"><button class="icon-btn" data-act="train" aria-label="Выйти">✕</button>' +
       '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="badge">' + ts.done + '/' + ts.total + '</div></div>';
+      '<div class="badge" aria-label="Выполнено заданий">' + complete + '/' + ts.total + '</div></div>';
 
     if (it.kind === 'pairs') {
       h += '<div class="panel"><div class="tag">Найди пары</div><p class="muted small">Нажми слово слева, потом его перевод справа.</p><div class="pairs"><div class="stack">';
@@ -1893,6 +1959,8 @@
       case 'continue': continueLesson(); break;
       case 'coach-pick': coachPick(parseInt(el.getAttribute('data-i'),10)); break;
       case 'coach-finish': coachFinish(); break;
+      case 'word-gloss': openWordGloss(el.getAttribute('data-word')); break;
+      case 'word-close': closeWordGloss(); break;
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
       case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
