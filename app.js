@@ -149,15 +149,60 @@
     return res;
   }
 
+
+  // Local personal vocabulary lives in the progress backup, never in the downloaded cards cache.
+  function vocabKey(v){return norm(v||'').replace(/ё/g,'е').replace(/^to /,'');}
+  function vocabSearch(cards,query){
+    var q=vocabKey(query);if(!q)return [];
+    var ru=/[а-яё]/i.test(q);
+    return cards.filter(function(c){return (c.type==='word'||c.type==='phrase')&&c.en&&c.ru;}).map(function(c){
+      var en=[c.en].concat(c.alts||[]).map(vocabKey), r=[vocabKey(c.ru)].concat(c.ru.split(/[,;\/]/).map(vocabKey));
+      var keys=ru?r:en, score=keys.indexOf(q)>=0?0:keys.some(function(k){return k.indexOf(q)>=0;})?1:99;
+      if(score===99&&q.length>=4&&!q.includes(' ')&&keys.some(function(k){return !k.includes(' ')&&lev(q,k)<=1;}))score=2;
+      return {card:c,score:score};
+    }).filter(function(x){return x.score<99;}).sort(function(a,b){return a.score-b.score||a.card.en.localeCompare(b.card.en);}).slice(0,30);
+  }
+  function focusWord(st,id,day){
+    var f=st.focus[id]||{requests:0};f.requests=(f.requests||0)+1;f.remaining=2;f.last=day;st.focus[id]=f;
+    if(st.cards[id])st.cards[id]=Object.assign({},st.cards[id],{due:day});
+  }
+  function focused(st,id){return !!(st.focus&&st.focus[id]&&st.focus[id].remaining>0);}
+  function focusRating(rec,rating,day,focus){
+    var next=applyRating(rec,rating,day);
+    if(focus&&focus.remaining>0&&rating!=='again'){
+      var days=Math.min(daysBetween(day,next.due),focus.remaining>=2?1:3);
+      next.due=addDays(day,days);
+    }
+    return next;
+  }
+  function makePersonalCard(st,cards,entry,day){
+    var en=String(entry.en||'').trim(),ru=String(entry.ru||'').trim(),ex=String(entry.ex||'').trim(),exRu=String(entry.exRu||'').trim();
+    if(!en||!ru||!/[A-Za-z]/.test(en)||/[А-Яа-яЁё]/.test(en)||!/[А-Яа-яЁё]/.test(ru)||en.length>240||ru.length>400||ex.length>500||exRu.length>500||!!ex!==!!exRu)throw Error('Укажи английское слово и русский перевод. Пример и его перевод заполняются парой.');
+    var existing=cards.find(function(c){return (c.type==='word'||c.type==='phrase')&&[c.en].concat(c.alts||[]).some(function(v){return vocabKey(v)===vocabKey(en);});});
+    if(existing)return {duplicate:existing};
+    var id='personal-'+(st.personalSeq+1);while(cards.some(function(c){return c.id===id;})||st.personal[id]){st.personalSeq++;id='personal-'+(st.personalSeq+1);}
+    st.personalSeq++;
+    var type=entry.type==='phrase'?'phrase':'word';
+    var c={id:id,type:type,en:en,ru:ru,lesson:day,personal:true};
+    if(ex){c.ex=ex;c.exRu=exRu;}
+    st.personal[id]=c;focusWord(st,id,day);return {card:c};
+  }
+  function combinedCards(base,st){
+    var ids=new Set(base.map(function(c){return c.id;}));
+    return base.concat(Object.values(st.personal||{}).filter(function(c){return c&&/^personal-\d+$/.test(c.id)&&!ids.has(c.id)&&typeof c.en==='string'&&typeof c.ru==='string'&&(c.type==='word'||c.type==='phrase');}));
+  }
+  function personalPriority(st,c){return focused(st,c.id)?0:c.personal?1:2;}
+
   function buildQueue(cards, state, day, newLimit, isOn) {
     var rec = function (c) { return state.cards[c.id]; };
     var newToday = cards.filter(function (c) { return rec(c) && rec(c).first === day; }).length;
     var due = cards.filter(function (c) { return rec(c) && rec(c).due <= day; });
     due.sort(function (a, b) {
-      return rec(a).due.localeCompare(rec(b).due) || rec(a).stage - rec(b).stage;
+      return Number(focused(state,b.id))-Number(focused(state,a.id)) || rec(a).due.localeCompare(rec(b).due) || rec(a).stage - rec(b).stage;
     });
     var room = Math.max(0, newLimit - newToday);
-    var pool = cards.filter(function (c) { return !rec(c) && (!isOn || isOn(c)); });
+    var pool = cards.filter(function (c) { return !rec(c) && (focused(state,c.id)||!isOn||isOn(c)); });
+    pool.sort(function(a,b){return personalPriority(state,a)-personalPriority(state,b);});
     return { due: due, fresh: pool.slice(0, room), newToday: newToday, newLeft: pool.length };
   }
 
@@ -185,6 +230,7 @@
       activity: (s && s.activity) || {},
       dialogue: (s && s.dialogue) || {},
       journal: (s && s.journal) || {},
+      personal:(s&&s.personal)||{},focus:(s&&s.focus)||{},pending:(s&&s.pending)||{},personalSeq:Math.max(0,Number(s&&s.personalSeq)||0),
       reinforce:(s && s.reinforce)||{},coachStats:(s && s.coachStats)||{}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
       weak: (s && s.weak) || {},       // слабые места: 'r:<глава>' или 'w:<слово>' -> {k, ch, w, bad, ok, last, ex}
       used: (s && s.used) || {}        // сколько раз слово использовано в собранных предложениях: id -> n
@@ -677,6 +723,9 @@
     L.push('Серия: ' + streak(st.days || {}, day) + ' дн. подряд; за последние 7 дней занимался в ' + days7 + ' из 7.');
     L.push('Слова по ступеням: ' + LADDER.map(function (n, i) { return n + ' ' + counts[i]; }).join(' | ') + '.');
     L.push('К повтору сегодня: ' + due + '.');
+    var personal=cards.filter(function(c){return c.personal||(st.focus||{})[c.id];});
+    if(personal.length)L.push('Мои слова (последние до 40): '+personal.slice(-40).map(function(c){return c.en+' — '+c.ru+(focused(st,c.id)?' [приоритет]':'');}).join('; ')+'.');
+    var pending=Object.values(st.pending||{});if(pending.length)L.push('Нужно разобрать и перевести: '+pending.slice(-40).map(function(x){return x.query;}).join('; ')+'.');
     var wl = weakList(st.weak || {});
     var rules = wl.filter(function (x) { return x.e.k === 'r'; }).slice(0, 5);
     var wds = wl.filter(function (x) { return x.e.k === 'w'; }).slice(0, 8);
@@ -726,22 +775,22 @@
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
     INTERVALS: INTERVALS, addDays: addDays, daysBetween: daysBetween, applyRating: applyRating,
     norm: norm, lev: lev, checkText: checkText, wordDiff: wordDiff, streak: streak,
-    buildQueue: buildQueue, modeFor: modeFor, normalizeState: normalizeState, fmtDate: fmtDate
+    buildQueue: buildQueue, modeFor: modeFor, normalizeState: normalizeState, fmtDate: fmtDate,vocabKey:vocabKey,vocabSearch:vocabSearch,focusWord:focusWord,focused:focused,focusRating:focusRating,makePersonalCard:makePersonalCard,combinedCards:combinedCards
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = pure;
   if (typeof document === 'undefined') return;
 
   /* ---------- состояние приложения ---------- */
   var root = document.getElementById('app');
-  var cards = [];
+  var cards = [], baseCards=[];
   var meta = {};
   var state = normalizeState(loadJSON(LS.progress, null));
   var settings = Object.assign({ newPerDay: 10, rate: 0.9, packs: {} }, loadJSON(LS.settings, {}));
   if (!settings.packs || typeof settings.packs !== 'object') settings.packs = {};
-  function isOn(c) { return packOn(c, settings.packs); }
+  function isOn(c) { return c.personal||focused(state,c.id)||packOn(c, settings.packs); }
   var view = 'home';
   var session = null;
-  var libQuery = '';
+  var libQuery = '', personalQuery='', personalDraft=null, personalNotice='', pendingKey=null;
   var drillData = { chapters: {}, drills: [] };
   var ts = null; // сессия тренажёра
 
@@ -920,7 +969,7 @@
     return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(UI_ICONS[name]||'')+'</svg>';
   }
   function bottomNavHTML() {
-    var group=({home:'home',plan:'home',train:'train',dialogues:'train',phone:'train',sentences:'train',library:'library',skills:'skills',journal:'skills',report:'skills',settings:'home'})[view];
+    var group=({home:'home',plan:'home',personal:'library',train:'train',dialogues:'train',phone:'train',sentences:'train',library:'library',skills:'skills',journal:'skills',report:'skills',settings:'home'})[view];
     if(!group)return '';
     return '<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-inner">'+[
       ['home','home','Урок'],['train','practice','Практика'],['library','book','Словарь'],['skills','chart','Прогресс']
@@ -1005,6 +1054,7 @@
     var h='<main class="home-screen"><header class="home-head"><div><div class="eyebrow">ENGLISH TRAINER</div><h1>Let’s learn!</h1><p class="muted small">Твой английский · каждый день</p></div><div class="head-actions"><span class="streak-pill" aria-label="Дней подряд: '+streak(state.days,day)+'">'+uiIcon('flame')+streak(state.days,day)+'</span><button class="head-settings" data-act="settings" aria-label="Настройки">'+uiIcon('gear')+'</button></div></header>';
     var headline=next?'Шаг за шагом к разговорному английскому':done===rows.length?'План практики выполнен!':'Продолжим в удобном темпе';
     h+='<section class="lesson-hero"><div class="hero-top"><span class="eyebrow">УРОК НА СЕГОДНЯ</span><span class="hero-pill">'+done+'/'+rows.length+' блоков</span></div><h2>'+headline+'</h2><div class="hero-progress" role="progressbar" aria-label="Блоки урока" aria-valuemin="0" aria-valuemax="'+rows.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/rows.length*100)+'%"></i></div><div class="hero-next">'+(next?'Следующий шаг: '+esc(next.title):!live?'Живой разговор и журнал доступны в плане.':'Можно разобрать ошибки или повторить материал.')+'</div><button class="btn primary hero-cta" data-act="continue">'+(next?'Продолжить обучение':'Открыть план дня')+uiIcon('arrow')+'</button>'+(next?'<button class="hero-link" data-act="plan">Весь план дня</button>':'')+'</section>';
+    h+='<button class="personal-quick" data-act="personal"><span class="personal-plus">+</span><span><b>Мне не хватило слова</b><small>Добавить или вернуть в повторение</small></span>'+uiIcon('arrow')+'</button>';
     h+='<div class="section-heading"><h2>Твой прогресс</h2><button data-act="skills" class="text-link">Подробнее '+uiIcon('arrow')+'</button></div><div class="mini-stats">'+[
       ['book',familiar,'Знакомых слов и фраз'],['repeat',queue.due.length,'К повторению'],['spark',queue.fresh.length,'Новых сегодня']
     ].map(function(x){return '<div class="mini-stat">'+uiIcon(x[0])+'<strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>';}).join('')+'</div>';
@@ -1089,7 +1139,7 @@
   }
   function closeWordGloss(){var dlg=document.getElementById('word-gloss-dialog');if(dlg){if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.remove();}}
   function ratingButton(card,rating,label,cls){
-    return '<button class="btn rating-btn '+cls+'" data-act="rate" data-rating="'+rating+'"><span>'+esc(label)+'</span><small>'+esc(intervalLabel(ratingDays(state.cards[card.id],rating,today())))+'</small></button>';
+    return '<button class="btn rating-btn '+cls+'" data-act="rate" data-rating="'+rating+'"><span>'+esc(label)+'</span><small>'+esc(intervalLabel(daysBetween(today(),focusRating(state.cards[card.id],rating,today(),state.focus[card.id]).due)))+'</small></button>';
   }
   function comparisonHTML(topic){
     var rows=COACH_COMPARE[topic];if(!rows)return '';
@@ -1190,6 +1240,65 @@
       '<div class="stack"><button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>'; 
   }
 
+
+  function personalHTML(){
+    var list=vocabSearch(cards,personalQuery), h=headerPage('Мои слова')+'<div class="panel"><h2>Мне не хватило слова</h2><p class="muted small">Введи слово или фразу по-русски или по-английски. Найденное слово можно вернуть в частое повторение.</p><form data-form="personal-search"><input id="personal-q" type="search" maxlength="240" value="'+esc(personalQuery)+'" placeholder="Например: зарядное устройство" required><button class="btn primary" type="submit" style="margin-top:8px">Найти в словаре</button></form></div>';
+    if(personalNotice)h+='<div class="personal-notice" role="status">'+esc(personalNotice)+'</div>';
+    if(personalQuery&&!personalDraft){
+      h+='<div class="panel"><h2>Результаты поиска</h2>';
+      if(list.length)list.forEach(function(x){var c=x.card;h+='<div class="list-item"><div class="line"><b>'+esc(c.en)+'</b>'+speakBtn(c.en)+'</div><p class="small muted">'+esc(c.ru)+'</p><div class="small muted">'+(x.score===0?'Точное совпадение':x.score===2?'Возможная опечатка':'Похожее слово или выражение')+'</div><button class="btn small" data-act="personal-focus" data-id="'+esc(c.id)+'">Вернуть в повторение</button></div>';});
+      else h+='<p class="muted">В базе нет совпадений.</p>';
+      h+='<div class="stack"><button class="btn" data-act="personal-create">+ Создать новую карточку</button><button class="btn ghost small" data-act="personal-pending">Сохранить для разбора с бади</button></div></div>';
+    }
+    if(personalDraft){
+      var d=personalDraft;
+      h+='<div class="panel"><h2>Новая карточка</h2><p class="muted small">Проверь оба языка. Перевод из локального словаря — только подсказка. Для незнакомого слова можно сохранить запрос вместо заполнения.</p><form data-form="personal-add"><label class="field" for="p-en">По-английски</label><input id="p-en" maxlength="240" value="'+esc(d.en||'')+'" required><label class="field" for="p-ru">По-русски</label><input id="p-ru" maxlength="400" value="'+esc(d.ru||'')+'" required><label class="field" for="p-type">Тип материала</label><select id="p-type"><option value="word"'+(d.type==='word'?' selected':'')+'>Слово или термин</option><option value="phrase"'+(d.type==='phrase'?' selected':'')+'>Разговорная фраза</option></select><label class="field" for="p-ex">Пример на английском (необязательно)</label><input id="p-ex" maxlength="500" value="'+esc(d.ex||'')+'"><label class="field" for="p-exru">Перевод примера</label><input id="p-exru" maxlength="500" value="'+esc(d.exRu||'')+'"><button class="btn primary" type="submit" style="margin-top:12px">Добавить в обучение</button></form><button class="btn ghost small" data-act="personal-pending">Не знаю перевод — сохранить для бади</button><button class="btn ghost small" data-act="personal-cancel">Отмена</button></div>';
+    }
+    var pending=Object.entries(state.pending);
+    if(pending.length){h+='<div class="panel"><h2>Разобрать с бади · '+pending.length+'</h2><p class="small muted">Запросы включаются в отчёт. Пока нет перевода, они не считаются учебными карточками.</p>';pending.forEach(function(p){h+='<div class="list-item"><b>'+esc(p[1].query)+'</b><button class="btn small ghost" data-act="personal-resolve" data-id="'+esc(p[0])+'">Заполнить перевод</button></div>';});h+='<button class="btn" data-act="report">Отчёт для бади</button></div>';}
+    var own=cards.filter(function(c){return c.personal||state.focus[c.id];}).sort(function(a,b){return personalPriority(state,a)-personalPriority(state,b);});
+    h+='<div class="panel"><h2>Моя лексика · '+own.length+'</h2><p class="muted small">Данные хранятся на этом устройстве и входят в резервную копию прогресса.</p>';
+    if(own.length){h+='<button class="btn primary" data-act="personal-practice">Повторить мои слова · до 10</button>';own.forEach(function(c){h+='<div class="list-item"><div class="line"><b>'+esc(c.en)+'</b>'+speakBtn(c.en)+'</div><p class="small muted">'+esc(c.ru)+'</p><p class="small muted">'+(focused(state,c.id)?'Приоритет · осталось '+state.focus[c.id].remaining+' успешных повторений':esc(dueLabel(state.cards[c.id],today())))+'</p><div class="row"><button class="btn small" data-act="personal-single" data-id="'+esc(c.id)+'">Учить сейчас</button><button class="btn small ghost" data-act="personal-focus" data-id="'+esc(c.id)+'">Повторять чаще</button></div></div>';});}
+    else h+='<p class="muted">Добавь первое слово из повседневной жизни.</p>';
+    return h+'</div>';
+  }
+  function bringBack(id){
+    var c=cards.find(function(c){return c.id===id&&(c.type==='word'||c.type==='phrase');});if(!c)return;
+    focusWord(state,id,today());saveState();personalDraft=null;
+    if(pendingKey){delete state.pending[pendingKey];pendingKey=null;saveState();}
+    personalNotice=c.en+' — в приоритете. История обучения сохранена.';render();
+  }
+  function preparePersonal(){
+    var q=personalQuery.trim();if(!q)return;
+    var ru=/[а-яё]/i.test(q), defs=ru?[]:lookupWord(q,cards);
+    personalDraft={en:ru?'':q,ru:ru?q:(defs.length===1?defs[0].ru:''),type:'word',ex:'',exRu:''};personalNotice='';render();
+  }
+  function savePending(){
+    var q=personalQuery.trim();if(!q)return;
+    var key='q:'+vocabKey(q);state.pending[key]={query:q,day:today()};saveState();personalDraft=null;pendingKey=null;personalNotice='Записано для разбора с бади.';render();
+  }
+  function resolvePending(id){
+    if(!state.pending[id])return;
+    pendingKey=id;personalQuery=state.pending[id].query;preparePersonal();
+  }
+  function submitPersonal(){
+    var val=function(id){return document.getElementById(id).value;};
+    var d={en:val('p-en'),ru:val('p-ru'),type:val('p-type'),ex:val('p-ex'),exRu:val('p-exru')};personalDraft=d;
+    try{
+      var made=makePersonalCard(state,cards,d,today());
+      if(made.duplicate){personalQuery=made.duplicate.en;personalDraft=null;personalNotice='Такое английское слово уже есть. Выбери карточку, чтобы вернуть её в повторение. Если нужно другое значение, разбери его с бади.';render();return;}
+      if(pendingKey)delete state.pending[pendingKey];delete state.pending['q:'+vocabKey(personalQuery)];pendingKey=null;cards=combinedCards(baseCards,state);saveState();personalQuery='';personalDraft=null;personalNotice=made.card.en+' — добавлено в обучение.';render();
+    }catch(e){personalNotice=e.message;render();}
+  }
+  function practicePersonal(id){
+    var own=cards.filter(function(c){return (c.personal||state.focus[c.id])&&(!id||c.id===id);});
+    own.sort(function(a,b){return personalPriority(state,a)-personalPriority(state,b);});
+    var day=today(),chosen=own.slice(0,10);
+    if(!chosen.length){toast('Сначала добавь слово');return;}
+    session={queue:chosen.map(function(c){return {card:c,mode:modeFor(c,state.cards[c.id],day,ttsOk),tries:0,activityKind:state.cards[c.id]?'review':'fresh'};}),total:chosen.length,done:0,step:'ask',result:null,stats:{good:0,easy:0,again:0}};
+    view='session';render();
+  }
+
   function libraryHTML() {
     var day = today();
     var q = norm(libQuery);
@@ -1199,6 +1308,7 @@
       return hay.indexOf(q) !== -1;
     });
     var h = '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">Все карточки</h2><div class="badge">' + list.length + '</div></div>';
+    h += '<button class="btn primary" data-act="personal" style="margin-bottom:12px">+ Мои слова · добавить или повторить</button>';
     h += '<input type="search" id="lib-q" placeholder="Поиск" value="' + esc(libQuery) + '" autocomplete="off" autocapitalize="off">';
     h += '<div class="panel" style="margin-top:12px">';
     list.forEach(function (c) {
@@ -1286,6 +1396,7 @@
     else if (view === 'dialogues') root.innerHTML = dialoguesHTML();
     else if (view === 'journal') root.innerHTML = journalHTML();
     else if (view === 'library') root.innerHTML = libraryHTML();
+    else if (view === 'personal') root.innerHTML = personalHTML();
     else if (view === 'settings') root.innerHTML = settingsHTML();
     else if (view === 'report') root.innerHTML = reportHTML();
     else if (view === 'train') root.innerHTML = trainHTML();
@@ -1330,7 +1441,9 @@
     if (res && res.diag && (rating === 'again' || res.status === 'close')) noteIssues(res.diag.issues);
     else if (rating === 'again' && isWord) noteIssues([wordIssue(item.card)]);
     else if (isWord && rating !== 'again') noteOk('w:' + item.card.en.toLowerCase());
-    state.cards[item.card.id] = applyRating(state.cards[item.card.id], rating, day);
+    var focus=state.focus[item.card.id];
+    state.cards[item.card.id] = focusRating(state.cards[item.card.id], rating, day, focus);
+    if(focus&&focus.remaining>0&&rating!=='again'&&(!res||res.status!=='close'))focus.remaining--;
     markActivity(state,day,item.activityKind || 'review',item.card.id,rating!=='again');
     if(item.mode==='listen')markActivity(state,day,'listen',item.card.id,rating!=='again');
     state.days[day] = (state.days[day] || 0) + 1;
@@ -1429,7 +1542,7 @@
   // Тренируем слова, которые ты уже видел в приложении; если их мало — берём все
   function wordSource() {
     var all = wordPool();
-    var seen = all.filter(function (c) { return state.cards[c.id]; });
+    var seen = all.filter(function (c) { return state.cards[c.id]||focused(state,c.id); });
     return seen.length >= 8 ? seen : all;
   }
   function chapterLabel(ch) {
@@ -1957,6 +2070,14 @@
     switch (act) {
       case 'start': startSession(); break;
       case 'continue': continueLesson(); break;
+      case 'personal': view='personal';personalDraft=null;personalNotice='';pendingKey=null;render();break;
+      case 'personal-focus': bringBack(el.getAttribute('data-id'));break;
+      case 'personal-create': preparePersonal();break;
+      case 'personal-cancel': personalDraft=null;pendingKey=null;personalNotice='';render();break;
+      case 'personal-pending': savePending();break;
+      case 'personal-resolve': resolvePending(el.getAttribute('data-id'));break;
+      case 'personal-practice': practicePersonal();break;
+      case 'personal-single': practicePersonal(el.getAttribute('data-id'));break;
       case 'coach-pick': coachPick(parseInt(el.getAttribute('data-i'),10)); break;
       case 'coach-finish': coachFinish(); break;
       case 'word-gloss': openWordGloss(el.getAttribute('data-word')); break;
@@ -1994,13 +2115,14 @@
       case 'export': exportProgress(); break;
       case 'reload':
         Promise.all([loadCards(), loadDrills()]).then(function (data) {
-          cards = data[0].cards; meta = data[0]; drillData = data[1];
+          baseCards = data[0].cards; cards=combinedCards(baseCards,state); meta = data[0]; drillData = data[1];
           toast('Карточек: ' + cards.length + ' · упражнений: ' + drillData.drills.length); render();
         }).catch(function () { toast('Нет связи — остались старые карточки'); });
         break;
       case 'reset':
         if (window.confirm('Сбросить весь прогресс? Это нельзя отменить.')) {
-          state = normalizeState(null);
+          var kept=state.personal, pending=state.pending, seq=state.personalSeq;
+          state = normalizeState(null);state.personal=kept;state.pending=pending;state.personalSeq=seq;cards=combinedCards(baseCards,state);
           saveJSON(LS.progress, state);
           toast('Прогресс сброшен');
           render();
@@ -2010,6 +2132,8 @@
   });
 
   root.addEventListener('submit', function (e) {
+    if(e.target.closest('[data-form="personal-search"]')){e.preventDefault();personalQuery=document.getElementById('personal-q').value.trim().slice(0,240);personalDraft=null;personalNotice='';pendingKey=null;render();return;}
+    if(e.target.closest('[data-form="personal-add"]')){e.preventDefault();submitPersonal();return;}
     if(e.target.closest('[data-form="journal"]')){e.preventDefault();var live=document.getElementById('journal-live').checked;var mins=Math.max(0,Math.min(180,Math.round(Number(document.getElementById('journal-min').value)||0)));state.journal[today()]={live:live,minutes:live?mins:0,note:document.getElementById('journal-note').value.slice(0,1500)};saveState();toast('Запись сохранена');render();return;}
     var tform = e.target.closest('[data-form="tanswer"]');
     if (tform) { e.preventDefault(); tTypeSubmit(document.getElementById('tans').value); return; }
@@ -2094,8 +2218,9 @@
       try {
         var data = JSON.parse(reader.result);
         if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
+        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used','personal','focus','pending'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
         state = normalizeState(data);
+        cards=combinedCards(baseCards,state);
         saveJSON(LS.progress, state);
         toast('Прогресс загружен');
         view = 'home';
@@ -2108,7 +2233,7 @@
   /* ---------- запуск ---------- */
   loadDrills().then(function (d) { drillData = d; if (view === 'train') render(); });
   loadCards()
-    .then(function (data) { cards = data.cards; meta = data; render(); })
+    .then(function (data) { baseCards=data.cards; cards=combinedCards(baseCards,state); meta = data; render(); })
     .catch(function () {
       root.innerHTML = '<div class="panel center"><h2>Нет карточек</h2><p class="muted">Не удалось загрузить cards.json. Открой приложение с интернетом один раз.</p></div>';
     });

@@ -279,3 +279,10 @@ textarea, input[type="number"] { width:100%;padding:10px 12px;border:1px solid v
 .gloss-definition{padding:11px 0;border-top:1px solid #3a4b60;display:grid;gap:5px}
 .gloss-base{color:var(--accent);font-weight:700}.gloss-definition b{font-weight:600;font-size:17px;line-height:1.4}
 .gloss-sheet .row{margin:12px 0}
+
+/* Personal vocabulary, local-first */
+.personal-quick{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px 12px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;font:inherit;cursor:pointer}
+.personal-quick>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}.personal-quick b{font-size:14px}.personal-quick small{color:var(--muted);font-size:12px}
+.personal-plus{width:32px;height:32px;border-radius:10px;background:#59c7f819;color:var(--accent);display:grid;place-items:center;font-size:24px;flex:none}
+.personal-quick>.ui-icon{color:var(--accent);width:18px;height:18px}
+.personal-notice{padding:13px;background:#20364a;border:1px solid #415b75;border-radius:14px;margin:10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
