@@ -85,6 +85,14 @@
       if (n.indexOf('to ') === 0) list.push(n.slice(3));
     });
     if (list.indexOf(g) !== -1) return 'ok';
+    // Courtesy is optional in free-form requests; preserve the requested item and modifiers.
+    function courtesy(t) {
+      return canon(t).replace(/^please (?!$)/, '').replace(/ please$/, '');
+    }
+    var polite = /^(?:please )?(?:can|could|may) (?:i|we|you) |^(?:please )?i would like /;
+    if (polite.test(canon(input)) && list.some(function(t) {
+      return polite.test(canon(t)) && courtesy(t) === courtesy(input);
+    })) return 'ok';
     for (var k = 0; k < list.length; k++) if (canon(list[k]) === gc) return 'ok';
     if (allowTypo) {
       for (var i = 0; i < list.length; i++) {
