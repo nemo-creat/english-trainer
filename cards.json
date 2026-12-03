@@ -228,12 +228,20 @@
    "lesson": "2026-11-12",
    "en": "My software shows all of this.",
    "ru": "Моя программа показывает всё это.",
-   "note": "Не make, а show: «показывает». И software + глагол-s: shows.",
+   "note": "В твоём предложении My software shows — верно. «Всё это» здесь: all this или all of this. All ставится перед this; this all в этом контексте звучит неестественно. С личным местоимением: all of it. Не путай all this (всё это) и all these things (все эти вещи).",
    "alts": [
     "My software shows all this.",
     "My software shows everything.",
-    "My program shows all of this."
-   ]
+    "My program shows all of this.",
+    "My program shows all this.",
+    "My software shows all of it.",
+    "My program shows all of it.",
+    "My program shows everything."
+   ],
+   "recommendation": {
+    "en": "My software shows all this.",
+    "why": "All this — короткий естественный вариант. All of this тоже совершенно правильно. Если речь о ранее упомянутом целом, можно сказать all of it."
+   }
   },
   {
    "id": "c-working",

@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101520"><title>Обновление English Trainer</title><style>body{margin:0;background:#101520;color:#e8edf6;font:17px/1.6 system-ui;padding:24px}main{max-width:460px;margin:10vh auto}h1{font-size:26px}p{color:#b6c6d9}button{display:block;box-sizing:border-box;width:100%;padding:14px;margin:12px 0;background:#59c7f8;color:#102435;border:0;border-radius:14px;font:600 17px system-ui;text-align:center}button:disabled{opacity:.5}</style></head><body><main><h1>Обновление English Trainer</h1><p id="status" role="status">Проверяю новую версию. Словарь и прогресс не удаляются.</p><button id="retry">Проверить обновление</button></main><script>
+(function(){
+ const status=document.getElementById('status'), retry=document.getElementById('retry');
+ function version(worker){return new Promise(resolve=>{if(!worker){resolve('');return;}const ch=new MessageChannel();const timer=setTimeout(()=>{ch.port1.close();resolve('');},600);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data);};try{worker.postMessage('GET_VERSION',[ch.port2]);}catch(_){clearTimeout(timer);ch.port1.close();resolve('');}});}
+ async function run(){
+  retry.disabled=true;status.textContent='Проверяю новую версию. Прогресс останется на месте.';
+  try{
+    if(!('serviceWorker' in navigator)){location.replace('./?v=15');return;}
+    const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+    await reg.update().catch(()=>{});
+    for(let i=0;i<25;i++){
+      if(Number((await version(navigator.serviceWorker.controller)).split('-v')[1])>=15){
+        status.textContent='Новая версия готова.';location.replace('./?v=15');return;
+      }
+      await new Promise(r=>setTimeout(r,400));
+    }
+    status.textContent='Новая версия ещё не активировалась. Проверь интернет и нажми кнопку снова. Не очищай данные сайта.';
+  }catch(e){status.textContent='Не удалось обновиться. Проверь подключение к интернету и попробуй снова. Прогресс не удалён.';}
+  finally{retry.disabled=false;}
+ }
+ retry.addEventListener('click',run);run();
+})();
+</script></body></html>

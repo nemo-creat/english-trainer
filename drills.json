@@ -1415,6 +1415,238 @@
    "mine": true,
    "cat": "rule",
    "prompt": "Как сказать «английский словарь»?"
+  },
+  {
+   "id": "d10-10",
+   "ch": 10,
+   "type": "choice",
+   "q": "My software shows ___. (всё это)",
+   "options": [
+    "all this",
+    "this all",
+    "all of these",
+    "of all this"
+   ],
+   "answer": "all this",
+   "why": "All this и all of this — всё это. All стоит перед this в этой конструкции.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-11",
+   "ch": 10,
+   "type": "type",
+   "ru": "Моя программа показывает всё это.",
+   "answer": "My software shows all of this.",
+   "alts": [
+    "My software shows all this.",
+    "My software shows all of it.",
+    "My program shows all this.",
+    "My program shows all of this.",
+    "My program shows all of it.",
+    "My software shows everything.",
+    "My program shows everything."
+   ],
+   "why": "All this / all of this — оба варианта верны. All of it — всё это целиком, если речь о ранее упомянутом.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-12",
+   "ch": 10,
+   "type": "choice",
+   "q": "I know ___. (некоторых из них)",
+   "options": [
+    "some of them",
+    "some them",
+    "some of they",
+    "some they"
+   ],
+   "answer": "some of them",
+   "why": "Some of + them — некоторые из них. После of личное местоимение имеет объектную форму.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-13",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ are ready. (мы все)",
+   "options": [
+    "All of us",
+    "All of we",
+    "All us",
+    "All of I"
+   ],
+   "answer": "All of us",
+   "why": "All of us — мы все. Также We are all ready.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-14",
+   "ch": 10,
+   "type": "type",
+   "ru": "Мы оба готовы.",
+   "answer": "Both of us are ready.",
+   "alts": [
+    "We are both ready.",
+    "We're both ready.",
+    "We both are ready."
+   ],
+   "why": "Both of us / we are both — мы оба.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-15",
+   "ch": 10,
+   "type": "choice",
+   "q": "I need ___. (все эти книги)",
+   "options": [
+    "all these books",
+    "all this books",
+    "all of this books",
+    "these all books"
+   ],
+   "answer": "all these books",
+   "why": "These — множественное число. All these books и all of these books оба правильны.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-16",
+   "ch": 10,
+   "type": "choice",
+   "q": "I like ___. (некоторые из этих песен)",
+   "options": [
+    "some of these songs",
+    "some of songs",
+    "some this songs",
+    "some of this songs"
+   ],
+   "answer": "some of these songs",
+   "why": "Some of + these songs — некоторые из этой конкретной группы.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-17",
+   "ch": 10,
+   "type": "type",
+   "ru": "Большинство из них работают (обычно, не обязательно сейчас).",
+   "answer": "Most of them work.",
+   "alts": [],
+   "why": "Most of them — большинство из них. Present Simple: work.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-18",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ of them is mine. (ни один из них)",
+   "options": [
+    "None",
+    "Both",
+    "All",
+    "Most"
+   ],
+   "answer": "None",
+   "why": "None of them — ни один из них. Здесь подразумевается ни один предмет.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-19",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ of these phones is mine. (один)",
+   "options": [
+    "One",
+    "All",
+    "Both",
+    "Many"
+   ],
+   "answer": "One",
+   "why": "One of + these phones — один из этих телефонов. One is — единственное число.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-20",
+   "ch": 10,
+   "type": "choice",
+   "q": "I like ___ people. (некоторых людей вообще)",
+   "options": [
+    "some",
+    "some of",
+    "some of the",
+    "all of"
+   ],
+   "answer": "some",
+   "why": "Some people — некоторая неопределённая группа. Some of the people — часть конкретной группы.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-21",
+   "ch": 10,
+   "type": "type",
+   "ru": "Половина из них здесь.",
+   "answer": "Half of them are here.",
+   "alts": [],
+   "why": "Half of them — половина из них.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-22",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ of them has a ticket. (каждый из них)",
+   "options": [
+    "Each",
+    "Both",
+    "All",
+    "Many"
+   ],
+   "answer": "Each",
+   "why": "Each of them — каждый из них. Each в роли подлежащего обычно требует глагол единственного числа.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-23",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ are my keys. (эти, рядом)",
+   "options": [
+    "These",
+    "This",
+    "That",
+    "It"
+   ],
+   "answer": "These",
+   "why": "These — множественное число и близкий объект; those — множественное число и более далёкий объект.",
+   "mine": true,
+   "cat": "rule"
+  },
+  {
+   "id": "d10-24",
+   "ch": 10,
+   "type": "choice",
+   "q": "___ is my bag. (та, вдали)",
+   "options": [
+    "That",
+    "These",
+    "Those",
+    "They"
+   ],
+   "answer": "That",
+   "why": "That — один объект вдали; those — несколько объектов вдали.",
+   "mine": true,
+   "cat": "rule"
   }
  ]
 }

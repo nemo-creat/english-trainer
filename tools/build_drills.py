@@ -185,6 +185,23 @@ C(11, "I'm making ___. (английский словарь)", ["an English dict
   "an English dictionary", "Определение ставим перед словом: English dictionary. English начинается с гласного звука: an.", mine=True,
   prompt="Как сказать «английский словарь»?")
 
+# ---------------- 10. Количество, указательные слова и часть группы ----------------
+C(10, "My software shows ___. (всё это)", ["all this","this all","all of these","of all this"], "all this", "All this и all of this — всё это. All стоит перед this в этой конструкции.", mine=True)
+T(10, "Моя программа показывает всё это.", "My software shows all of this.", ["My software shows all this.","My software shows all of it.","My program shows all this.","My program shows all of this.","My program shows all of it.","My software shows everything.","My program shows everything."], "All this / all of this — оба варианта верны. All of it — всё это целиком, если речь о ранее упомянутом.", mine=True)
+C(10, "I know ___. (некоторых из них)", ["some of them","some them","some of they","some they"], "some of them", "Some of + them — некоторые из них. После of личное местоимение имеет объектную форму.", mine=True)
+C(10, "___ are ready. (мы все)", ["All of us","All of we","All us","All of I"], "All of us", "All of us — мы все. Также We are all ready.", mine=True)
+T(10, "Мы оба готовы.", "Both of us are ready.", ["We are both ready.","We're both ready.","We both are ready."], "Both of us / we are both — мы оба.", mine=True)
+C(10, "I need ___. (все эти книги)", ["all these books","all this books","all of this books","these all books"], "all these books", "These — множественное число. All these books и all of these books оба правильны.", mine=True)
+C(10, "I like ___. (некоторые из этих песен)", ["some of these songs","some of songs","some this songs","some of this songs"], "some of these songs", "Some of + these songs — некоторые из этой конкретной группы.", mine=True)
+T(10, "Большинство из них работают (обычно, не обязательно сейчас).", "Most of them work.", [], "Most of them — большинство из них. Present Simple: work.", mine=True)
+C(10, "___ of them is mine. (ни один из них)", ["None","Both","All","Most"], "None", "None of them — ни один из них. Здесь подразумевается ни один предмет.", mine=True)
+C(10, "___ of these phones is mine. (один)", ["One","All","Both","Many"], "One", "One of + these phones — один из этих телефонов. One is — единственное число.", mine=True)
+C(10, "I like ___ people. (некоторых людей вообще)", ["some","some of","some of the","all of"], "some", "Some people — некоторая неопределённая группа. Some of the people — часть конкретной группы.", mine=True)
+T(10, "Половина из них здесь.", "Half of them are here.", [], "Half of them — половина из них.", mine=True)
+C(10, "___ of them has a ticket. (каждый из них)", ["Each","Both","All","Many"], "Each", "Each of them — каждый из них. Each в роли подлежащего обычно требует глагол единственного числа.", mine=True)
+C(10, "___ are my keys. (эти, рядом)", ["These","This","That","It"], "These", "These — множественное число и близкий объект; those — множественное число и более далёкий объект.", mine=True)
+C(10, "___ is my bag. (та, вдали)", ["That","These","Those","They"], "That", "That — один объект вдали; those — несколько объектов вдали.", mine=True)
+
 out = sys.argv[1] if len(sys.argv) > 1 else "drills.json"
 chapters = {
     1: "Предложение и глагол", 2: "Present Simple", 3: "Present Continuous", 4: "Past Simple", 5: "Будущее: will",

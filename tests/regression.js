@@ -212,3 +212,18 @@ assert.equal(p.checkText("I found bug",["I found a bug"],false),'bad');
 assert.ok(p.COACH_TOPICS.article.rule.includes('Неисчисляемые'));
 for(const c of cards.filter(c=>c.recommendation))assert.ok(c.recommendation.en&&c.recommendation.why);
 console.log('Contextual article alternatives and natural speech recommendations passed');
+
+const qa=cards.find(c=>c.id==='p-showsall'),qt=[qa.en,...qa.alts];
+for(const a of ['My software shows all this.','My software shows all of this.','My software shows all of it.'])assert.equal(p.checkText(a,qt,false),'ok');
+const qi=p.diagnose('My software shows this all',qt,{}).issues;
+assert.equal(qi[0].topic,'quantifiers');assert.equal(qi[0].ch,10);assert.equal(p.coachTopic({card:qa},qi),'quantifiers');
+assert.equal(p.coachTopic({card:qa},[]),'quantifiers');
+assert.equal(p.diagnose('I know some them',['I know some of them'],{}).issues[0].topic,'quantifiers');
+assert.equal(p.diagnose('All of we are ready',['All of us are ready'],{}).issues[0].topic,'quantifiers');
+assert.ok(!p.diagnose('My software show this all',qt,{}).issues.some(i=>i.topic==='quantifiers'));
+assert.equal(p.checkText('I know some them',['I know some of them'],false),'bad');
+assert.equal(p.checkText('My software shows this all',qt,false),'bad');
+assert.ok(p.COACH_TOPICS.quantifiers.tasks.length>=12);
+assert.ok(p.vocabSearch(ref,'most of them').some(x=>x.score===0));
+for(const id of ["d10-10","d10-11","d10-12","d10-13","d10-14","d10-15","d10-16","d10-17","d10-18","d10-19","d10-20","d10-21","d10-22","d10-23","d10-24"])assert.equal(p.coachTopic({d:drills.find(d=>d.id===id)},[]),'quantifiers');
+console.log('Quantifier-specific feedback, alternatives, and exercises passed');

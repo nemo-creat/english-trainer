@@ -33496,6 +33496,366 @@
    "topic": "здоровье и безопасность",
    "tier": 1,
    "priority": 2
+  },
+  {
+   "id": "lexp-all%20this",
+   "en": "all this",
+   "ru": "всё это",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20this",
+   "en": "all of this",
+   "ru": "всё это",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20that",
+   "en": "all that",
+   "ru": "всё то",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20that",
+   "en": "all of that",
+   "ru": "всё то",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20it",
+   "en": "all of it",
+   "ru": "всё это целиком",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20these%20things",
+   "en": "all these things",
+   "ru": "все эти вещи",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20those%20things",
+   "en": "all those things",
+   "ru": "все те вещи",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20us",
+   "en": "all of us",
+   "ru": "мы все",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20you",
+   "en": "all of you",
+   "ru": "вы все",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-all%20of%20them",
+   "en": "all of them",
+   "ru": "они все / их всех",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20of%20us",
+   "en": "some of us",
+   "ru": "некоторые из нас",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20of%20them",
+   "en": "some of them",
+   "ru": "некоторые из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20of%20it",
+   "en": "some of it",
+   "ru": "часть этого",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20of%20these",
+   "en": "some of these",
+   "ru": "некоторые из этих",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-most%20of%20us",
+   "en": "most of us",
+   "ru": "большинство из нас",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-most%20of%20them",
+   "en": "most of them",
+   "ru": "большинство из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-most%20of%20it",
+   "en": "most of it",
+   "ru": "большая часть этого",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-both%20of%20us",
+   "en": "both of us",
+   "ru": "мы оба",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-both%20of%20them",
+   "en": "both of them",
+   "ru": "они оба",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-both%20of%20these",
+   "en": "both of these",
+   "ru": "оба из этих",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-none%20of%20us",
+   "en": "none of us",
+   "ru": "никто из нас",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-none%20of%20them",
+   "en": "none of them",
+   "ru": "никто / ни один из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-none%20of%20this",
+   "en": "none of this",
+   "ru": "ничто из этого",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-each%20of%20them",
+   "en": "each of them",
+   "ru": "каждый из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-each%20of%20us",
+   "en": "each of us",
+   "ru": "каждый из нас",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-one%20of%20them",
+   "en": "one of them",
+   "ru": "один из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-one%20of%20these",
+   "en": "one of these",
+   "ru": "один из этих",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-two%20of%20them",
+   "en": "two of them",
+   "ru": "двое / две из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-many%20of%20them",
+   "en": "many of them",
+   "ru": "многие из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-a%20few%20of%20them",
+   "en": "a few of them",
+   "ru": "несколько из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-half%20of%20it",
+   "en": "half of it",
+   "ru": "половина этого",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-half%20of%20them",
+   "en": "half of them",
+   "ru": "половина из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-the%20rest%20of%20them",
+   "en": "the rest of them",
+   "ru": "остальные из них",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-any%20of%20them",
+   "en": "any of them",
+   "ru": "любой из них (в зависимости от контекста)",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-either%20of%20them",
+   "en": "either of them",
+   "ru": "любой из двоих",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-neither%20of%20them",
+   "en": "neither of them",
+   "ru": "ни один из двоих",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20people",
+   "en": "some people",
+   "ru": "некоторые люди",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-some%20of%20the%20people",
+   "en": "some of the people",
+   "ru": "некоторые из этих людей",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-we%20are%20all%20ready",
+   "en": "We are all ready.",
+   "ru": "Мы все готовы.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-we%20both%20like%20it",
+   "en": "We both like it.",
+   "ru": "Нам обоим это нравится.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-i%20want%20all%20of%20this",
+   "en": "I want all of this.",
+   "ru": "Я хочу всё это.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-i%20know%20some%20of%20them",
+   "en": "I know some of them.",
+   "ru": "Я знаю некоторых из них.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-i%20like%20both%20of%20these",
+   "en": "I like both of these.",
+   "ru": "Мне нравятся оба этих варианта.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-these%20are%20my%20keys",
+   "en": "These are my keys.",
+   "ru": "Это мои ключи (вот эти).",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
+  },
+  {
+   "id": "lexp-those%20are%20our%20bags",
+   "en": "Those are our bags.",
+   "ru": "Вон те сумки наши.",
+   "topic": "количество и часть группы",
+   "tier": 1,
+   "priority": 1
   }
  ]
 }

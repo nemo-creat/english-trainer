@@ -266,6 +266,15 @@ CHAPTERS = [
                  ("ex", [("When sales go down, I check all the statistics.", "Когда продажи падают, я проверяю всю статистику.")]),
                  ("tip", "Если предложение начинается с when, после него ставим запятую."),
              ]),
+             dict(h="Количество и часть группы: all / some / most / both + of", blocks=[
+                 ("p", "All this / all of this — всё это; all that / all of that — всё то. Перед личным местоимением в таком сочетании употребляем of: all of us, some of them, most of it. С конкретной группой: some of these books, both of my friends. All и both перед this/these/the/my могут употребляться и без of. Some people — некоторые люди вообще; some of the people — некоторые из конкретной группы. This/that — единственное число или неисчисляемое; these/those — множественное."),
+                 ("table", ["Конструкция", "Значение"], [["all this / all of this","всё это"],["all that / all of that","всё то"],["all these books","все эти книги"],["all of them","все они / их всех"],["some people / some of the people","некоторые люди вообще / некоторые из конкретной группы"],["both of us","мы оба"],["none of them","никто из них / ни один из них"]], [0.5, 0.5]),
+                 ("ex", [("My software shows all this.", "Моя программа показывает всё это."),
+                         ("My software shows all of this.", "Моя программа показывает всё это."),
+                         ("We are all ready.", "Мы все готовы."),
+                         ("I know some of them.", "Я знаю некоторых из них.")]),
+                 ("warn", [("My software shows this all", "My software shows all this.", "В этой фразе естественнее all this или all of this; основа My software shows верна.")]),
+             ]),
              dict(h="Перечисление", blocks=[
                  ("ex", [("I check sales, stock, logistics, and ad spend.", "Я проверяю продажи, остатки, логистику и расходы на рекламу.")]),
                  ("tip", "Перед последним пунктом ставим [[and]]."),
