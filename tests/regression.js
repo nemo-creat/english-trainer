@@ -158,3 +158,33 @@ assert.equal(p.makePersonalCard(pst,combined,{en:'Charger',ru:'зарядка'},
 assert.equal(p.combinedCards(cards,p.normalizeState(JSON.parse(JSON.stringify(pst)))).length,combined.length);
 assert.equal(p.normalizeState({cards:{}}).personalSeq,0);
 console.log('Personal vocabulary, deduplication, priority and backup tests passed');
+
+const lexData=require('../lexicon.json'), lx=p.lexiconCards(lexData);
+assert.equal(new Set(lx.map(x=>x.id)).size,lx.length);
+assert.equal(lx.length,lexData.entries.length+lexData.phrases.length);
+const ls=p.normalizeState({cards:{'w-show':{stage:3,reps:9,due:'2027-01-01'}}});
+const ref=p.lexReference(cards,ls,lx);
+const study=p.lexStudyCards(ref,ls,12);
+assert.equal(study.filter(c=>c.lexicon).length,12);
+assert.ok(ref.length>study.length);
+assert.ok(p.vocabSearch(ref,'went').some(x=>x.card.en.toLowerCase().replace(/^to /,'')==='go'&&x.score===0));
+assert.ok(p.lookupWord('went',ref).some(x=>x.ru.includes('идти')));
+assert.ok(p.vocabSearch(ref,'зарядное устройство').some(x=>x.card.en==='charger'));
+assert.ok(p.vocabSearch(ref,'children').some(x=>x.card.en==='child'));
+assert.ok(p.vocabSearch(ref,'better').some(x=>x.score===0));
+const charger=p.vocabSearch(ref,'charger')[0].card;
+p.focusWord(ls,charger.id,'2026-12-03');
+assert.ok(p.lexStudyCards(ref,ls,12).some(x=>x.id===charger.id));
+assert.equal(ls.cards['w-show'].reps,9);
+assert.equal(p.extendedSentenceTasks(study,ls,{},drills,ref).length,0);
+const ready=p.normalizeState({});for(const d of drills)ready.drills[d.id]={ok:1,bad:0,last:'2026-12-03'};
+const practice=p.lexReference(cards,ready,lx);
+for(const c of practice)if(c.type==='word')ready.cards[c.id]={stage:2,due:'2026-12-03'};
+const advanced=p.extendedSentenceTasks(practice,ready,{},drills,practice);
+assert.ok(advanced.length>0);
+assert.equal(new Set(advanced.map(t=>t.id)).size,advanced.length);
+assert.ok(advanced.some(t=>t.answer==='She is reading a book now.'));
+assert.ok(advanced.some(t=>t.answer==='Did she drink tea yesterday?'));
+assert.ok(advanced.some(t=>t.answer==='I will work at home tomorrow.'));
+for(const t of advanced){assert.ok(t.ru&&t.coach&&t.wordIds.length>=2);assert.ok(!/\b(undefined|null)\b/.test(t.answer));}
+console.log('Lexicon, morphology, controlled grammar progression passed');

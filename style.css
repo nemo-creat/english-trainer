@@ -286,3 +286,5 @@ textarea, input[type="number"] { width:100%;padding:10px 12px;border:1px solid v
 .personal-plus{width:32px;height:32px;border-radius:10px;background:#59c7f819;color:var(--accent);display:grid;place-items:center;font-size:24px;flex:none}
 .personal-quick>.ui-icon{color:var(--accent);width:18px;height:18px}
 .personal-notice{padding:13px;background:#20364a;border:1px solid #415b75;border-radius:14px;margin:10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+.lex-summary h2{margin-bottom:5px}.lex-summary p{margin:5px 0}.lex-summary b{color:#6acff8}

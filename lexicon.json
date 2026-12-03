@@ -1,0 +1,12359 @@
+{
+ "schema": 1,
+ "version": "2026-12-03-seed",
+ "target": {
+  "lemmas": 5000,
+  "phrases": 1000
+ },
+ "source": "Original pedagogical seed, not a corpus frequency list",
+ "entries": [
+  {
+   "id": "lex-i",
+   "lemma": "I",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "я"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 1
+  },
+  {
+   "id": "lex-you",
+   "lemma": "you",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "ты, вы"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 2
+  },
+  {
+   "id": "lex-he",
+   "lemma": "he",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "он"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 3
+  },
+  {
+   "id": "lex-she",
+   "lemma": "she",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "она"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 4
+  },
+  {
+   "id": "lex-it",
+   "lemma": "it",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "оно, это"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 5
+  },
+  {
+   "id": "lex-we",
+   "lemma": "we",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "мы"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 6
+  },
+  {
+   "id": "lex-they",
+   "lemma": "they",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "они"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 7
+  },
+  {
+   "id": "lex-my",
+   "lemma": "my",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "мой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 8
+  },
+  {
+   "id": "lex-your",
+   "lemma": "your",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "твой, ваш"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 9
+  },
+  {
+   "id": "lex-this",
+   "lemma": "this",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "этот, это"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 10
+  },
+  {
+   "id": "lex-that",
+   "lemma": "that",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "тот, то"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 11
+  },
+  {
+   "id": "lex-be",
+   "lemma": "be",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "быть"
+    }
+   ],
+   "forms": {
+    "third": "is",
+    "past": "was/were",
+    "participle": "been",
+    "ing": "being"
+   },
+   "tier": 1,
+   "order": 12
+  },
+  {
+   "id": "lex-have",
+   "lemma": "have",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "иметь"
+    }
+   ],
+   "forms": {
+    "third": "has",
+    "past": "had",
+    "participle": "had",
+    "ing": "having"
+   },
+   "tier": 1,
+   "order": 13
+  },
+  {
+   "id": "lex-do",
+   "lemma": "do",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "делать"
+    }
+   ],
+   "forms": {
+    "third": "does",
+    "past": "did",
+    "participle": "done",
+    "ing": "doing"
+   },
+   "tier": 1,
+   "order": 14
+  },
+  {
+   "id": "lex-go",
+   "lemma": "go",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "идти, ехать"
+    }
+   ],
+   "forms": {
+    "third": "goes",
+    "past": "went",
+    "participle": "gone",
+    "ing": "going"
+   },
+   "tier": 1,
+   "order": 15
+  },
+  {
+   "id": "lex-get",
+   "lemma": "get",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "получать, добираться"
+    }
+   ],
+   "forms": {
+    "third": "gets",
+    "past": "got",
+    "participle": "got/gotten",
+    "ing": "getting"
+   },
+   "tier": 1,
+   "order": 16
+  },
+  {
+   "id": "lex-make",
+   "lemma": "make",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "делать, создавать"
+    }
+   ],
+   "forms": {
+    "third": "makes",
+    "past": "made",
+    "participle": "made",
+    "ing": "making"
+   },
+   "tier": 1,
+   "order": 17
+  },
+  {
+   "id": "lex-want",
+   "lemma": "want",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "хотеть"
+    }
+   ],
+   "forms": {
+    "third": "wants",
+    "past": "wanted",
+    "participle": "wanted",
+    "ing": "wanting"
+   },
+   "tier": 1,
+   "order": 18
+  },
+  {
+   "id": "lex-need",
+   "lemma": "need",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "нуждаться, требоваться"
+    }
+   ],
+   "forms": {
+    "third": "needs",
+    "past": "needed",
+    "participle": "needed",
+    "ing": "needing"
+   },
+   "tier": 1,
+   "order": 19
+  },
+  {
+   "id": "lex-know",
+   "lemma": "know",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "знать"
+    }
+   ],
+   "forms": {
+    "third": "knows",
+    "past": "knew",
+    "participle": "known",
+    "ing": "knowing"
+   },
+   "tier": 1,
+   "order": 20
+  },
+  {
+   "id": "lex-think",
+   "lemma": "think",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "думать"
+    }
+   ],
+   "forms": {
+    "third": "thinks",
+    "past": "thought",
+    "participle": "thought",
+    "ing": "thinking"
+   },
+   "tier": 1,
+   "order": 21
+  },
+  {
+   "id": "lex-say",
+   "lemma": "say",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "говорить, сказать"
+    }
+   ],
+   "forms": {
+    "third": "says",
+    "past": "said",
+    "participle": "said",
+    "ing": "saying"
+   },
+   "tier": 1,
+   "order": 22
+  },
+  {
+   "id": "lex-see",
+   "lemma": "see",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "видеть"
+    }
+   ],
+   "forms": {
+    "third": "sees",
+    "past": "saw",
+    "participle": "seen",
+    "ing": "seeing"
+   },
+   "tier": 1,
+   "order": 23
+  },
+  {
+   "id": "lex-come",
+   "lemma": "come",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "приходить, приезжать"
+    }
+   ],
+   "forms": {
+    "third": "comes",
+    "past": "came",
+    "participle": "come",
+    "ing": "coming"
+   },
+   "tier": 1,
+   "order": 24
+  },
+  {
+   "id": "lex-take",
+   "lemma": "take",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "брать"
+    }
+   ],
+   "forms": {
+    "third": "takes",
+    "past": "took",
+    "participle": "taken",
+    "ing": "taking"
+   },
+   "tier": 1,
+   "order": 25
+  },
+  {
+   "id": "lex-give",
+   "lemma": "give",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "давать"
+    }
+   ],
+   "forms": {
+    "third": "gives",
+    "past": "gave",
+    "participle": "given",
+    "ing": "giving"
+   },
+   "tier": 1,
+   "order": 26
+  },
+  {
+   "id": "lex-find",
+   "lemma": "find",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "находить"
+    }
+   ],
+   "forms": {
+    "third": "finds",
+    "past": "found",
+    "participle": "found",
+    "ing": "finding"
+   },
+   "tier": 1,
+   "order": 27
+  },
+  {
+   "id": "lex-ask",
+   "lemma": "ask",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "спрашивать, просить"
+    }
+   ],
+   "forms": {
+    "third": "asks",
+    "past": "asked",
+    "participle": "asked",
+    "ing": "asking"
+   },
+   "tier": 1,
+   "order": 28
+  },
+  {
+   "id": "lex-work",
+   "lemma": "work",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "работать"
+    },
+    {
+     "pos": "noun",
+     "ru": "работа"
+    }
+   ],
+   "forms": {
+    "third": "works",
+    "past": "worked",
+    "participle": "worked",
+    "ing": "working"
+   },
+   "tier": 1,
+   "order": 29
+  },
+  {
+   "id": "lex-like",
+   "lemma": "like",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "нравиться"
+    }
+   ],
+   "forms": {
+    "third": "likes",
+    "past": "liked",
+    "participle": "liked",
+    "ing": "liking"
+   },
+   "tier": 1,
+   "order": 30
+  },
+  {
+   "id": "lex-can",
+   "lemma": "can",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "мочь, уметь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 31
+  },
+  {
+   "id": "lex-will",
+   "lemma": "will",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "вспомогательный глагол будущего"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 32
+  },
+  {
+   "id": "lex-should",
+   "lemma": "should",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "следует"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 33
+  },
+  {
+   "id": "lex-not",
+   "lemma": "not",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "не"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 34
+  },
+  {
+   "id": "lex-yes",
+   "lemma": "yes",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "да"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 35
+  },
+  {
+   "id": "lex-no",
+   "lemma": "no",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "нет"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 36
+  },
+  {
+   "id": "lex-the",
+   "lemma": "the",
+   "senses": [
+    {
+     "pos": "article",
+     "ru": "определённый артикль"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 37
+  },
+  {
+   "id": "lex-a",
+   "lemma": "a",
+   "senses": [
+    {
+     "pos": "article",
+     "ru": "неопределённый артикль перед согласным звуком"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 38
+  },
+  {
+   "id": "lex-an",
+   "lemma": "an",
+   "senses": [
+    {
+     "pos": "article",
+     "ru": "неопределённый артикль перед гласным звуком"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 39
+  },
+  {
+   "id": "lex-and",
+   "lemma": "and",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "и"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 40
+  },
+  {
+   "id": "lex-or",
+   "lemma": "or",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "или"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 41
+  },
+  {
+   "id": "lex-but",
+   "lemma": "but",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "но"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 42
+  },
+  {
+   "id": "lex-because",
+   "lemma": "because",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "потому что"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 43
+  },
+  {
+   "id": "lex-if",
+   "lemma": "if",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "если"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 44
+  },
+  {
+   "id": "lex-in",
+   "lemma": "in",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "в, внутри"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 45
+  },
+  {
+   "id": "lex-on",
+   "lemma": "on",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "на"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 46
+  },
+  {
+   "id": "lex-at",
+   "lemma": "at",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "в, у"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 47
+  },
+  {
+   "id": "lex-to",
+   "lemma": "to",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "к, в; показатель инфинитива"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 48
+  },
+  {
+   "id": "lex-from",
+   "lemma": "from",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "из, от"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 49
+  },
+  {
+   "id": "lex-for",
+   "lemma": "for",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "для, за, на"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 50
+  },
+  {
+   "id": "lex-with",
+   "lemma": "with",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "с"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 51
+  },
+  {
+   "id": "lex-without",
+   "lemma": "without",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "без"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 52
+  },
+  {
+   "id": "lex-what",
+   "lemma": "what",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "что, какой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 53
+  },
+  {
+   "id": "lex-where",
+   "lemma": "where",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "где, куда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 54
+  },
+  {
+   "id": "lex-when",
+   "lemma": "when",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "когда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 55
+  },
+  {
+   "id": "lex-how",
+   "lemma": "how",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "как"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 56
+  },
+  {
+   "id": "lex-why",
+   "lemma": "why",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "почему"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 57
+  },
+  {
+   "id": "lex-who",
+   "lemma": "who",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "кто"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 58
+  },
+  {
+   "id": "lex-one",
+   "lemma": "one",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "один"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 59
+  },
+  {
+   "id": "lex-two",
+   "lemma": "two",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "два"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 60
+  },
+  {
+   "id": "lex-three",
+   "lemma": "three",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "три"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 61
+  },
+  {
+   "id": "lex-good",
+   "lemma": "good",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "хороший"
+    }
+   ],
+   "forms": {
+    "comparative": "better",
+    "superlative": "best"
+   },
+   "tier": 1,
+   "order": 62
+  },
+  {
+   "id": "lex-bad",
+   "lemma": "bad",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "плохой"
+    }
+   ],
+   "forms": {
+    "comparative": "worse",
+    "superlative": "worst"
+   },
+   "tier": 1,
+   "order": 63
+  },
+  {
+   "id": "lex-big",
+   "lemma": "big",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "большой"
+    }
+   ],
+   "forms": {
+    "comparative": "bigger",
+    "superlative": "biggest"
+   },
+   "tier": 1,
+   "order": 64
+  },
+  {
+   "id": "lex-small",
+   "lemma": "small",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "маленький"
+    }
+   ],
+   "forms": {
+    "comparative": "smaller",
+    "superlative": "smallest"
+   },
+   "tier": 1,
+   "order": 65
+  },
+  {
+   "id": "lex-new",
+   "lemma": "new",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "новый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 66
+  },
+  {
+   "id": "lex-old",
+   "lemma": "old",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "старый"
+    }
+   ],
+   "forms": {
+    "comparative": "older",
+    "superlative": "oldest"
+   },
+   "tier": 1,
+   "order": 67
+  },
+  {
+   "id": "lex-day",
+   "lemma": "day",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "день"
+    }
+   ],
+   "forms": {
+    "plural": "days"
+   },
+   "tier": 1,
+   "order": 68
+  },
+  {
+   "id": "lex-time",
+   "lemma": "time",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "время; раз"
+    }
+   ],
+   "forms": {
+    "plural": "times"
+   },
+   "tier": 1,
+   "order": 69
+  },
+  {
+   "id": "lex-home",
+   "lemma": "home",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дом"
+    }
+   ],
+   "forms": {
+    "plural": "homes"
+   },
+   "tier": 1,
+   "order": 70
+  },
+  {
+   "id": "lex-water",
+   "lemma": "water",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вода"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 71
+  },
+  {
+   "id": "lex-food",
+   "lemma": "food",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "еда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 72
+  },
+  {
+   "id": "lex-coffee",
+   "lemma": "coffee",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кофе"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 73
+  },
+  {
+   "id": "lex-tea",
+   "lemma": "tea",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чай"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 74
+  },
+  {
+   "id": "lex-money",
+   "lemma": "money",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "деньги"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 75
+  },
+  {
+   "id": "lex-phone",
+   "lemma": "phone",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "телефон"
+    }
+   ],
+   "forms": {
+    "plural": "phones"
+   },
+   "tier": 1,
+   "order": 76
+  },
+  {
+   "id": "lex-help",
+   "lemma": "help",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "помогать"
+    },
+    {
+     "pos": "noun",
+     "ru": "помощь"
+    }
+   ],
+   "forms": {
+    "third": "helps",
+    "past": "helped",
+    "participle": "helped",
+    "ing": "helping"
+   },
+   "tier": 1,
+   "order": 77
+  },
+  {
+   "id": "lex-please",
+   "lemma": "please",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "пожалуйста"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 78
+  },
+  {
+   "id": "lex-thanks",
+   "lemma": "thanks",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "спасибо"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 79
+  },
+  {
+   "id": "lex-sorry",
+   "lemma": "sorry",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "извини, простите"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 80
+  },
+  {
+   "id": "lex-hello",
+   "lemma": "hello",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "привет"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 81
+  },
+  {
+   "id": "lex-tell",
+   "lemma": "tell",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "рассказывать, сообщать"
+    }
+   ],
+   "forms": {
+    "third": "tells",
+    "past": "told",
+    "participle": "told",
+    "ing": "telling"
+   },
+   "tier": 1,
+   "order": 82
+  },
+  {
+   "id": "lex-feel",
+   "lemma": "feel",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "чувствовать"
+    }
+   ],
+   "forms": {
+    "third": "feels",
+    "past": "felt",
+    "participle": "felt",
+    "ing": "feeling"
+   },
+   "tier": 1,
+   "order": 83
+  },
+  {
+   "id": "lex-try",
+   "lemma": "try",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пытаться, пробовать"
+    }
+   ],
+   "forms": {
+    "third": "tries",
+    "past": "tried",
+    "participle": "tried",
+    "ing": "trying"
+   },
+   "tier": 1,
+   "order": 84
+  },
+  {
+   "id": "lex-leave",
+   "lemma": "leave",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "уходить, оставлять"
+    }
+   ],
+   "forms": {
+    "third": "leaves",
+    "past": "left",
+    "participle": "left",
+    "ing": "leaving"
+   },
+   "tier": 1,
+   "order": 85
+  },
+  {
+   "id": "lex-call",
+   "lemma": "call",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "звонить, называть"
+    }
+   ],
+   "forms": {
+    "third": "calls",
+    "past": "called",
+    "participle": "called",
+    "ing": "calling"
+   },
+   "tier": 1,
+   "order": 86
+  },
+  {
+   "id": "lex-use",
+   "lemma": "use",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "использовать"
+    }
+   ],
+   "forms": {
+    "third": "uses",
+    "past": "used",
+    "participle": "used",
+    "ing": "using"
+   },
+   "tier": 1,
+   "order": 87
+  },
+  {
+   "id": "lex-look",
+   "lemma": "look",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "смотреть, выглядеть"
+    }
+   ],
+   "forms": {
+    "third": "looks",
+    "past": "looked",
+    "participle": "looked",
+    "ing": "looking"
+   },
+   "tier": 1,
+   "order": 88
+  },
+  {
+   "id": "lex-talk",
+   "lemma": "talk",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "разговаривать"
+    }
+   ],
+   "forms": {
+    "third": "talks",
+    "past": "talked",
+    "participle": "talked",
+    "ing": "talking"
+   },
+   "tier": 1,
+   "order": 89
+  },
+  {
+   "id": "lex-start",
+   "lemma": "start",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "начинать"
+    }
+   ],
+   "forms": {
+    "third": "starts",
+    "past": "started",
+    "participle": "started",
+    "ing": "starting"
+   },
+   "tier": 1,
+   "order": 90
+  },
+  {
+   "id": "lex-stop",
+   "lemma": "stop",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "останавливаться, прекращать"
+    },
+    {
+     "pos": "noun",
+     "ru": "остановка"
+    }
+   ],
+   "forms": {
+    "third": "stops",
+    "past": "stopped",
+    "participle": "stopped",
+    "ing": "stopping",
+    "plural": "stops"
+   },
+   "tier": 1,
+   "order": 91
+  },
+  {
+   "id": "lex-keep",
+   "lemma": "keep",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "держать, сохранять"
+    }
+   ],
+   "forms": {
+    "third": "keeps",
+    "past": "kept",
+    "participle": "kept",
+    "ing": "keeping"
+   },
+   "tier": 1,
+   "order": 92
+  },
+  {
+   "id": "lex-let",
+   "lemma": "let",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "позволять"
+    }
+   ],
+   "forms": {
+    "third": "lets",
+    "past": "let",
+    "participle": "let",
+    "ing": "letting"
+   },
+   "tier": 1,
+   "order": 93
+  },
+  {
+   "id": "lex-put",
+   "lemma": "put",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "класть, ставить"
+    }
+   ],
+   "forms": {
+    "third": "puts",
+    "past": "put",
+    "participle": "put",
+    "ing": "putting"
+   },
+   "tier": 1,
+   "order": 94
+  },
+  {
+   "id": "lex-mean",
+   "lemma": "mean",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "означать"
+    }
+   ],
+   "forms": {
+    "third": "means",
+    "past": "meant",
+    "participle": "meant",
+    "ing": "meaning"
+   },
+   "tier": 1,
+   "order": 95
+  },
+  {
+   "id": "lex-begin",
+   "lemma": "begin",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "начинать"
+    }
+   ],
+   "forms": {
+    "third": "begins",
+    "past": "began",
+    "participle": "begun",
+    "ing": "beginning"
+   },
+   "tier": 1,
+   "order": 96
+  },
+  {
+   "id": "lex-show",
+   "lemma": "show",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "показывать"
+    }
+   ],
+   "forms": {
+    "third": "shows",
+    "past": "showed",
+    "participle": "shown",
+    "ing": "showing"
+   },
+   "tier": 1,
+   "order": 97
+  },
+  {
+   "id": "lex-hear",
+   "lemma": "hear",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "слышать"
+    }
+   ],
+   "forms": {
+    "third": "hears",
+    "past": "heard",
+    "participle": "heard",
+    "ing": "hearing"
+   },
+   "tier": 1,
+   "order": 98
+  },
+  {
+   "id": "lex-play",
+   "lemma": "play",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "играть"
+    }
+   ],
+   "forms": {
+    "third": "plays",
+    "past": "played",
+    "participle": "played",
+    "ing": "playing"
+   },
+   "tier": 1,
+   "order": 99
+  },
+  {
+   "id": "lex-run",
+   "lemma": "run",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "бежать, работать (о механизме)"
+    }
+   ],
+   "forms": {
+    "third": "runs",
+    "past": "ran",
+    "participle": "run",
+    "ing": "running"
+   },
+   "tier": 1,
+   "order": 100
+  },
+  {
+   "id": "lex-move",
+   "lemma": "move",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "двигаться, перемещать"
+    }
+   ],
+   "forms": {
+    "third": "moves",
+    "past": "moved",
+    "participle": "moved",
+    "ing": "moving"
+   },
+   "tier": 1,
+   "order": 101
+  },
+  {
+   "id": "lex-live",
+   "lemma": "live",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "жить"
+    }
+   ],
+   "forms": {
+    "third": "lives",
+    "past": "lived",
+    "participle": "lived",
+    "ing": "living"
+   },
+   "tier": 1,
+   "order": 102
+  },
+  {
+   "id": "lex-believe",
+   "lemma": "believe",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "верить"
+    }
+   ],
+   "forms": {
+    "third": "believes",
+    "past": "believed",
+    "participle": "believed",
+    "ing": "believing"
+   },
+   "tier": 1,
+   "order": 103
+  },
+  {
+   "id": "lex-bring",
+   "lemma": "bring",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "приносить, привозить"
+    }
+   ],
+   "forms": {
+    "third": "brings",
+    "past": "brought",
+    "participle": "brought",
+    "ing": "bringing"
+   },
+   "tier": 1,
+   "order": 104
+  },
+  {
+   "id": "lex-happen",
+   "lemma": "happen",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "случаться"
+    }
+   ],
+   "forms": {
+    "third": "happens",
+    "past": "happened",
+    "participle": "happened",
+    "ing": "happening"
+   },
+   "tier": 1,
+   "order": 105
+  },
+  {
+   "id": "lex-write",
+   "lemma": "write",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "писать"
+    }
+   ],
+   "forms": {
+    "third": "writes",
+    "past": "wrote",
+    "participle": "written",
+    "ing": "writing"
+   },
+   "tier": 1,
+   "order": 106
+  },
+  {
+   "id": "lex-read",
+   "lemma": "read",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "читать"
+    }
+   ],
+   "forms": {
+    "third": "reads",
+    "past": "read",
+    "participle": "read",
+    "ing": "reading"
+   },
+   "tier": 1,
+   "order": 107
+  },
+  {
+   "id": "lex-learn",
+   "lemma": "learn",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "учить, изучать"
+    }
+   ],
+   "forms": {
+    "third": "learns",
+    "past": "learned/learnt",
+    "participle": "learned/learnt",
+    "ing": "learning"
+   },
+   "tier": 1,
+   "order": 108
+  },
+  {
+   "id": "lex-speak",
+   "lemma": "speak",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "говорить (на языке)"
+    }
+   ],
+   "forms": {
+    "third": "speaks",
+    "past": "spoke",
+    "participle": "spoken",
+    "ing": "speaking"
+   },
+   "tier": 1,
+   "order": 109
+  },
+  {
+   "id": "lex-understand",
+   "lemma": "understand",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "понимать"
+    }
+   ],
+   "forms": {
+    "third": "understands",
+    "past": "understood",
+    "participle": "understood",
+    "ing": "understanding"
+   },
+   "tier": 1,
+   "order": 110
+  },
+  {
+   "id": "lex-remember",
+   "lemma": "remember",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "помнить"
+    }
+   ],
+   "forms": {
+    "third": "remembers",
+    "past": "remembered",
+    "participle": "remembered",
+    "ing": "remembering"
+   },
+   "tier": 1,
+   "order": 111
+  },
+  {
+   "id": "lex-forget",
+   "lemma": "forget",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "забывать"
+    }
+   ],
+   "forms": {
+    "third": "forgets",
+    "past": "forgot",
+    "participle": "forgotten",
+    "ing": "forgetting"
+   },
+   "tier": 1,
+   "order": 112
+  },
+  {
+   "id": "lex-buy",
+   "lemma": "buy",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "покупать"
+    }
+   ],
+   "forms": {
+    "third": "buys",
+    "past": "bought",
+    "participle": "bought",
+    "ing": "buying"
+   },
+   "tier": 1,
+   "order": 113
+  },
+  {
+   "id": "lex-sell",
+   "lemma": "sell",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "продавать"
+    }
+   ],
+   "forms": {
+    "third": "sells",
+    "past": "sold",
+    "participle": "sold",
+    "ing": "selling"
+   },
+   "tier": 1,
+   "order": 114
+  },
+  {
+   "id": "lex-pay",
+   "lemma": "pay",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "платить"
+    }
+   ],
+   "forms": {
+    "third": "pays",
+    "past": "paid",
+    "participle": "paid",
+    "ing": "paying"
+   },
+   "tier": 1,
+   "order": 115
+  },
+  {
+   "id": "lex-eat",
+   "lemma": "eat",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "есть"
+    }
+   ],
+   "forms": {
+    "third": "eats",
+    "past": "ate",
+    "participle": "eaten",
+    "ing": "eating"
+   },
+   "tier": 1,
+   "order": 116
+  },
+  {
+   "id": "lex-drink",
+   "lemma": "drink",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пить"
+    }
+   ],
+   "forms": {
+    "third": "drinks",
+    "past": "drank",
+    "participle": "drunk",
+    "ing": "drinking"
+   },
+   "tier": 1,
+   "order": 117
+  },
+  {
+   "id": "lex-sleep",
+   "lemma": "sleep",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "спать"
+    }
+   ],
+   "forms": {
+    "third": "sleeps",
+    "past": "slept",
+    "participle": "slept",
+    "ing": "sleeping"
+   },
+   "tier": 1,
+   "order": 118
+  },
+  {
+   "id": "lex-wake",
+   "lemma": "wake",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "просыпаться, будить"
+    }
+   ],
+   "forms": {
+    "third": "wakes",
+    "past": "woke",
+    "participle": "woken",
+    "ing": "waking"
+   },
+   "tier": 1,
+   "order": 119
+  },
+  {
+   "id": "lex-sit",
+   "lemma": "sit",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "сидеть"
+    }
+   ],
+   "forms": {
+    "third": "sits",
+    "past": "sat",
+    "participle": "sat",
+    "ing": "sitting"
+   },
+   "tier": 1,
+   "order": 120
+  },
+  {
+   "id": "lex-stand",
+   "lemma": "stand",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "стоять"
+    }
+   ],
+   "forms": {
+    "third": "stands",
+    "past": "stood",
+    "participle": "stood",
+    "ing": "standing"
+   },
+   "tier": 1,
+   "order": 121
+  },
+  {
+   "id": "lex-wait",
+   "lemma": "wait",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ждать"
+    }
+   ],
+   "forms": {
+    "third": "waits",
+    "past": "waited",
+    "participle": "waited",
+    "ing": "waiting"
+   },
+   "tier": 1,
+   "order": 122
+  },
+  {
+   "id": "lex-walk",
+   "lemma": "walk",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ходить пешком"
+    }
+   ],
+   "forms": {
+    "third": "walks",
+    "past": "walked",
+    "participle": "walked",
+    "ing": "walking"
+   },
+   "tier": 1,
+   "order": 123
+  },
+  {
+   "id": "lex-drive",
+   "lemma": "drive",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "водить автомобиль"
+    }
+   ],
+   "forms": {
+    "third": "drives",
+    "past": "drove",
+    "participle": "driven",
+    "ing": "driving"
+   },
+   "tier": 1,
+   "order": 124
+  },
+  {
+   "id": "lex-ride",
+   "lemma": "ride",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ехать верхом, ехать на велосипеде"
+    }
+   ],
+   "forms": {
+    "third": "rides",
+    "past": "rode",
+    "participle": "ridden",
+    "ing": "riding"
+   },
+   "tier": 1,
+   "order": 125
+  },
+  {
+   "id": "lex-fly",
+   "lemma": "fly",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "летать"
+    }
+   ],
+   "forms": {
+    "third": "flies",
+    "past": "flew",
+    "participle": "flown",
+    "ing": "flying"
+   },
+   "tier": 1,
+   "order": 126
+  },
+  {
+   "id": "lex-swim",
+   "lemma": "swim",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "плавать"
+    }
+   ],
+   "forms": {
+    "third": "swims",
+    "past": "swam",
+    "participle": "swum",
+    "ing": "swimming"
+   },
+   "tier": 1,
+   "order": 127
+  },
+  {
+   "id": "lex-travel",
+   "lemma": "travel",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "путешествовать"
+    }
+   ],
+   "forms": {
+    "third": "travels",
+    "past": "traveled/travelled",
+    "participle": "traveled/travelled",
+    "ing": "traveling/travelling"
+   },
+   "tier": 1,
+   "order": 128
+  },
+  {
+   "id": "lex-visit",
+   "lemma": "visit",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "посещать"
+    }
+   ],
+   "forms": {
+    "third": "visits",
+    "past": "visited",
+    "participle": "visited",
+    "ing": "visiting"
+   },
+   "tier": 1,
+   "order": 129
+  },
+  {
+   "id": "lex-stay",
+   "lemma": "stay",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "оставаться, проживать"
+    }
+   ],
+   "forms": {
+    "third": "stays",
+    "past": "stayed",
+    "participle": "stayed",
+    "ing": "staying"
+   },
+   "tier": 1,
+   "order": 130
+  },
+  {
+   "id": "lex-meet",
+   "lemma": "meet",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "встречать, знакомиться"
+    }
+   ],
+   "forms": {
+    "third": "meets",
+    "past": "met",
+    "participle": "met",
+    "ing": "meeting"
+   },
+   "tier": 1,
+   "order": 131
+  },
+  {
+   "id": "lex-send",
+   "lemma": "send",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "отправлять"
+    }
+   ],
+   "forms": {
+    "third": "sends",
+    "past": "sent",
+    "participle": "sent",
+    "ing": "sending"
+   },
+   "tier": 1,
+   "order": 132
+  },
+  {
+   "id": "lex-receive",
+   "lemma": "receive",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "получать"
+    }
+   ],
+   "forms": {
+    "third": "receives",
+    "past": "received",
+    "participle": "received",
+    "ing": "receiving"
+   },
+   "tier": 1,
+   "order": 133
+  },
+  {
+   "id": "lex-open",
+   "lemma": "open",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "открывать"
+    }
+   ],
+   "forms": {
+    "third": "opens",
+    "past": "opened",
+    "participle": "opened",
+    "ing": "opening"
+   },
+   "tier": 1,
+   "order": 134
+  },
+  {
+   "id": "lex-close",
+   "lemma": "close",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "закрывать"
+    }
+   ],
+   "forms": {
+    "third": "closes",
+    "past": "closed",
+    "participle": "closed",
+    "ing": "closing"
+   },
+   "tier": 1,
+   "order": 135
+  },
+  {
+   "id": "lex-turn",
+   "lemma": "turn",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "поворачивать"
+    }
+   ],
+   "forms": {
+    "third": "turns",
+    "past": "turned",
+    "participle": "turned",
+    "ing": "turning"
+   },
+   "tier": 1,
+   "order": 136
+  },
+  {
+   "id": "lex-check",
+   "lemma": "check",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "проверять"
+    }
+   ],
+   "forms": {
+    "third": "checks",
+    "past": "checked",
+    "participle": "checked",
+    "ing": "checking"
+   },
+   "tier": 1,
+   "order": 137
+  },
+  {
+   "id": "lex-choose",
+   "lemma": "choose",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "выбирать"
+    }
+   ],
+   "forms": {
+    "third": "chooses",
+    "past": "chose",
+    "participle": "chosen",
+    "ing": "choosing"
+   },
+   "tier": 1,
+   "order": 138
+  },
+  {
+   "id": "lex-change",
+   "lemma": "change",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "менять"
+    },
+    {
+     "pos": "noun",
+     "ru": "сдача, изменение"
+    }
+   ],
+   "forms": {
+    "third": "changes",
+    "past": "changed",
+    "participle": "changed",
+    "ing": "changing"
+   },
+   "tier": 1,
+   "order": 139
+  },
+  {
+   "id": "lex-order",
+   "lemma": "order",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "заказывать"
+    },
+    {
+     "pos": "noun",
+     "ru": "заказ"
+    }
+   ],
+   "forms": {
+    "third": "orders",
+    "past": "ordered",
+    "participle": "ordered",
+    "ing": "ordering",
+    "plural": "orders"
+   },
+   "tier": 1,
+   "order": 140
+  },
+  {
+   "id": "lex-book",
+   "lemma": "book",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "бронировать"
+    },
+    {
+     "pos": "noun",
+     "ru": "книга"
+    }
+   ],
+   "forms": {
+    "third": "books",
+    "past": "booked",
+    "participle": "booked",
+    "ing": "booking",
+    "plural": "books"
+   },
+   "tier": 1,
+   "order": 141
+  },
+  {
+   "id": "lex-cook",
+   "lemma": "cook",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "готовить еду"
+    }
+   ],
+   "forms": {
+    "third": "cooks",
+    "past": "cooked",
+    "participle": "cooked",
+    "ing": "cooking"
+   },
+   "tier": 1,
+   "order": 142
+  },
+  {
+   "id": "lex-wash",
+   "lemma": "wash",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "мыть"
+    }
+   ],
+   "forms": {
+    "third": "washes",
+    "past": "washed",
+    "participle": "washed",
+    "ing": "washing"
+   },
+   "tier": 1,
+   "order": 143
+  },
+  {
+   "id": "lex-clean",
+   "lemma": "clean",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "чистить, убирать"
+    },
+    {
+     "pos": "adj",
+     "ru": "чистый"
+    }
+   ],
+   "forms": {
+    "third": "cleans",
+    "past": "cleaned",
+    "participle": "cleaned",
+    "ing": "cleaning"
+   },
+   "tier": 1,
+   "order": 144
+  },
+  {
+   "id": "lex-wear",
+   "lemma": "wear",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "носить (одежду)"
+    }
+   ],
+   "forms": {
+    "third": "wears",
+    "past": "wore",
+    "participle": "worn",
+    "ing": "wearing"
+   },
+   "tier": 1,
+   "order": 145
+  },
+  {
+   "id": "lex-cut",
+   "lemma": "cut",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "резать"
+    }
+   ],
+   "forms": {
+    "third": "cuts",
+    "past": "cut",
+    "participle": "cut",
+    "ing": "cutting"
+   },
+   "tier": 1,
+   "order": 146
+  },
+  {
+   "id": "lex-break",
+   "lemma": "break",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ломать"
+    }
+   ],
+   "forms": {
+    "third": "breaks",
+    "past": "broke",
+    "participle": "broken",
+    "ing": "breaking"
+   },
+   "tier": 1,
+   "order": 147
+  },
+  {
+   "id": "lex-fix",
+   "lemma": "fix",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "чинить, исправлять"
+    }
+   ],
+   "forms": {
+    "third": "fixes",
+    "past": "fixed",
+    "participle": "fixed",
+    "ing": "fixing"
+   },
+   "tier": 1,
+   "order": 148
+  },
+  {
+   "id": "lex-build",
+   "lemma": "build",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "строить"
+    }
+   ],
+   "forms": {
+    "third": "builds",
+    "past": "built",
+    "participle": "built",
+    "ing": "building"
+   },
+   "tier": 1,
+   "order": 149
+  },
+  {
+   "id": "lex-draw",
+   "lemma": "draw",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "рисовать"
+    }
+   ],
+   "forms": {
+    "third": "draws",
+    "past": "drew",
+    "participle": "drawn",
+    "ing": "drawing"
+   },
+   "tier": 1,
+   "order": 150
+  },
+  {
+   "id": "lex-sing",
+   "lemma": "sing",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "петь"
+    }
+   ],
+   "forms": {
+    "third": "sings",
+    "past": "sang",
+    "participle": "sung",
+    "ing": "singing"
+   },
+   "tier": 1,
+   "order": 151
+  },
+  {
+   "id": "lex-dance",
+   "lemma": "dance",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "танцевать"
+    }
+   ],
+   "forms": {
+    "third": "dances",
+    "past": "danced",
+    "participle": "danced",
+    "ing": "dancing"
+   },
+   "tier": 1,
+   "order": 152
+  },
+  {
+   "id": "lex-listen",
+   "lemma": "listen",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "слушать"
+    }
+   ],
+   "forms": {
+    "third": "listens",
+    "past": "listened",
+    "participle": "listened",
+    "ing": "listening"
+   },
+   "tier": 1,
+   "order": 153
+  },
+  {
+   "id": "lex-watch",
+   "lemma": "watch",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "смотреть, наблюдать"
+    }
+   ],
+   "forms": {
+    "third": "watches",
+    "past": "watched",
+    "participle": "watched",
+    "ing": "watching"
+   },
+   "tier": 1,
+   "order": 154
+  },
+  {
+   "id": "lex-follow",
+   "lemma": "follow",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "следовать"
+    }
+   ],
+   "forms": {
+    "third": "follows",
+    "past": "followed",
+    "participle": "followed",
+    "ing": "following"
+   },
+   "tier": 1,
+   "order": 155
+  },
+  {
+   "id": "lex-arrive",
+   "lemma": "arrive",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "прибывать"
+    }
+   ],
+   "forms": {
+    "third": "arrives",
+    "past": "arrived",
+    "participle": "arrived",
+    "ing": "arriving"
+   },
+   "tier": 1,
+   "order": 156
+  },
+  {
+   "id": "lex-return",
+   "lemma": "return",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "возвращаться"
+    }
+   ],
+   "forms": {
+    "third": "returns",
+    "past": "returned",
+    "participle": "returned",
+    "ing": "returning"
+   },
+   "tier": 1,
+   "order": 157
+  },
+  {
+   "id": "lex-lose",
+   "lemma": "lose",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "терять, проигрывать"
+    }
+   ],
+   "forms": {
+    "third": "loses",
+    "past": "lost",
+    "participle": "lost",
+    "ing": "losing"
+   },
+   "tier": 1,
+   "order": 158
+  },
+  {
+   "id": "lex-win",
+   "lemma": "win",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "побеждать"
+    }
+   ],
+   "forms": {
+    "third": "wins",
+    "past": "won",
+    "participle": "won",
+    "ing": "winning"
+   },
+   "tier": 1,
+   "order": 159
+  },
+  {
+   "id": "lex-cost",
+   "lemma": "cost",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "стоить"
+    },
+    {
+     "pos": "noun",
+     "ru": "стоимость, затраты"
+    }
+   ],
+   "forms": {
+    "third": "costs",
+    "past": "cost",
+    "participle": "cost",
+    "ing": "costing",
+    "plural": "costs"
+   },
+   "tier": 1,
+   "order": 160
+  },
+  {
+   "id": "lex-spend",
+   "lemma": "spend",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "тратить"
+    }
+   ],
+   "forms": {
+    "third": "spends",
+    "past": "spent",
+    "participle": "spent",
+    "ing": "spending"
+   },
+   "tier": 1,
+   "order": 161
+  },
+  {
+   "id": "lex-save",
+   "lemma": "save",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "сохранять, экономить"
+    }
+   ],
+   "forms": {
+    "third": "saves",
+    "past": "saved",
+    "participle": "saved",
+    "ing": "saving"
+   },
+   "tier": 1,
+   "order": 162
+  },
+  {
+   "id": "lex-borrow",
+   "lemma": "borrow",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "брать взаймы"
+    }
+   ],
+   "forms": {
+    "third": "borrows",
+    "past": "borrowed",
+    "participle": "borrowed",
+    "ing": "borrowing"
+   },
+   "tier": 1,
+   "order": 163
+  },
+  {
+   "id": "lex-lend",
+   "lemma": "lend",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "давать взаймы"
+    }
+   ],
+   "forms": {
+    "third": "lends",
+    "past": "lent",
+    "participle": "lent",
+    "ing": "lending"
+   },
+   "tier": 1,
+   "order": 164
+  },
+  {
+   "id": "lex-rent",
+   "lemma": "rent",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "арендовать, сдавать в аренду"
+    }
+   ],
+   "forms": {
+    "third": "rents",
+    "past": "rented",
+    "participle": "rented",
+    "ing": "renting"
+   },
+   "tier": 1,
+   "order": 165
+  },
+  {
+   "id": "lex-catch",
+   "lemma": "catch",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ловить, успевать на транспорт"
+    }
+   ],
+   "forms": {
+    "third": "catches",
+    "past": "caught",
+    "participle": "caught",
+    "ing": "catching"
+   },
+   "tier": 1,
+   "order": 166
+  },
+  {
+   "id": "lex-miss",
+   "lemma": "miss",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пропускать, скучать"
+    }
+   ],
+   "forms": {
+    "third": "misses",
+    "past": "missed",
+    "participle": "missed",
+    "ing": "missing"
+   },
+   "tier": 1,
+   "order": 167
+  },
+  {
+   "id": "lex-carry",
+   "lemma": "carry",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "нести"
+    }
+   ],
+   "forms": {
+    "third": "carries",
+    "past": "carried",
+    "participle": "carried",
+    "ing": "carrying"
+   },
+   "tier": 1,
+   "order": 168
+  },
+  {
+   "id": "lex-hold",
+   "lemma": "hold",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "держать"
+    }
+   ],
+   "forms": {
+    "third": "holds",
+    "past": "held",
+    "participle": "held",
+    "ing": "holding"
+   },
+   "tier": 1,
+   "order": 169
+  },
+  {
+   "id": "lex-fall",
+   "lemma": "fall",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "падать"
+    }
+   ],
+   "forms": {
+    "third": "falls",
+    "past": "fell",
+    "participle": "fallen",
+    "ing": "falling"
+   },
+   "tier": 1,
+   "order": 170
+  },
+  {
+   "id": "lex-grow",
+   "lemma": "grow",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "расти"
+    }
+   ],
+   "forms": {
+    "third": "grows",
+    "past": "grew",
+    "participle": "grown",
+    "ing": "growing"
+   },
+   "tier": 1,
+   "order": 171
+  },
+  {
+   "id": "lex-hope",
+   "lemma": "hope",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "надеяться"
+    }
+   ],
+   "forms": {
+    "third": "hopes",
+    "past": "hoped",
+    "participle": "hoped",
+    "ing": "hoping"
+   },
+   "tier": 1,
+   "order": 172
+  },
+  {
+   "id": "lex-love",
+   "lemma": "love",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "любить"
+    }
+   ],
+   "forms": {
+    "third": "loves",
+    "past": "loved",
+    "participle": "loved",
+    "ing": "loving"
+   },
+   "tier": 1,
+   "order": 173
+  },
+  {
+   "id": "lex-hate",
+   "lemma": "hate",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ненавидеть"
+    }
+   ],
+   "forms": {
+    "third": "hates",
+    "past": "hated",
+    "participle": "hated",
+    "ing": "hating"
+   },
+   "tier": 1,
+   "order": 174
+  },
+  {
+   "id": "lex-prefer",
+   "lemma": "prefer",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "предпочитать"
+    }
+   ],
+   "forms": {
+    "third": "prefers",
+    "past": "preferred",
+    "participle": "preferred",
+    "ing": "preferring"
+   },
+   "tier": 1,
+   "order": 175
+  },
+  {
+   "id": "lex-decide",
+   "lemma": "decide",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "решать"
+    }
+   ],
+   "forms": {
+    "third": "decides",
+    "past": "decided",
+    "participle": "decided",
+    "ing": "deciding"
+   },
+   "tier": 1,
+   "order": 176
+  },
+  {
+   "id": "lex-agree",
+   "lemma": "agree",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "соглашаться"
+    }
+   ],
+   "forms": {
+    "third": "agrees",
+    "past": "agreed",
+    "participle": "agreed",
+    "ing": "agreeing"
+   },
+   "tier": 1,
+   "order": 177
+  },
+  {
+   "id": "lex-explain",
+   "lemma": "explain",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "объяснять"
+    }
+   ],
+   "forms": {
+    "third": "explains",
+    "past": "explained",
+    "participle": "explained",
+    "ing": "explaining"
+   },
+   "tier": 1,
+   "order": 178
+  },
+  {
+   "id": "lex-repeat",
+   "lemma": "repeat",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "повторять"
+    }
+   ],
+   "forms": {
+    "third": "repeats",
+    "past": "repeated",
+    "participle": "repeated",
+    "ing": "repeating"
+   },
+   "tier": 1,
+   "order": 179
+  },
+  {
+   "id": "lex-answer",
+   "lemma": "answer",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "отвечать"
+    },
+    {
+     "pos": "noun",
+     "ru": "ответ"
+    }
+   ],
+   "forms": {
+    "third": "answers",
+    "past": "answered",
+    "participle": "answered",
+    "ing": "answering",
+    "plural": "answers"
+   },
+   "tier": 1,
+   "order": 180
+  },
+  {
+   "id": "lex-study",
+   "lemma": "study",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "учиться, изучать"
+    }
+   ],
+   "forms": {
+    "third": "studies",
+    "past": "studied",
+    "participle": "studied",
+    "ing": "studying"
+   },
+   "tier": 1,
+   "order": 181
+  },
+  {
+   "id": "lex-practice",
+   "lemma": "practice",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "практиковаться"
+    }
+   ],
+   "forms": {
+    "third": "practices",
+    "past": "practiced",
+    "participle": "practiced",
+    "ing": "practicing"
+   },
+   "tier": 1,
+   "order": 182
+  },
+  {
+   "id": "lex-plan",
+   "lemma": "plan",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "планировать"
+    },
+    {
+     "pos": "noun",
+     "ru": "план"
+    }
+   ],
+   "forms": {
+    "third": "plans",
+    "past": "planned",
+    "participle": "planned",
+    "ing": "planning",
+    "plural": "plans"
+   },
+   "tier": 1,
+   "order": 183
+  },
+  {
+   "id": "lex-finish",
+   "lemma": "finish",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "заканчивать"
+    }
+   ],
+   "forms": {
+    "third": "finishes",
+    "past": "finished",
+    "participle": "finished",
+    "ing": "finishing"
+   },
+   "tier": 1,
+   "order": 184
+  },
+  {
+   "id": "lex-continue",
+   "lemma": "continue",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "продолжать"
+    }
+   ],
+   "forms": {
+    "third": "continues",
+    "past": "continued",
+    "participle": "continued",
+    "ing": "continuing"
+   },
+   "tier": 1,
+   "order": 185
+  },
+  {
+   "id": "lex-enjoy",
+   "lemma": "enjoy",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "получать удовольствие"
+    }
+   ],
+   "forms": {
+    "third": "enjoys",
+    "past": "enjoyed",
+    "participle": "enjoyed",
+    "ing": "enjoying"
+   },
+   "tier": 1,
+   "order": 186
+  },
+  {
+   "id": "lex-smile",
+   "lemma": "smile",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "улыбаться"
+    }
+   ],
+   "forms": {
+    "third": "smiles",
+    "past": "smiled",
+    "participle": "smiled",
+    "ing": "smiling"
+   },
+   "tier": 1,
+   "order": 187
+  },
+  {
+   "id": "lex-laugh",
+   "lemma": "laugh",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "смеяться"
+    }
+   ],
+   "forms": {
+    "third": "laughs",
+    "past": "laughed",
+    "participle": "laughed",
+    "ing": "laughing"
+   },
+   "tier": 1,
+   "order": 188
+  },
+  {
+   "id": "lex-cry",
+   "lemma": "cry",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "плакать"
+    }
+   ],
+   "forms": {
+    "third": "cries",
+    "past": "cried",
+    "participle": "cried",
+    "ing": "crying"
+   },
+   "tier": 1,
+   "order": 189
+  },
+  {
+   "id": "lex-worry",
+   "lemma": "worry",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "беспокоиться"
+    }
+   ],
+   "forms": {
+    "third": "worries",
+    "past": "worried",
+    "participle": "worried",
+    "ing": "worrying"
+   },
+   "tier": 1,
+   "order": 190
+  },
+  {
+   "id": "lex-relax",
+   "lemma": "relax",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "расслабляться"
+    }
+   ],
+   "forms": {
+    "third": "relaxes",
+    "past": "relaxed",
+    "participle": "relaxed",
+    "ing": "relaxing"
+   },
+   "tier": 1,
+   "order": 191
+  },
+  {
+   "id": "lex-rest",
+   "lemma": "rest",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "отдыхать"
+    }
+   ],
+   "forms": {
+    "third": "rests",
+    "past": "rested",
+    "participle": "rested",
+    "ing": "resting"
+   },
+   "tier": 1,
+   "order": 192
+  },
+  {
+   "id": "lex-hurt",
+   "lemma": "hurt",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "болеть, причинять боль"
+    }
+   ],
+   "forms": {
+    "third": "hurts",
+    "past": "hurt",
+    "participle": "hurt",
+    "ing": "hurting"
+   },
+   "tier": 1,
+   "order": 193
+  },
+  {
+   "id": "lex-touch",
+   "lemma": "touch",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "касаться"
+    }
+   ],
+   "forms": {
+    "third": "touches",
+    "past": "touched",
+    "participle": "touched",
+    "ing": "touching"
+   },
+   "tier": 1,
+   "order": 194
+  },
+  {
+   "id": "lex-smell",
+   "lemma": "smell",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пахнуть, нюхать"
+    }
+   ],
+   "forms": {
+    "third": "smells",
+    "past": "smelled/smelt",
+    "participle": "smelled/smelt",
+    "ing": "smelling"
+   },
+   "tier": 1,
+   "order": 195
+  },
+  {
+   "id": "lex-taste",
+   "lemma": "taste",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пробовать на вкус"
+    }
+   ],
+   "forms": {
+    "third": "tastes",
+    "past": "tasted",
+    "participle": "tasted",
+    "ing": "tasting"
+   },
+   "tier": 1,
+   "order": 196
+  },
+  {
+   "id": "lex-pick",
+   "lemma": "pick",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "выбирать, поднимать"
+    }
+   ],
+   "forms": {
+    "third": "picks",
+    "past": "picked",
+    "participle": "picked",
+    "ing": "picking"
+   },
+   "tier": 1,
+   "order": 197
+  },
+  {
+   "id": "lex-drop",
+   "lemma": "drop",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ронять, высаживать"
+    }
+   ],
+   "forms": {
+    "third": "drops",
+    "past": "dropped",
+    "participle": "dropped",
+    "ing": "dropping"
+   },
+   "tier": 1,
+   "order": 198
+  },
+  {
+   "id": "lex-fill",
+   "lemma": "fill",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "наполнять"
+    }
+   ],
+   "forms": {
+    "third": "fills",
+    "past": "filled",
+    "participle": "filled",
+    "ing": "filling"
+   },
+   "tier": 1,
+   "order": 199
+  },
+  {
+   "id": "lex-add",
+   "lemma": "add",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "добавлять"
+    }
+   ],
+   "forms": {
+    "third": "adds",
+    "past": "added",
+    "participle": "added",
+    "ing": "adding"
+   },
+   "tier": 1,
+   "order": 200
+  },
+  {
+   "id": "lex-remove",
+   "lemma": "remove",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "удалять"
+    }
+   ],
+   "forms": {
+    "third": "removes",
+    "past": "removed",
+    "participle": "removed",
+    "ing": "removing"
+   },
+   "tier": 1,
+   "order": 201
+  },
+  {
+   "id": "lex-enter",
+   "lemma": "enter",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "входить, вводить"
+    }
+   ],
+   "forms": {
+    "third": "enters",
+    "past": "entered",
+    "participle": "entered",
+    "ing": "entering"
+   },
+   "tier": 1,
+   "order": 202
+  },
+  {
+   "id": "lex-exit",
+   "lemma": "exit",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "выходить"
+    },
+    {
+     "pos": "noun",
+     "ru": "выход"
+    }
+   ],
+   "forms": {
+    "third": "exits",
+    "past": "exited",
+    "participle": "exited",
+    "ing": "exiting",
+    "plural": "exits"
+   },
+   "tier": 1,
+   "order": 203
+  },
+  {
+   "id": "lex-connect",
+   "lemma": "connect",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "подключать"
+    }
+   ],
+   "forms": {
+    "third": "connects",
+    "past": "connected",
+    "participle": "connected",
+    "ing": "connecting"
+   },
+   "tier": 1,
+   "order": 204
+  },
+  {
+   "id": "lex-charge",
+   "lemma": "charge",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "заряжать, взимать плату"
+    }
+   ],
+   "forms": {
+    "third": "charges",
+    "past": "charged",
+    "participle": "charged",
+    "ing": "charging"
+   },
+   "tier": 1,
+   "order": 205
+  },
+  {
+   "id": "lex-download",
+   "lemma": "download",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "скачивать"
+    }
+   ],
+   "forms": {
+    "third": "downloads",
+    "past": "downloaded",
+    "participle": "downloaded",
+    "ing": "downloading"
+   },
+   "tier": 1,
+   "order": 206
+  },
+  {
+   "id": "lex-install",
+   "lemma": "install",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "устанавливать"
+    }
+   ],
+   "forms": {
+    "third": "installs",
+    "past": "installed",
+    "participle": "installed",
+    "ing": "installing"
+   },
+   "tier": 1,
+   "order": 207
+  },
+  {
+   "id": "lex-update",
+   "lemma": "update",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "обновлять"
+    }
+   ],
+   "forms": {
+    "third": "updates",
+    "past": "updated",
+    "participle": "updated",
+    "ing": "updating"
+   },
+   "tier": 1,
+   "order": 208
+  },
+  {
+   "id": "lex-search",
+   "lemma": "search",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "искать"
+    }
+   ],
+   "forms": {
+    "third": "searches",
+    "past": "searched",
+    "participle": "searched",
+    "ing": "searching"
+   },
+   "tier": 1,
+   "order": 209
+  },
+  {
+   "id": "lex-compare",
+   "lemma": "compare",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "сравнивать"
+    }
+   ],
+   "forms": {
+    "third": "compares",
+    "past": "compared",
+    "participle": "compared",
+    "ing": "comparing"
+   },
+   "tier": 1,
+   "order": 210
+  },
+  {
+   "id": "lex-improve",
+   "lemma": "improve",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "улучшать"
+    }
+   ],
+   "forms": {
+    "third": "improves",
+    "past": "improved",
+    "participle": "improved",
+    "ing": "improving"
+   },
+   "tier": 1,
+   "order": 211
+  },
+  {
+   "id": "lex-create",
+   "lemma": "create",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "создавать"
+    }
+   ],
+   "forms": {
+    "third": "creates",
+    "past": "created",
+    "participle": "created",
+    "ing": "creating"
+   },
+   "tier": 1,
+   "order": 212
+  },
+  {
+   "id": "lex-offer",
+   "lemma": "offer",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "предлагать"
+    }
+   ],
+   "forms": {
+    "third": "offers",
+    "past": "offered",
+    "participle": "offered",
+    "ing": "offering"
+   },
+   "tier": 1,
+   "order": 213
+  },
+  {
+   "id": "lex-accept",
+   "lemma": "accept",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "принимать, соглашаться"
+    }
+   ],
+   "forms": {
+    "third": "accepts",
+    "past": "accepted",
+    "participle": "accepted",
+    "ing": "accepting"
+   },
+   "tier": 1,
+   "order": 214
+  },
+  {
+   "id": "lex-refuse",
+   "lemma": "refuse",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "отказываться"
+    }
+   ],
+   "forms": {
+    "third": "refuses",
+    "past": "refused",
+    "participle": "refused",
+    "ing": "refusing"
+   },
+   "tier": 1,
+   "order": 215
+  },
+  {
+   "id": "lex-allow",
+   "lemma": "allow",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "разрешать"
+    }
+   ],
+   "forms": {
+    "third": "allows",
+    "past": "allowed",
+    "participle": "allowed",
+    "ing": "allowing"
+   },
+   "tier": 1,
+   "order": 216
+  },
+  {
+   "id": "lex-require",
+   "lemma": "require",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "требовать"
+    }
+   ],
+   "forms": {
+    "third": "requires",
+    "past": "required",
+    "participle": "required",
+    "ing": "requiring"
+   },
+   "tier": 1,
+   "order": 217
+  },
+  {
+   "id": "lex-include",
+   "lemma": "include",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "включать"
+    }
+   ],
+   "forms": {
+    "third": "includes",
+    "past": "included",
+    "participle": "included",
+    "ing": "including"
+   },
+   "tier": 1,
+   "order": 218
+  },
+  {
+   "id": "lex-share",
+   "lemma": "share",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "делиться"
+    }
+   ],
+   "forms": {
+    "third": "shares",
+    "past": "shared",
+    "participle": "shared",
+    "ing": "sharing"
+   },
+   "tier": 1,
+   "order": 219
+  },
+  {
+   "id": "lex-deliver",
+   "lemma": "deliver",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "доставлять"
+    }
+   ],
+   "forms": {
+    "third": "delivers",
+    "past": "delivered",
+    "participle": "delivered",
+    "ing": "delivering"
+   },
+   "tier": 1,
+   "order": 220
+  },
+  {
+   "id": "lex-pack",
+   "lemma": "pack",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "упаковывать"
+    }
+   ],
+   "forms": {
+    "third": "packs",
+    "past": "packed",
+    "participle": "packed",
+    "ing": "packing"
+   },
+   "tier": 1,
+   "order": 221
+  },
+  {
+   "id": "lex-cancel",
+   "lemma": "cancel",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "отменять"
+    }
+   ],
+   "forms": {
+    "third": "cancels",
+    "past": "canceled/cancelled",
+    "participle": "canceled/cancelled",
+    "ing": "canceling/cancelling"
+   },
+   "tier": 1,
+   "order": 222
+  },
+  {
+   "id": "lex-count",
+   "lemma": "count",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "считать"
+    }
+   ],
+   "forms": {
+    "third": "counts",
+    "past": "counted",
+    "participle": "counted",
+    "ing": "counting"
+   },
+   "tier": 1,
+   "order": 223
+  },
+  {
+   "id": "lex-measure",
+   "lemma": "measure",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "измерять"
+    }
+   ],
+   "forms": {
+    "third": "measures",
+    "past": "measured",
+    "participle": "measured",
+    "ing": "measuring"
+   },
+   "tier": 1,
+   "order": 224
+  },
+  {
+   "id": "lex-prepare",
+   "lemma": "prepare",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "подготавливать"
+    }
+   ],
+   "forms": {
+    "third": "prepares",
+    "past": "prepared",
+    "participle": "prepared",
+    "ing": "preparing"
+   },
+   "tier": 1,
+   "order": 225
+  },
+  {
+   "id": "lex-invite",
+   "lemma": "invite",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "приглашать"
+    }
+   ],
+   "forms": {
+    "third": "invites",
+    "past": "invited",
+    "participle": "invited",
+    "ing": "inviting"
+   },
+   "tier": 1,
+   "order": 226
+  },
+  {
+   "id": "lex-join",
+   "lemma": "join",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "присоединяться"
+    }
+   ],
+   "forms": {
+    "third": "joins",
+    "past": "joined",
+    "participle": "joined",
+    "ing": "joining"
+   },
+   "tier": 1,
+   "order": 227
+  },
+  {
+   "id": "lex-reach",
+   "lemma": "reach",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "достигать, добираться"
+    }
+   ],
+   "forms": {
+    "third": "reaches",
+    "past": "reached",
+    "participle": "reached",
+    "ing": "reaching"
+   },
+   "tier": 1,
+   "order": 228
+  },
+  {
+   "id": "lex-cross",
+   "lemma": "cross",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "пересекать"
+    }
+   ],
+   "forms": {
+    "third": "crosses",
+    "past": "crossed",
+    "participle": "crossed",
+    "ing": "crossing"
+   },
+   "tier": 1,
+   "order": 229
+  },
+  {
+   "id": "lex-push",
+   "lemma": "push",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "толкать, нажимать"
+    }
+   ],
+   "forms": {
+    "third": "pushes",
+    "past": "pushed",
+    "participle": "pushed",
+    "ing": "pushing"
+   },
+   "tier": 1,
+   "order": 230
+  },
+  {
+   "id": "lex-pull",
+   "lemma": "pull",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "тянуть"
+    }
+   ],
+   "forms": {
+    "third": "pulls",
+    "past": "pulled",
+    "participle": "pulled",
+    "ing": "pulling"
+   },
+   "tier": 1,
+   "order": 231
+  },
+  {
+   "id": "lex-lift",
+   "lemma": "lift",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "поднимать"
+    }
+   ],
+   "forms": {
+    "third": "lifts",
+    "past": "lifted",
+    "participle": "lifted",
+    "ing": "lifting"
+   },
+   "tier": 1,
+   "order": 232
+  },
+  {
+   "id": "lex-throw",
+   "lemma": "throw",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "бросать"
+    }
+   ],
+   "forms": {
+    "third": "throws",
+    "past": "threw",
+    "participle": "thrown",
+    "ing": "throwing"
+   },
+   "tier": 1,
+   "order": 233
+  },
+  {
+   "id": "lex-teach",
+   "lemma": "teach",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "обучать"
+    }
+   ],
+   "forms": {
+    "third": "teaches",
+    "past": "taught",
+    "participle": "taught",
+    "ing": "teaching"
+   },
+   "tier": 1,
+   "order": 234
+  },
+  {
+   "id": "lex-lead",
+   "lemma": "lead",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "вести, руководить"
+    }
+   ],
+   "forms": {
+    "third": "leads",
+    "past": "led",
+    "participle": "led",
+    "ing": "leading"
+   },
+   "tier": 1,
+   "order": 235
+  },
+  {
+   "id": "lex-set",
+   "lemma": "set",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "устанавливать"
+    }
+   ],
+   "forms": {
+    "third": "sets",
+    "past": "set",
+    "participle": "set",
+    "ing": "setting"
+   },
+   "tier": 1,
+   "order": 236
+  },
+  {
+   "id": "lex-hit",
+   "lemma": "hit",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "ударять"
+    }
+   ],
+   "forms": {
+    "third": "hits",
+    "past": "hit",
+    "participle": "hit",
+    "ing": "hitting"
+   },
+   "tier": 1,
+   "order": 237
+  },
+  {
+   "id": "lex-feed",
+   "lemma": "feed",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "кормить"
+    }
+   ],
+   "forms": {
+    "third": "feeds",
+    "past": "fed",
+    "participle": "fed",
+    "ing": "feeding"
+   },
+   "tier": 1,
+   "order": 238
+  },
+  {
+   "id": "lex-fight",
+   "lemma": "fight",
+   "senses": [
+    {
+     "pos": "verb",
+     "ru": "бороться"
+    }
+   ],
+   "forms": {
+    "third": "fights",
+    "past": "fought",
+    "participle": "fought",
+    "ing": "fighting"
+   },
+   "tier": 1,
+   "order": 239
+  },
+  {
+   "id": "lex-person",
+   "lemma": "person",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "человек"
+    }
+   ],
+   "forms": {
+    "plural": "people"
+   },
+   "tier": 1,
+   "order": 240
+  },
+  {
+   "id": "lex-man",
+   "lemma": "man",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мужчина"
+    }
+   ],
+   "forms": {
+    "plural": "men"
+   },
+   "tier": 1,
+   "order": 241
+  },
+  {
+   "id": "lex-woman",
+   "lemma": "woman",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "женщина"
+    }
+   ],
+   "forms": {
+    "plural": "women"
+   },
+   "tier": 1,
+   "order": 242
+  },
+  {
+   "id": "lex-child",
+   "lemma": "child",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ребёнок"
+    }
+   ],
+   "forms": {
+    "plural": "children"
+   },
+   "tier": 1,
+   "order": 243
+  },
+  {
+   "id": "lex-friend",
+   "lemma": "friend",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "друг"
+    }
+   ],
+   "forms": {
+    "plural": "friends"
+   },
+   "tier": 1,
+   "order": 244
+  },
+  {
+   "id": "lex-family",
+   "lemma": "family",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "семья"
+    }
+   ],
+   "forms": {
+    "plural": "families"
+   },
+   "tier": 1,
+   "order": 245
+  },
+  {
+   "id": "lex-mother",
+   "lemma": "mother",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мать, мама"
+    }
+   ],
+   "forms": {
+    "plural": "mothers"
+   },
+   "tier": 1,
+   "order": 246
+  },
+  {
+   "id": "lex-father",
+   "lemma": "father",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "отец, папа"
+    }
+   ],
+   "forms": {
+    "plural": "fathers"
+   },
+   "tier": 1,
+   "order": 247
+  },
+  {
+   "id": "lex-brother",
+   "lemma": "brother",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "брат"
+    }
+   ],
+   "forms": {
+    "plural": "brothers"
+   },
+   "tier": 1,
+   "order": 248
+  },
+  {
+   "id": "lex-sister",
+   "lemma": "sister",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сестра"
+    }
+   ],
+   "forms": {
+    "plural": "sisters"
+   },
+   "tier": 1,
+   "order": 249
+  },
+  {
+   "id": "lex-son",
+   "lemma": "son",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сын"
+    }
+   ],
+   "forms": {
+    "plural": "sons"
+   },
+   "tier": 1,
+   "order": 250
+  },
+  {
+   "id": "lex-daughter",
+   "lemma": "daughter",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дочь"
+    }
+   ],
+   "forms": {
+    "plural": "daughters"
+   },
+   "tier": 1,
+   "order": 251
+  },
+  {
+   "id": "lex-husband",
+   "lemma": "husband",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "муж"
+    }
+   ],
+   "forms": {
+    "plural": "husbands"
+   },
+   "tier": 1,
+   "order": 252
+  },
+  {
+   "id": "lex-wife",
+   "lemma": "wife",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "жена"
+    }
+   ],
+   "forms": {
+    "plural": "wives"
+   },
+   "tier": 1,
+   "order": 253
+  },
+  {
+   "id": "lex-parent",
+   "lemma": "parent",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "родитель"
+    }
+   ],
+   "forms": {
+    "plural": "parents"
+   },
+   "tier": 1,
+   "order": 254
+  },
+  {
+   "id": "lex-name",
+   "lemma": "name",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "имя"
+    }
+   ],
+   "forms": {
+    "plural": "names"
+   },
+   "tier": 1,
+   "order": 255
+  },
+  {
+   "id": "lex-week",
+   "lemma": "week",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "неделя"
+    }
+   ],
+   "forms": {
+    "plural": "weeks"
+   },
+   "tier": 1,
+   "order": 256
+  },
+  {
+   "id": "lex-month",
+   "lemma": "month",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "месяц"
+    }
+   ],
+   "forms": {
+    "plural": "months"
+   },
+   "tier": 1,
+   "order": 257
+  },
+  {
+   "id": "lex-year",
+   "lemma": "year",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "год"
+    }
+   ],
+   "forms": {
+    "plural": "years"
+   },
+   "tier": 1,
+   "order": 258
+  },
+  {
+   "id": "lex-hour",
+   "lemma": "hour",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "час"
+    }
+   ],
+   "forms": {
+    "plural": "hours"
+   },
+   "tier": 1,
+   "order": 259
+  },
+  {
+   "id": "lex-minute",
+   "lemma": "minute",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "минута"
+    }
+   ],
+   "forms": {
+    "plural": "minutes"
+   },
+   "tier": 1,
+   "order": 260
+  },
+  {
+   "id": "lex-second",
+   "lemma": "second",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "секунда"
+    }
+   ],
+   "forms": {
+    "plural": "seconds"
+   },
+   "tier": 1,
+   "order": 261
+  },
+  {
+   "id": "lex-morning",
+   "lemma": "morning",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "утро"
+    }
+   ],
+   "forms": {
+    "plural": "mornings"
+   },
+   "tier": 1,
+   "order": 262
+  },
+  {
+   "id": "lex-evening",
+   "lemma": "evening",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вечер"
+    }
+   ],
+   "forms": {
+    "plural": "evenings"
+   },
+   "tier": 1,
+   "order": 263
+  },
+  {
+   "id": "lex-night",
+   "lemma": "night",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ночь"
+    }
+   ],
+   "forms": {
+    "plural": "nights"
+   },
+   "tier": 1,
+   "order": 264
+  },
+  {
+   "id": "lex-today",
+   "lemma": "today",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "сегодня"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 265
+  },
+  {
+   "id": "lex-tomorrow",
+   "lemma": "tomorrow",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "завтра"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 266
+  },
+  {
+   "id": "lex-yesterday",
+   "lemma": "yesterday",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вчера"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 267
+  },
+  {
+   "id": "lex-moment",
+   "lemma": "moment",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "момент"
+    }
+   ],
+   "forms": {
+    "plural": "moments"
+   },
+   "tier": 1,
+   "order": 268
+  },
+  {
+   "id": "lex-place",
+   "lemma": "place",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "место"
+    }
+   ],
+   "forms": {
+    "plural": "places"
+   },
+   "tier": 1,
+   "order": 269
+  },
+  {
+   "id": "lex-house",
+   "lemma": "house",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дом, здание"
+    }
+   ],
+   "forms": {
+    "plural": "houses"
+   },
+   "tier": 1,
+   "order": 270
+  },
+  {
+   "id": "lex-room",
+   "lemma": "room",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "комната"
+    }
+   ],
+   "forms": {
+    "plural": "rooms"
+   },
+   "tier": 1,
+   "order": 271
+  },
+  {
+   "id": "lex-door",
+   "lemma": "door",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дверь"
+    }
+   ],
+   "forms": {
+    "plural": "doors"
+   },
+   "tier": 1,
+   "order": 272
+  },
+  {
+   "id": "lex-window",
+   "lemma": "window",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "окно"
+    }
+   ],
+   "forms": {
+    "plural": "windows"
+   },
+   "tier": 1,
+   "order": 273
+  },
+  {
+   "id": "lex-floor",
+   "lemma": "floor",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пол, этаж"
+    }
+   ],
+   "forms": {
+    "plural": "floors"
+   },
+   "tier": 1,
+   "order": 274
+  },
+  {
+   "id": "lex-wall",
+   "lemma": "wall",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "стена"
+    }
+   ],
+   "forms": {
+    "plural": "walls"
+   },
+   "tier": 1,
+   "order": 275
+  },
+  {
+   "id": "lex-bed",
+   "lemma": "bed",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кровать"
+    }
+   ],
+   "forms": {
+    "plural": "beds"
+   },
+   "tier": 1,
+   "order": 276
+  },
+  {
+   "id": "lex-chair",
+   "lemma": "chair",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "стул"
+    }
+   ],
+   "forms": {
+    "plural": "chairs"
+   },
+   "tier": 1,
+   "order": 277
+  },
+  {
+   "id": "lex-table",
+   "lemma": "table",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "стол"
+    }
+   ],
+   "forms": {
+    "plural": "tables"
+   },
+   "tier": 1,
+   "order": 278
+  },
+  {
+   "id": "lex-bathroom",
+   "lemma": "bathroom",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ванная комната"
+    }
+   ],
+   "forms": {
+    "plural": "bathrooms"
+   },
+   "tier": 1,
+   "order": 279
+  },
+  {
+   "id": "lex-kitchen",
+   "lemma": "kitchen",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кухня"
+    }
+   ],
+   "forms": {
+    "plural": "kitchens"
+   },
+   "tier": 1,
+   "order": 280
+  },
+  {
+   "id": "lex-shower",
+   "lemma": "shower",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "душ"
+    }
+   ],
+   "forms": {
+    "plural": "showers"
+   },
+   "tier": 1,
+   "order": 281
+  },
+  {
+   "id": "lex-toilet",
+   "lemma": "toilet",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "туалет"
+    }
+   ],
+   "forms": {
+    "plural": "toilets"
+   },
+   "tier": 1,
+   "order": 282
+  },
+  {
+   "id": "lex-towel",
+   "lemma": "towel",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "полотенце"
+    }
+   ],
+   "forms": {
+    "plural": "towels"
+   },
+   "tier": 1,
+   "order": 283
+  },
+  {
+   "id": "lex-soap",
+   "lemma": "soap",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мыло"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 284
+  },
+  {
+   "id": "lex-bread",
+   "lemma": "bread",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "хлеб"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 285
+  },
+  {
+   "id": "lex-rice",
+   "lemma": "rice",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рис"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 286
+  },
+  {
+   "id": "lex-meat",
+   "lemma": "meat",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мясо"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 287
+  },
+  {
+   "id": "lex-fish",
+   "lemma": "fish",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рыба"
+    }
+   ],
+   "forms": {
+    "plural": "fish"
+   },
+   "tier": 1,
+   "order": 288
+  },
+  {
+   "id": "lex-chicken",
+   "lemma": "chicken",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "курица"
+    }
+   ],
+   "forms": {
+    "plural": "chickens"
+   },
+   "tier": 1,
+   "order": 289
+  },
+  {
+   "id": "lex-egg",
+   "lemma": "egg",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "яйцо"
+    }
+   ],
+   "forms": {
+    "plural": "eggs"
+   },
+   "tier": 1,
+   "order": 290
+  },
+  {
+   "id": "lex-cheese",
+   "lemma": "cheese",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сыр"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 291
+  },
+  {
+   "id": "lex-milk",
+   "lemma": "milk",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "молоко"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 292
+  },
+  {
+   "id": "lex-juice",
+   "lemma": "juice",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сок"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 293
+  },
+  {
+   "id": "lex-beer",
+   "lemma": "beer",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пиво"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 294
+  },
+  {
+   "id": "lex-sugar",
+   "lemma": "sugar",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сахар"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 295
+  },
+  {
+   "id": "lex-salt",
+   "lemma": "salt",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "соль"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 296
+  },
+  {
+   "id": "lex-pepper",
+   "lemma": "pepper",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "перец"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 297
+  },
+  {
+   "id": "lex-fruit",
+   "lemma": "fruit",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "фрукты, плод"
+    }
+   ],
+   "forms": {
+    "plural": "fruits"
+   },
+   "tier": 1,
+   "order": 298
+  },
+  {
+   "id": "lex-vegetable",
+   "lemma": "vegetable",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "овощ"
+    }
+   ],
+   "forms": {
+    "plural": "vegetables"
+   },
+   "tier": 1,
+   "order": 299
+  },
+  {
+   "id": "lex-apple",
+   "lemma": "apple",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "яблоко"
+    }
+   ],
+   "forms": {
+    "plural": "apples"
+   },
+   "tier": 1,
+   "order": 300
+  },
+  {
+   "id": "lex-banana",
+   "lemma": "banana",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "банан"
+    }
+   ],
+   "forms": {
+    "plural": "bananas"
+   },
+   "tier": 1,
+   "order": 301
+  },
+  {
+   "id": "lex-orange",
+   "lemma": "orange",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "апельсин"
+    }
+   ],
+   "forms": {
+    "plural": "oranges"
+   },
+   "tier": 1,
+   "order": 302
+  },
+  {
+   "id": "lex-lemon",
+   "lemma": "lemon",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "лимон"
+    }
+   ],
+   "forms": {
+    "plural": "lemons"
+   },
+   "tier": 1,
+   "order": 303
+  },
+  {
+   "id": "lex-potato",
+   "lemma": "potato",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "картофель"
+    }
+   ],
+   "forms": {
+    "plural": "potatoes"
+   },
+   "tier": 1,
+   "order": 304
+  },
+  {
+   "id": "lex-tomato",
+   "lemma": "tomato",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "помидор"
+    }
+   ],
+   "forms": {
+    "plural": "tomatoes"
+   },
+   "tier": 1,
+   "order": 305
+  },
+  {
+   "id": "lex-salad",
+   "lemma": "salad",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "салат"
+    }
+   ],
+   "forms": {
+    "plural": "salads"
+   },
+   "tier": 1,
+   "order": 306
+  },
+  {
+   "id": "lex-soup",
+   "lemma": "soup",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "суп"
+    }
+   ],
+   "forms": {
+    "plural": "soups"
+   },
+   "tier": 1,
+   "order": 307
+  },
+  {
+   "id": "lex-sandwich",
+   "lemma": "sandwich",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сэндвич"
+    }
+   ],
+   "forms": {
+    "plural": "sandwiches"
+   },
+   "tier": 1,
+   "order": 308
+  },
+  {
+   "id": "lex-breakfast",
+   "lemma": "breakfast",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "завтрак"
+    }
+   ],
+   "forms": {
+    "plural": "breakfasts"
+   },
+   "tier": 1,
+   "order": 309
+  },
+  {
+   "id": "lex-lunch",
+   "lemma": "lunch",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "обед"
+    }
+   ],
+   "forms": {
+    "plural": "lunches"
+   },
+   "tier": 1,
+   "order": 310
+  },
+  {
+   "id": "lex-dinner",
+   "lemma": "dinner",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ужин"
+    }
+   ],
+   "forms": {
+    "plural": "dinners"
+   },
+   "tier": 1,
+   "order": 311
+  },
+  {
+   "id": "lex-menu",
+   "lemma": "menu",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "меню"
+    }
+   ],
+   "forms": {
+    "plural": "menus"
+   },
+   "tier": 1,
+   "order": 312
+  },
+  {
+   "id": "lex-restaurant",
+   "lemma": "restaurant",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ресторан"
+    }
+   ],
+   "forms": {
+    "plural": "restaurants"
+   },
+   "tier": 1,
+   "order": 313
+  },
+  {
+   "id": "lex-cafe",
+   "lemma": "cafe",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кафе"
+    }
+   ],
+   "forms": {
+    "plural": "cafes"
+   },
+   "tier": 1,
+   "order": 314
+  },
+  {
+   "id": "lex-bill",
+   "lemma": "bill",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "счёт, купюра"
+    }
+   ],
+   "forms": {
+    "plural": "bills"
+   },
+   "tier": 1,
+   "order": 315
+  },
+  {
+   "id": "lex-tip",
+   "lemma": "tip",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чаевые, совет"
+    }
+   ],
+   "forms": {
+    "plural": "tips"
+   },
+   "tier": 1,
+   "order": 316
+  },
+  {
+   "id": "lex-bottle",
+   "lemma": "bottle",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "бутылка"
+    }
+   ],
+   "forms": {
+    "plural": "bottles"
+   },
+   "tier": 1,
+   "order": 317
+  },
+  {
+   "id": "lex-cup",
+   "lemma": "cup",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чашка"
+    }
+   ],
+   "forms": {
+    "plural": "cups"
+   },
+   "tier": 1,
+   "order": 318
+  },
+  {
+   "id": "lex-glass",
+   "lemma": "glass",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "стакан, стекло"
+    }
+   ],
+   "forms": {
+    "plural": "glasses"
+   },
+   "tier": 1,
+   "order": 319
+  },
+  {
+   "id": "lex-plate",
+   "lemma": "plate",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "тарелка"
+    }
+   ],
+   "forms": {
+    "plural": "plates"
+   },
+   "tier": 1,
+   "order": 320
+  },
+  {
+   "id": "lex-spoon",
+   "lemma": "spoon",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ложка"
+    }
+   ],
+   "forms": {
+    "plural": "spoons"
+   },
+   "tier": 1,
+   "order": 321
+  },
+  {
+   "id": "lex-fork",
+   "lemma": "fork",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вилка"
+    }
+   ],
+   "forms": {
+    "plural": "forks"
+   },
+   "tier": 1,
+   "order": 322
+  },
+  {
+   "id": "lex-knife",
+   "lemma": "knife",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "нож"
+    }
+   ],
+   "forms": {
+    "plural": "knives"
+   },
+   "tier": 1,
+   "order": 323
+  },
+  {
+   "id": "lex-shop",
+   "lemma": "shop",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "магазин"
+    }
+   ],
+   "forms": {
+    "plural": "shops"
+   },
+   "tier": 1,
+   "order": 324
+  },
+  {
+   "id": "lex-store",
+   "lemma": "store",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "магазин"
+    }
+   ],
+   "forms": {
+    "plural": "stores"
+   },
+   "tier": 1,
+   "order": 325
+  },
+  {
+   "id": "lex-market",
+   "lemma": "market",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рынок"
+    }
+   ],
+   "forms": {
+    "plural": "markets"
+   },
+   "tier": 1,
+   "order": 326
+  },
+  {
+   "id": "lex-supermarket",
+   "lemma": "supermarket",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "супермаркет"
+    }
+   ],
+   "forms": {
+    "plural": "supermarkets"
+   },
+   "tier": 1,
+   "order": 327
+  },
+  {
+   "id": "lex-price",
+   "lemma": "price",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "цена"
+    }
+   ],
+   "forms": {
+    "plural": "prices"
+   },
+   "tier": 1,
+   "order": 328
+  },
+  {
+   "id": "lex-cash",
+   "lemma": "cash",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "наличные"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 329
+  },
+  {
+   "id": "lex-card",
+   "lemma": "card",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "карта"
+    }
+   ],
+   "forms": {
+    "plural": "cards"
+   },
+   "tier": 1,
+   "order": 330
+  },
+  {
+   "id": "lex-bank",
+   "lemma": "bank",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "банк"
+    }
+   ],
+   "forms": {
+    "plural": "banks"
+   },
+   "tier": 1,
+   "order": 331
+  },
+  {
+   "id": "lex-wallet",
+   "lemma": "wallet",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кошелёк"
+    }
+   ],
+   "forms": {
+    "plural": "wallets"
+   },
+   "tier": 1,
+   "order": 332
+  },
+  {
+   "id": "lex-receipt",
+   "lemma": "receipt",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чек, квитанция"
+    }
+   ],
+   "forms": {
+    "plural": "receipts"
+   },
+   "tier": 1,
+   "order": 333
+  },
+  {
+   "id": "lex-discount",
+   "lemma": "discount",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "скидка"
+    }
+   ],
+   "forms": {
+    "plural": "discounts"
+   },
+   "tier": 1,
+   "order": 334
+  },
+  {
+   "id": "lex-size",
+   "lemma": "size",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "размер"
+    }
+   ],
+   "forms": {
+    "plural": "sizes"
+   },
+   "tier": 1,
+   "order": 335
+  },
+  {
+   "id": "lex-color",
+   "lemma": "color",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "цвет"
+    }
+   ],
+   "forms": {
+    "plural": "colors"
+   },
+   "tier": 1,
+   "order": 336
+  },
+  {
+   "id": "lex-clothes",
+   "lemma": "clothes",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "одежда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 337
+  },
+  {
+   "id": "lex-shirt",
+   "lemma": "shirt",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рубашка"
+    }
+   ],
+   "forms": {
+    "plural": "shirts"
+   },
+   "tier": 1,
+   "order": 338
+  },
+  {
+   "id": "lex-dress",
+   "lemma": "dress",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "платье"
+    }
+   ],
+   "forms": {
+    "plural": "dresses"
+   },
+   "tier": 1,
+   "order": 339
+  },
+  {
+   "id": "lex-shoe",
+   "lemma": "shoe",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "туфля, обувь"
+    }
+   ],
+   "forms": {
+    "plural": "shoes"
+   },
+   "tier": 1,
+   "order": 340
+  },
+  {
+   "id": "lex-sock",
+   "lemma": "sock",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "носок"
+    }
+   ],
+   "forms": {
+    "plural": "socks"
+   },
+   "tier": 1,
+   "order": 341
+  },
+  {
+   "id": "lex-hat",
+   "lemma": "hat",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "головной убор"
+    }
+   ],
+   "forms": {
+    "plural": "hats"
+   },
+   "tier": 1,
+   "order": 342
+  },
+  {
+   "id": "lex-bag",
+   "lemma": "bag",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сумка, пакет"
+    }
+   ],
+   "forms": {
+    "plural": "bags"
+   },
+   "tier": 1,
+   "order": 343
+  },
+  {
+   "id": "lex-suitcase",
+   "lemma": "suitcase",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чемодан"
+    }
+   ],
+   "forms": {
+    "plural": "suitcases"
+   },
+   "tier": 1,
+   "order": 344
+  },
+  {
+   "id": "lex-passport",
+   "lemma": "passport",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "паспорт"
+    }
+   ],
+   "forms": {
+    "plural": "passports"
+   },
+   "tier": 1,
+   "order": 345
+  },
+  {
+   "id": "lex-ticket",
+   "lemma": "ticket",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "билет"
+    }
+   ],
+   "forms": {
+    "plural": "tickets"
+   },
+   "tier": 1,
+   "order": 346
+  },
+  {
+   "id": "lex-airport",
+   "lemma": "airport",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "аэропорт"
+    }
+   ],
+   "forms": {
+    "plural": "airports"
+   },
+   "tier": 1,
+   "order": 347
+  },
+  {
+   "id": "lex-flight",
+   "lemma": "flight",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рейс"
+    }
+   ],
+   "forms": {
+    "plural": "flights"
+   },
+   "tier": 1,
+   "order": 348
+  },
+  {
+   "id": "lex-airplane",
+   "lemma": "airplane",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "самолёт"
+    }
+   ],
+   "forms": {
+    "plural": "airplanes"
+   },
+   "tier": 1,
+   "order": 349
+  },
+  {
+   "id": "lex-bus",
+   "lemma": "bus",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "автобус"
+    }
+   ],
+   "forms": {
+    "plural": "buses"
+   },
+   "tier": 1,
+   "order": 350
+  },
+  {
+   "id": "lex-train",
+   "lemma": "train",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "поезд"
+    }
+   ],
+   "forms": {
+    "plural": "trains"
+   },
+   "tier": 1,
+   "order": 351
+  },
+  {
+   "id": "lex-car",
+   "lemma": "car",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "автомобиль"
+    }
+   ],
+   "forms": {
+    "plural": "cars"
+   },
+   "tier": 1,
+   "order": 352
+  },
+  {
+   "id": "lex-taxi",
+   "lemma": "taxi",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "такси"
+    }
+   ],
+   "forms": {
+    "plural": "taxis"
+   },
+   "tier": 1,
+   "order": 353
+  },
+  {
+   "id": "lex-bike",
+   "lemma": "bike",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "велосипед"
+    }
+   ],
+   "forms": {
+    "plural": "bikes"
+   },
+   "tier": 1,
+   "order": 354
+  },
+  {
+   "id": "lex-motorcycle",
+   "lemma": "motorcycle",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мотоцикл"
+    }
+   ],
+   "forms": {
+    "plural": "motorcycles"
+   },
+   "tier": 1,
+   "order": 355
+  },
+  {
+   "id": "lex-boat",
+   "lemma": "boat",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "лодка"
+    }
+   ],
+   "forms": {
+    "plural": "boats"
+   },
+   "tier": 1,
+   "order": 356
+  },
+  {
+   "id": "lex-ferry",
+   "lemma": "ferry",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "паром"
+    }
+   ],
+   "forms": {
+    "plural": "ferries"
+   },
+   "tier": 1,
+   "order": 357
+  },
+  {
+   "id": "lex-driver",
+   "lemma": "driver",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "водитель"
+    }
+   ],
+   "forms": {
+    "plural": "drivers"
+   },
+   "tier": 1,
+   "order": 358
+  },
+  {
+   "id": "lex-station",
+   "lemma": "station",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "станция, вокзал"
+    }
+   ],
+   "forms": {
+    "plural": "stations"
+   },
+   "tier": 1,
+   "order": 359
+  },
+  {
+   "id": "lex-road",
+   "lemma": "road",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дорога"
+    }
+   ],
+   "forms": {
+    "plural": "roads"
+   },
+   "tier": 1,
+   "order": 360
+  },
+  {
+   "id": "lex-street",
+   "lemma": "street",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "улица"
+    }
+   ],
+   "forms": {
+    "plural": "streets"
+   },
+   "tier": 1,
+   "order": 361
+  },
+  {
+   "id": "lex-corner",
+   "lemma": "corner",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "угол"
+    }
+   ],
+   "forms": {
+    "plural": "corners"
+   },
+   "tier": 1,
+   "order": 362
+  },
+  {
+   "id": "lex-bridge",
+   "lemma": "bridge",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мост"
+    }
+   ],
+   "forms": {
+    "plural": "bridges"
+   },
+   "tier": 1,
+   "order": 363
+  },
+  {
+   "id": "lex-map",
+   "lemma": "map",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "карта местности"
+    }
+   ],
+   "forms": {
+    "plural": "maps"
+   },
+   "tier": 1,
+   "order": 364
+  },
+  {
+   "id": "lex-address",
+   "lemma": "address",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "адрес"
+    }
+   ],
+   "forms": {
+    "plural": "addresses"
+   },
+   "tier": 1,
+   "order": 365
+  },
+  {
+   "id": "lex-hotel",
+   "lemma": "hotel",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "отель"
+    }
+   ],
+   "forms": {
+    "plural": "hotels"
+   },
+   "tier": 1,
+   "order": 366
+  },
+  {
+   "id": "lex-key",
+   "lemma": "key",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ключ"
+    }
+   ],
+   "forms": {
+    "plural": "keys"
+   },
+   "tier": 1,
+   "order": 367
+  },
+  {
+   "id": "lex-reservation",
+   "lemma": "reservation",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "бронь"
+    }
+   ],
+   "forms": {
+    "plural": "reservations"
+   },
+   "tier": 1,
+   "order": 368
+  },
+  {
+   "id": "lex-beach",
+   "lemma": "beach",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пляж"
+    }
+   ],
+   "forms": {
+    "plural": "beaches"
+   },
+   "tier": 1,
+   "order": 369
+  },
+  {
+   "id": "lex-sea",
+   "lemma": "sea",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "море"
+    }
+   ],
+   "forms": {
+    "plural": "seas"
+   },
+   "tier": 1,
+   "order": 370
+  },
+  {
+   "id": "lex-island",
+   "lemma": "island",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "остров"
+    }
+   ],
+   "forms": {
+    "plural": "islands"
+   },
+   "tier": 1,
+   "order": 371
+  },
+  {
+   "id": "lex-river",
+   "lemma": "river",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "река"
+    }
+   ],
+   "forms": {
+    "plural": "rivers"
+   },
+   "tier": 1,
+   "order": 372
+  },
+  {
+   "id": "lex-lake",
+   "lemma": "lake",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "озеро"
+    }
+   ],
+   "forms": {
+    "plural": "lakes"
+   },
+   "tier": 1,
+   "order": 373
+  },
+  {
+   "id": "lex-mountain",
+   "lemma": "mountain",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "гора"
+    }
+   ],
+   "forms": {
+    "plural": "mountains"
+   },
+   "tier": 1,
+   "order": 374
+  },
+  {
+   "id": "lex-forest",
+   "lemma": "forest",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "лес"
+    }
+   ],
+   "forms": {
+    "plural": "forests"
+   },
+   "tier": 1,
+   "order": 375
+  },
+  {
+   "id": "lex-park",
+   "lemma": "park",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "парк"
+    }
+   ],
+   "forms": {
+    "plural": "parks"
+   },
+   "tier": 1,
+   "order": 376
+  },
+  {
+   "id": "lex-waterfall",
+   "lemma": "waterfall",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "водопад"
+    }
+   ],
+   "forms": {
+    "plural": "waterfalls"
+   },
+   "tier": 1,
+   "order": 377
+  },
+  {
+   "id": "lex-weather",
+   "lemma": "weather",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "погода"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 378
+  },
+  {
+   "id": "lex-sun",
+   "lemma": "sun",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "солнце"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 379
+  },
+  {
+   "id": "lex-rain",
+   "lemma": "rain",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дождь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 380
+  },
+  {
+   "id": "lex-wind",
+   "lemma": "wind",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ветер"
+    }
+   ],
+   "forms": {
+    "plural": "winds"
+   },
+   "tier": 1,
+   "order": 381
+  },
+  {
+   "id": "lex-cloud",
+   "lemma": "cloud",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "облако"
+    }
+   ],
+   "forms": {
+    "plural": "clouds"
+   },
+   "tier": 1,
+   "order": 382
+  },
+  {
+   "id": "lex-sky",
+   "lemma": "sky",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "небо"
+    }
+   ],
+   "forms": {
+    "plural": "skies"
+   },
+   "tier": 1,
+   "order": 383
+  },
+  {
+   "id": "lex-animal",
+   "lemma": "animal",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "животное"
+    }
+   ],
+   "forms": {
+    "plural": "animals"
+   },
+   "tier": 1,
+   "order": 384
+  },
+  {
+   "id": "lex-dog",
+   "lemma": "dog",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "собака"
+    }
+   ],
+   "forms": {
+    "plural": "dogs"
+   },
+   "tier": 1,
+   "order": 385
+  },
+  {
+   "id": "lex-cat",
+   "lemma": "cat",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кошка"
+    }
+   ],
+   "forms": {
+    "plural": "cats"
+   },
+   "tier": 1,
+   "order": 386
+  },
+  {
+   "id": "lex-bird",
+   "lemma": "bird",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "птица"
+    }
+   ],
+   "forms": {
+    "plural": "birds"
+   },
+   "tier": 1,
+   "order": 387
+  },
+  {
+   "id": "lex-tree",
+   "lemma": "tree",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "дерево"
+    }
+   ],
+   "forms": {
+    "plural": "trees"
+   },
+   "tier": 1,
+   "order": 388
+  },
+  {
+   "id": "lex-flower",
+   "lemma": "flower",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "цветок"
+    }
+   ],
+   "forms": {
+    "plural": "flowers"
+   },
+   "tier": 1,
+   "order": 389
+  },
+  {
+   "id": "lex-doctor",
+   "lemma": "doctor",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "врач"
+    }
+   ],
+   "forms": {
+    "plural": "doctors"
+   },
+   "tier": 1,
+   "order": 390
+  },
+  {
+   "id": "lex-hospital",
+   "lemma": "hospital",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "больница"
+    }
+   ],
+   "forms": {
+    "plural": "hospitals"
+   },
+   "tier": 1,
+   "order": 391
+  },
+  {
+   "id": "lex-pharmacy",
+   "lemma": "pharmacy",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "аптека"
+    }
+   ],
+   "forms": {
+    "plural": "pharmacies"
+   },
+   "tier": 1,
+   "order": 392
+  },
+  {
+   "id": "lex-medicine",
+   "lemma": "medicine",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "лекарство, медицина"
+    }
+   ],
+   "forms": {
+    "plural": "medicines"
+   },
+   "tier": 1,
+   "order": 393
+  },
+  {
+   "id": "lex-pain",
+   "lemma": "pain",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "боль"
+    }
+   ],
+   "forms": {
+    "plural": "pains"
+   },
+   "tier": 1,
+   "order": 394
+  },
+  {
+   "id": "lex-head",
+   "lemma": "head",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "голова"
+    }
+   ],
+   "forms": {
+    "plural": "heads"
+   },
+   "tier": 1,
+   "order": 395
+  },
+  {
+   "id": "lex-hand",
+   "lemma": "hand",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рука, кисть"
+    }
+   ],
+   "forms": {
+    "plural": "hands"
+   },
+   "tier": 1,
+   "order": 396
+  },
+  {
+   "id": "lex-arm",
+   "lemma": "arm",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рука"
+    }
+   ],
+   "forms": {
+    "plural": "arms"
+   },
+   "tier": 1,
+   "order": 397
+  },
+  {
+   "id": "lex-leg",
+   "lemma": "leg",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "нога"
+    }
+   ],
+   "forms": {
+    "plural": "legs"
+   },
+   "tier": 1,
+   "order": 398
+  },
+  {
+   "id": "lex-foot",
+   "lemma": "foot",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ступня"
+    }
+   ],
+   "forms": {
+    "plural": "feet"
+   },
+   "tier": 1,
+   "order": 399
+  },
+  {
+   "id": "lex-eye",
+   "lemma": "eye",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "глаз"
+    }
+   ],
+   "forms": {
+    "plural": "eyes"
+   },
+   "tier": 1,
+   "order": 400
+  },
+  {
+   "id": "lex-ear",
+   "lemma": "ear",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ухо"
+    }
+   ],
+   "forms": {
+    "plural": "ears"
+   },
+   "tier": 1,
+   "order": 401
+  },
+  {
+   "id": "lex-mouth",
+   "lemma": "mouth",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "рот"
+    }
+   ],
+   "forms": {
+    "plural": "mouths"
+   },
+   "tier": 1,
+   "order": 402
+  },
+  {
+   "id": "lex-tooth",
+   "lemma": "tooth",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "зуб"
+    }
+   ],
+   "forms": {
+    "plural": "teeth"
+   },
+   "tier": 1,
+   "order": 403
+  },
+  {
+   "id": "lex-back",
+   "lemma": "back",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "спина"
+    },
+    {
+     "pos": "adv",
+     "ru": "назад"
+    }
+   ],
+   "forms": {
+    "plural": "backs"
+   },
+   "tier": 1,
+   "order": 404
+  },
+  {
+   "id": "lex-heart",
+   "lemma": "heart",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сердце"
+    }
+   ],
+   "forms": {
+    "plural": "hearts"
+   },
+   "tier": 1,
+   "order": 405
+  },
+  {
+   "id": "lex-body",
+   "lemma": "body",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "тело"
+    }
+   ],
+   "forms": {
+    "plural": "bodies"
+   },
+   "tier": 1,
+   "order": 406
+  },
+  {
+   "id": "lex-health",
+   "lemma": "health",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "здоровье"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 407
+  },
+  {
+   "id": "lex-charger",
+   "lemma": "charger",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "зарядное устройство"
+    }
+   ],
+   "forms": {
+    "plural": "chargers"
+   },
+   "tier": 1,
+   "order": 408
+  },
+  {
+   "id": "lex-cable",
+   "lemma": "cable",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кабель"
+    }
+   ],
+   "forms": {
+    "plural": "cables"
+   },
+   "tier": 1,
+   "order": 409
+  },
+  {
+   "id": "lex-battery",
+   "lemma": "battery",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "батарея, аккумулятор"
+    }
+   ],
+   "forms": {
+    "plural": "batteries"
+   },
+   "tier": 1,
+   "order": 410
+  },
+  {
+   "id": "lex-screen",
+   "lemma": "screen",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "экран"
+    }
+   ],
+   "forms": {
+    "plural": "screens"
+   },
+   "tier": 1,
+   "order": 411
+  },
+  {
+   "id": "lex-button",
+   "lemma": "button",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кнопка"
+    }
+   ],
+   "forms": {
+    "plural": "buttons"
+   },
+   "tier": 1,
+   "order": 412
+  },
+  {
+   "id": "lex-computer",
+   "lemma": "computer",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "компьютер"
+    }
+   ],
+   "forms": {
+    "plural": "computers"
+   },
+   "tier": 1,
+   "order": 413
+  },
+  {
+   "id": "lex-laptop",
+   "lemma": "laptop",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ноутбук"
+    }
+   ],
+   "forms": {
+    "plural": "laptops"
+   },
+   "tier": 1,
+   "order": 414
+  },
+  {
+   "id": "lex-keyboard",
+   "lemma": "keyboard",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "клавиатура"
+    }
+   ],
+   "forms": {
+    "plural": "keyboards"
+   },
+   "tier": 1,
+   "order": 415
+  },
+  {
+   "id": "lex-mouse",
+   "lemma": "mouse",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мышь"
+    }
+   ],
+   "forms": {
+    "plural": "mice"
+   },
+   "tier": 1,
+   "order": 416
+  },
+  {
+   "id": "lex-speaker",
+   "lemma": "speaker",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "динамик, выступающий"
+    }
+   ],
+   "forms": {
+    "plural": "speakers"
+   },
+   "tier": 1,
+   "order": 417
+  },
+  {
+   "id": "lex-headphone",
+   "lemma": "headphone",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "наушник"
+    }
+   ],
+   "forms": {
+    "plural": "headphones"
+   },
+   "tier": 1,
+   "order": 418
+  },
+  {
+   "id": "lex-camera",
+   "lemma": "camera",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "камера"
+    }
+   ],
+   "forms": {
+    "plural": "cameras"
+   },
+   "tier": 1,
+   "order": 419
+  },
+  {
+   "id": "lex-photo",
+   "lemma": "photo",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "фотография"
+    }
+   ],
+   "forms": {
+    "plural": "photos"
+   },
+   "tier": 1,
+   "order": 420
+  },
+  {
+   "id": "lex-video",
+   "lemma": "video",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "видео"
+    }
+   ],
+   "forms": {
+    "plural": "videos"
+   },
+   "tier": 1,
+   "order": 421
+  },
+  {
+   "id": "lex-file",
+   "lemma": "file",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "файл"
+    }
+   ],
+   "forms": {
+    "plural": "files"
+   },
+   "tier": 1,
+   "order": 422
+  },
+  {
+   "id": "lex-folder",
+   "lemma": "folder",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "папка"
+    }
+   ],
+   "forms": {
+    "plural": "folders"
+   },
+   "tier": 1,
+   "order": 423
+  },
+  {
+   "id": "lex-message",
+   "lemma": "message",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сообщение"
+    }
+   ],
+   "forms": {
+    "plural": "messages"
+   },
+   "tier": 1,
+   "order": 424
+  },
+  {
+   "id": "lex-email",
+   "lemma": "email",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "электронное письмо"
+    }
+   ],
+   "forms": {
+    "plural": "emails"
+   },
+   "tier": 1,
+   "order": 425
+  },
+  {
+   "id": "lex-password",
+   "lemma": "password",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пароль"
+    }
+   ],
+   "forms": {
+    "plural": "passwords"
+   },
+   "tier": 1,
+   "order": 426
+  },
+  {
+   "id": "lex-account",
+   "lemma": "account",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "учётная запись, счёт"
+    }
+   ],
+   "forms": {
+    "plural": "accounts"
+   },
+   "tier": 1,
+   "order": 427
+  },
+  {
+   "id": "lex-app",
+   "lemma": "app",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "приложение"
+    }
+   ],
+   "forms": {
+    "plural": "apps"
+   },
+   "tier": 1,
+   "order": 428
+  },
+  {
+   "id": "lex-software",
+   "lemma": "software",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "программное обеспечение"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 429
+  },
+  {
+   "id": "lex-program",
+   "lemma": "program",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "программа"
+    }
+   ],
+   "forms": {
+    "plural": "programs"
+   },
+   "tier": 1,
+   "order": 430
+  },
+  {
+   "id": "lex-internet",
+   "lemma": "internet",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "интернет"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 431
+  },
+  {
+   "id": "lex-network",
+   "lemma": "network",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сеть"
+    }
+   ],
+   "forms": {
+    "plural": "networks"
+   },
+   "tier": 1,
+   "order": 432
+  },
+  {
+   "id": "lex-signal",
+   "lemma": "signal",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сигнал"
+    }
+   ],
+   "forms": {
+    "plural": "signals"
+   },
+   "tier": 1,
+   "order": 433
+  },
+  {
+   "id": "lex-language",
+   "lemma": "language",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "язык"
+    }
+   ],
+   "forms": {
+    "plural": "languages"
+   },
+   "tier": 1,
+   "order": 434
+  },
+  {
+   "id": "lex-word",
+   "lemma": "word",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "слово"
+    }
+   ],
+   "forms": {
+    "plural": "words"
+   },
+   "tier": 1,
+   "order": 435
+  },
+  {
+   "id": "lex-phrase",
+   "lemma": "phrase",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "фраза"
+    }
+   ],
+   "forms": {
+    "plural": "phrases"
+   },
+   "tier": 1,
+   "order": 436
+  },
+  {
+   "id": "lex-sentence",
+   "lemma": "sentence",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "предложение"
+    }
+   ],
+   "forms": {
+    "plural": "sentences"
+   },
+   "tier": 1,
+   "order": 437
+  },
+  {
+   "id": "lex-question",
+   "lemma": "question",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вопрос"
+    }
+   ],
+   "forms": {
+    "plural": "questions"
+   },
+   "tier": 1,
+   "order": 438
+  },
+  {
+   "id": "lex-example",
+   "lemma": "example",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пример"
+    }
+   ],
+   "forms": {
+    "plural": "examples"
+   },
+   "tier": 1,
+   "order": 439
+  },
+  {
+   "id": "lex-lesson",
+   "lemma": "lesson",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "урок"
+    }
+   ],
+   "forms": {
+    "plural": "lessons"
+   },
+   "tier": 1,
+   "order": 440
+  },
+  {
+   "id": "lex-teacher",
+   "lemma": "teacher",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "учитель"
+    }
+   ],
+   "forms": {
+    "plural": "teachers"
+   },
+   "tier": 1,
+   "order": 441
+  },
+  {
+   "id": "lex-student",
+   "lemma": "student",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ученик, студент"
+    }
+   ],
+   "forms": {
+    "plural": "students"
+   },
+   "tier": 1,
+   "order": 442
+  },
+  {
+   "id": "lex-school",
+   "lemma": "school",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "школа"
+    }
+   ],
+   "forms": {
+    "plural": "schools"
+   },
+   "tier": 1,
+   "order": 443
+  },
+  {
+   "id": "lex-page",
+   "lemma": "page",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "страница"
+    }
+   ],
+   "forms": {
+    "plural": "pages"
+   },
+   "tier": 1,
+   "order": 444
+  },
+  {
+   "id": "lex-pen",
+   "lemma": "pen",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ручка"
+    }
+   ],
+   "forms": {
+    "plural": "pens"
+   },
+   "tier": 1,
+   "order": 445
+  },
+  {
+   "id": "lex-paper",
+   "lemma": "paper",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "бумага, документ"
+    }
+   ],
+   "forms": {
+    "plural": "papers"
+   },
+   "tier": 1,
+   "order": 446
+  },
+  {
+   "id": "lex-dictionary",
+   "lemma": "dictionary",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "словарь"
+    }
+   ],
+   "forms": {
+    "plural": "dictionaries"
+   },
+   "tier": 1,
+   "order": 447
+  },
+  {
+   "id": "lex-mistake",
+   "lemma": "mistake",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ошибка"
+    }
+   ],
+   "forms": {
+    "plural": "mistakes"
+   },
+   "tier": 1,
+   "order": 448
+  },
+  {
+   "id": "lex-rule",
+   "lemma": "rule",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "правило"
+    }
+   ],
+   "forms": {
+    "plural": "rules"
+   },
+   "tier": 1,
+   "order": 449
+  },
+  {
+   "id": "lex-idea",
+   "lemma": "idea",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "идея"
+    }
+   ],
+   "forms": {
+    "plural": "ideas"
+   },
+   "tier": 1,
+   "order": 450
+  },
+  {
+   "id": "lex-problem",
+   "lemma": "problem",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "проблема"
+    }
+   ],
+   "forms": {
+    "plural": "problems"
+   },
+   "tier": 1,
+   "order": 451
+  },
+  {
+   "id": "lex-solution",
+   "lemma": "solution",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "решение"
+    }
+   ],
+   "forms": {
+    "plural": "solutions"
+   },
+   "tier": 1,
+   "order": 452
+  },
+  {
+   "id": "lex-reason",
+   "lemma": "reason",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "причина"
+    }
+   ],
+   "forms": {
+    "plural": "reasons"
+   },
+   "tier": 1,
+   "order": 453
+  },
+  {
+   "id": "lex-result",
+   "lemma": "result",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "результат"
+    }
+   ],
+   "forms": {
+    "plural": "results"
+   },
+   "tier": 1,
+   "order": 454
+  },
+  {
+   "id": "lex-choice",
+   "lemma": "choice",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "выбор"
+    }
+   ],
+   "forms": {
+    "plural": "choices"
+   },
+   "tier": 1,
+   "order": 455
+  },
+  {
+   "id": "lex-chance",
+   "lemma": "chance",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "шанс"
+    }
+   ],
+   "forms": {
+    "plural": "chances"
+   },
+   "tier": 1,
+   "order": 456
+  },
+  {
+   "id": "lex-point",
+   "lemma": "point",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "точка, пункт"
+    }
+   ],
+   "forms": {
+    "plural": "points"
+   },
+   "tier": 1,
+   "order": 457
+  },
+  {
+   "id": "lex-part",
+   "lemma": "part",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "часть"
+    }
+   ],
+   "forms": {
+    "plural": "parts"
+   },
+   "tier": 1,
+   "order": 458
+  },
+  {
+   "id": "lex-way",
+   "lemma": "way",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "способ, путь"
+    }
+   ],
+   "forms": {
+    "plural": "ways"
+   },
+   "tier": 1,
+   "order": 459
+  },
+  {
+   "id": "lex-thing",
+   "lemma": "thing",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вещь, дело"
+    }
+   ],
+   "forms": {
+    "plural": "things"
+   },
+   "tier": 1,
+   "order": 460
+  },
+  {
+   "id": "lex-story",
+   "lemma": "story",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "история, рассказ"
+    }
+   ],
+   "forms": {
+    "plural": "stories"
+   },
+   "tier": 1,
+   "order": 461
+  },
+  {
+   "id": "lex-news",
+   "lemma": "news",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "новости"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 462
+  },
+  {
+   "id": "lex-job",
+   "lemma": "job",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "работа, должность"
+    }
+   ],
+   "forms": {
+    "plural": "jobs"
+   },
+   "tier": 1,
+   "order": 463
+  },
+  {
+   "id": "lex-office",
+   "lemma": "office",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "офис"
+    }
+   ],
+   "forms": {
+    "plural": "offices"
+   },
+   "tier": 1,
+   "order": 464
+  },
+  {
+   "id": "lex-company",
+   "lemma": "company",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "компания"
+    }
+   ],
+   "forms": {
+    "plural": "companies"
+   },
+   "tier": 1,
+   "order": 465
+  },
+  {
+   "id": "lex-business",
+   "lemma": "business",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "бизнес, дело"
+    }
+   ],
+   "forms": {
+    "plural": "businesses"
+   },
+   "tier": 1,
+   "order": 466
+  },
+  {
+   "id": "lex-customer",
+   "lemma": "customer",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "клиент"
+    }
+   ],
+   "forms": {
+    "plural": "customers"
+   },
+   "tier": 1,
+   "order": 467
+  },
+  {
+   "id": "lex-seller",
+   "lemma": "seller",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "продавец"
+    }
+   ],
+   "forms": {
+    "plural": "sellers"
+   },
+   "tier": 1,
+   "order": 468
+  },
+  {
+   "id": "lex-buyer",
+   "lemma": "buyer",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "покупатель"
+    }
+   ],
+   "forms": {
+    "plural": "buyers"
+   },
+   "tier": 1,
+   "order": 469
+  },
+  {
+   "id": "lex-product",
+   "lemma": "product",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "товар, продукт"
+    }
+   ],
+   "forms": {
+    "plural": "products"
+   },
+   "tier": 1,
+   "order": 470
+  },
+  {
+   "id": "lex-delivery",
+   "lemma": "delivery",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "доставка"
+    }
+   ],
+   "forms": {
+    "plural": "deliveries"
+   },
+   "tier": 1,
+   "order": 471
+  },
+  {
+   "id": "lex-box",
+   "lemma": "box",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "коробка"
+    }
+   ],
+   "forms": {
+    "plural": "boxes"
+   },
+   "tier": 1,
+   "order": 472
+  },
+  {
+   "id": "lex-package",
+   "lemma": "package",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "упаковка, посылка"
+    }
+   ],
+   "forms": {
+    "plural": "packages"
+   },
+   "tier": 1,
+   "order": 473
+  },
+  {
+   "id": "lex-stock",
+   "lemma": "stock",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "запас, остатки"
+    }
+   ],
+   "forms": {
+    "plural": "stocks"
+   },
+   "tier": 1,
+   "order": 474
+  },
+  {
+   "id": "lex-sale",
+   "lemma": "sale",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "продажа"
+    }
+   ],
+   "forms": {
+    "plural": "sales"
+   },
+   "tier": 1,
+   "order": 475
+  },
+  {
+   "id": "lex-profit",
+   "lemma": "profit",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "прибыль"
+    }
+   ],
+   "forms": {
+    "plural": "profits"
+   },
+   "tier": 1,
+   "order": 476
+  },
+  {
+   "id": "lex-tax",
+   "lemma": "tax",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "налог"
+    }
+   ],
+   "forms": {
+    "plural": "taxes"
+   },
+   "tier": 1,
+   "order": 477
+  },
+  {
+   "id": "lex-report",
+   "lemma": "report",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "отчёт"
+    }
+   ],
+   "forms": {
+    "plural": "reports"
+   },
+   "tier": 1,
+   "order": 478
+  },
+  {
+   "id": "lex-number",
+   "lemma": "number",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "число, номер"
+    }
+   ],
+   "forms": {
+    "plural": "numbers"
+   },
+   "tier": 1,
+   "order": 479
+  },
+  {
+   "id": "lex-data",
+   "lemma": "data",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "данные"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 480
+  },
+  {
+   "id": "lex-information",
+   "lemma": "information",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "информация"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 481
+  },
+  {
+   "id": "lex-meeting",
+   "lemma": "meeting",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "встреча, совещание"
+    }
+   ],
+   "forms": {
+    "plural": "meetings"
+   },
+   "tier": 1,
+   "order": 482
+  },
+  {
+   "id": "lex-project",
+   "lemma": "project",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "проект"
+    }
+   ],
+   "forms": {
+    "plural": "projects"
+   },
+   "tier": 1,
+   "order": 483
+  },
+  {
+   "id": "lex-team",
+   "lemma": "team",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "команда"
+    }
+   ],
+   "forms": {
+    "plural": "teams"
+   },
+   "tier": 1,
+   "order": 484
+  },
+  {
+   "id": "lex-manager",
+   "lemma": "manager",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "руководитель, менеджер"
+    }
+   ],
+   "forms": {
+    "plural": "managers"
+   },
+   "tier": 1,
+   "order": 485
+  },
+  {
+   "id": "lex-service",
+   "lemma": "service",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "услуга, сервис"
+    }
+   ],
+   "forms": {
+    "plural": "services"
+   },
+   "tier": 1,
+   "order": 486
+  },
+  {
+   "id": "lex-tool",
+   "lemma": "tool",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "инструмент"
+    }
+   ],
+   "forms": {
+    "plural": "tools"
+   },
+   "tier": 1,
+   "order": 487
+  },
+  {
+   "id": "lex-music",
+   "lemma": "music",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "музыка"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 488
+  },
+  {
+   "id": "lex-song",
+   "lemma": "song",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "песня"
+    }
+   ],
+   "forms": {
+    "plural": "songs"
+   },
+   "tier": 1,
+   "order": 489
+  },
+  {
+   "id": "lex-movie",
+   "lemma": "movie",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "фильм"
+    }
+   ],
+   "forms": {
+    "plural": "movies"
+   },
+   "tier": 1,
+   "order": 490
+  },
+  {
+   "id": "lex-game",
+   "lemma": "game",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "игра"
+    }
+   ],
+   "forms": {
+    "plural": "games"
+   },
+   "tier": 1,
+   "order": 491
+  },
+  {
+   "id": "lex-sport",
+   "lemma": "sport",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "спорт, вид спорта"
+    }
+   ],
+   "forms": {
+    "plural": "sports"
+   },
+   "tier": 1,
+   "order": 492
+  },
+  {
+   "id": "lex-guitar",
+   "lemma": "guitar",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "гитара"
+    }
+   ],
+   "forms": {
+    "plural": "guitars"
+   },
+   "tier": 1,
+   "order": 493
+  },
+  {
+   "id": "lex-sound",
+   "lemma": "sound",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "звук"
+    }
+   ],
+   "forms": {
+    "plural": "sounds"
+   },
+   "tier": 1,
+   "order": 494
+  },
+  {
+   "id": "lex-voice",
+   "lemma": "voice",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "голос"
+    }
+   ],
+   "forms": {
+    "plural": "voices"
+   },
+   "tier": 1,
+   "order": 495
+  },
+  {
+   "id": "lex-picture",
+   "lemma": "picture",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "картинка"
+    }
+   ],
+   "forms": {
+    "plural": "pictures"
+   },
+   "tier": 1,
+   "order": 496
+  },
+  {
+   "id": "lex-dream",
+   "lemma": "dream",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мечта, сон"
+    }
+   ],
+   "forms": {
+    "plural": "dreams"
+   },
+   "tier": 1,
+   "order": 497
+  },
+  {
+   "id": "lex-feeling",
+   "lemma": "feeling",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "чувство"
+    }
+   ],
+   "forms": {
+    "plural": "feelings"
+   },
+   "tier": 1,
+   "order": 498
+  },
+  {
+   "id": "lex-life",
+   "lemma": "life",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "жизнь"
+    }
+   ],
+   "forms": {
+    "plural": "lives"
+   },
+   "tier": 1,
+   "order": 499
+  },
+  {
+   "id": "lex-world",
+   "lemma": "world",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "мир"
+    }
+   ],
+   "forms": {
+    "plural": "worlds"
+   },
+   "tier": 1,
+   "order": 500
+  },
+  {
+   "id": "lex-country",
+   "lemma": "country",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "страна"
+    }
+   ],
+   "forms": {
+    "plural": "countries"
+   },
+   "tier": 1,
+   "order": 501
+  },
+  {
+   "id": "lex-city",
+   "lemma": "city",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "город"
+    }
+   ],
+   "forms": {
+    "plural": "cities"
+   },
+   "tier": 1,
+   "order": 502
+  },
+  {
+   "id": "lex-village",
+   "lemma": "village",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "деревня"
+    }
+   ],
+   "forms": {
+    "plural": "villages"
+   },
+   "tier": 1,
+   "order": 503
+  },
+  {
+   "id": "lex-town",
+   "lemma": "town",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "городок"
+    }
+   ],
+   "forms": {
+    "plural": "towns"
+   },
+   "tier": 1,
+   "order": 504
+  },
+  {
+   "id": "lex-trip",
+   "lemma": "trip",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "поездка"
+    }
+   ],
+   "forms": {
+    "plural": "trips"
+   },
+   "tier": 1,
+   "order": 505
+  },
+  {
+   "id": "lex-holiday",
+   "lemma": "holiday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "праздник, отпуск"
+    }
+   ],
+   "forms": {
+    "plural": "holidays"
+   },
+   "tier": 1,
+   "order": 506
+  },
+  {
+   "id": "lex-vacation",
+   "lemma": "vacation",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "отпуск"
+    }
+   ],
+   "forms": {
+    "plural": "vacations"
+   },
+   "tier": 1,
+   "order": 507
+  },
+  {
+   "id": "lex-journey",
+   "lemma": "journey",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "путешествие"
+    }
+   ],
+   "forms": {
+    "plural": "journeys"
+   },
+   "tier": 1,
+   "order": 508
+  },
+  {
+   "id": "lex-direction",
+   "lemma": "direction",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "направление"
+    }
+   ],
+   "forms": {
+    "plural": "directions"
+   },
+   "tier": 1,
+   "order": 509
+  },
+  {
+   "id": "lex-distance",
+   "lemma": "distance",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "расстояние"
+    }
+   ],
+   "forms": {
+    "plural": "distances"
+   },
+   "tier": 1,
+   "order": 510
+  },
+  {
+   "id": "lex-speed",
+   "lemma": "speed",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "скорость"
+    }
+   ],
+   "forms": {
+    "plural": "speeds"
+   },
+   "tier": 1,
+   "order": 511
+  },
+  {
+   "id": "lex-seat",
+   "lemma": "seat",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сиденье, место"
+    }
+   ],
+   "forms": {
+    "plural": "seats"
+   },
+   "tier": 1,
+   "order": 512
+  },
+  {
+   "id": "lex-entrance",
+   "lemma": "entrance",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вход"
+    }
+   ],
+   "forms": {
+    "plural": "entrances"
+   },
+   "tier": 1,
+   "order": 513
+  },
+  {
+   "id": "lex-queue",
+   "lemma": "queue",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "очередь"
+    }
+   ],
+   "forms": {
+    "plural": "queues"
+   },
+   "tier": 1,
+   "order": 514
+  },
+  {
+   "id": "lex-line",
+   "lemma": "line",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "линия, очередь"
+    }
+   ],
+   "forms": {
+    "plural": "lines"
+   },
+   "tier": 1,
+   "order": 515
+  },
+  {
+   "id": "lex-center",
+   "lemma": "center",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "центр"
+    }
+   ],
+   "forms": {
+    "plural": "centers"
+   },
+   "tier": 1,
+   "order": 516
+  },
+  {
+   "id": "lex-side",
+   "lemma": "side",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сторона"
+    }
+   ],
+   "forms": {
+    "plural": "sides"
+   },
+   "tier": 1,
+   "order": 517
+  },
+  {
+   "id": "lex-front",
+   "lemma": "front",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "передняя часть"
+    }
+   ],
+   "forms": {
+    "plural": "fronts"
+   },
+   "tier": 1,
+   "order": 518
+  },
+  {
+   "id": "lex-middle",
+   "lemma": "middle",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "середина"
+    }
+   ],
+   "forms": {
+    "plural": "middles"
+   },
+   "tier": 1,
+   "order": 519
+  },
+  {
+   "id": "lex-end",
+   "lemma": "end",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "конец"
+    }
+   ],
+   "forms": {
+    "plural": "ends"
+   },
+   "tier": 1,
+   "order": 520
+  },
+  {
+   "id": "lex-beginning",
+   "lemma": "beginning",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "начало"
+    }
+   ],
+   "forms": {
+    "plural": "beginnings"
+   },
+   "tier": 1,
+   "order": 521
+  },
+  {
+   "id": "lex-level",
+   "lemma": "level",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "уровень"
+    }
+   ],
+   "forms": {
+    "plural": "levels"
+   },
+   "tier": 1,
+   "order": 522
+  },
+  {
+   "id": "lex-form",
+   "lemma": "form",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "форма"
+    }
+   ],
+   "forms": {
+    "plural": "forms"
+   },
+   "tier": 1,
+   "order": 523
+  },
+  {
+   "id": "lex-kind",
+   "lemma": "kind",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вид, разновидность"
+    },
+    {
+     "pos": "adj",
+     "ru": "добрый"
+    }
+   ],
+   "forms": {
+    "plural": "kinds"
+   },
+   "tier": 1,
+   "order": 524
+  },
+  {
+   "id": "lex-type",
+   "lemma": "type",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "тип"
+    }
+   ],
+   "forms": {
+    "plural": "types"
+   },
+   "tier": 1,
+   "order": 525
+  },
+  {
+   "id": "lex-group",
+   "lemma": "group",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "группа"
+    }
+   ],
+   "forms": {
+    "plural": "groups"
+   },
+   "tier": 1,
+   "order": 526
+  },
+  {
+   "id": "lex-pair",
+   "lemma": "pair",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пара"
+    }
+   ],
+   "forms": {
+    "plural": "pairs"
+   },
+   "tier": 1,
+   "order": 527
+  },
+  {
+   "id": "lex-piece",
+   "lemma": "piece",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "кусок, часть"
+    }
+   ],
+   "forms": {
+    "plural": "pieces"
+   },
+   "tier": 1,
+   "order": 528
+  },
+  {
+   "id": "lex-half",
+   "lemma": "half",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "половина"
+    }
+   ],
+   "forms": {
+    "plural": "halves"
+   },
+   "tier": 1,
+   "order": 529
+  },
+  {
+   "id": "lex-atm",
+   "lemma": "ATM",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "банкомат"
+    }
+   ],
+   "forms": {
+    "plural": "ATMs"
+   },
+   "tier": 1,
+   "order": 530
+  },
+  {
+   "id": "lex-long",
+   "lemma": "long",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "длинный, долгий"
+    }
+   ],
+   "forms": {
+    "comparative": "longer",
+    "superlative": "longest"
+   },
+   "tier": 1,
+   "order": 531
+  },
+  {
+   "id": "lex-short",
+   "lemma": "short",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "короткий"
+    }
+   ],
+   "forms": {
+    "comparative": "shorter",
+    "superlative": "shortest"
+   },
+   "tier": 1,
+   "order": 532
+  },
+  {
+   "id": "lex-high",
+   "lemma": "high",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "высокий"
+    }
+   ],
+   "forms": {
+    "comparative": "higher",
+    "superlative": "highest"
+   },
+   "tier": 1,
+   "order": 533
+  },
+  {
+   "id": "lex-low",
+   "lemma": "low",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "низкий"
+    }
+   ],
+   "forms": {
+    "comparative": "lower",
+    "superlative": "lowest"
+   },
+   "tier": 1,
+   "order": 534
+  },
+  {
+   "id": "lex-young",
+   "lemma": "young",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "молодой"
+    }
+   ],
+   "forms": {
+    "comparative": "younger",
+    "superlative": "youngest"
+   },
+   "tier": 1,
+   "order": 535
+  },
+  {
+   "id": "lex-early",
+   "lemma": "early",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "ранний"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 536
+  },
+  {
+   "id": "lex-late",
+   "lemma": "late",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "поздний"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 537
+  },
+  {
+   "id": "lex-fast",
+   "lemma": "fast",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "быстрый"
+    }
+   ],
+   "forms": {
+    "comparative": "faster",
+    "superlative": "fastest"
+   },
+   "tier": 1,
+   "order": 538
+  },
+  {
+   "id": "lex-slow",
+   "lemma": "slow",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "медленный"
+    }
+   ],
+   "forms": {
+    "comparative": "slower",
+    "superlative": "slowest"
+   },
+   "tier": 1,
+   "order": 539
+  },
+  {
+   "id": "lex-easy",
+   "lemma": "easy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "лёгкий, простой"
+    }
+   ],
+   "forms": {
+    "comparative": "easier",
+    "superlative": "easiest"
+   },
+   "tier": 1,
+   "order": 540
+  },
+  {
+   "id": "lex-hard",
+   "lemma": "hard",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "трудный, твёрдый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 541
+  },
+  {
+   "id": "lex-difficult",
+   "lemma": "difficult",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "сложный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 542
+  },
+  {
+   "id": "lex-simple",
+   "lemma": "simple",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "простой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 543
+  },
+  {
+   "id": "lex-important",
+   "lemma": "important",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "важный"
+    }
+   ],
+   "forms": {
+    "comparative": "more important",
+    "superlative": "most important"
+   },
+   "tier": 1,
+   "order": 544
+  },
+  {
+   "id": "lex-possible",
+   "lemma": "possible",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "возможный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 545
+  },
+  {
+   "id": "lex-impossible",
+   "lemma": "impossible",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "невозможный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 546
+  },
+  {
+   "id": "lex-right",
+   "lemma": "right",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "правильный, правый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 547
+  },
+  {
+   "id": "lex-wrong",
+   "lemma": "wrong",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "неправильный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 548
+  },
+  {
+   "id": "lex-true",
+   "lemma": "true",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "верный, истинный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 549
+  },
+  {
+   "id": "lex-false",
+   "lemma": "false",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "ложный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 550
+  },
+  {
+   "id": "lex-same",
+   "lemma": "same",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "одинаковый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 551
+  },
+  {
+   "id": "lex-different",
+   "lemma": "different",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "разный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 552
+  },
+  {
+   "id": "lex-ready",
+   "lemma": "ready",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "готовый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 553
+  },
+  {
+   "id": "lex-busy",
+   "lemma": "busy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "занятый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 554
+  },
+  {
+   "id": "lex-free",
+   "lemma": "free",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "свободный, бесплатный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 555
+  },
+  {
+   "id": "lex-available",
+   "lemma": "available",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "доступный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 556
+  },
+  {
+   "id": "lex-full",
+   "lemma": "full",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "полный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 557
+  },
+  {
+   "id": "lex-empty",
+   "lemma": "empty",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "пустой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 558
+  },
+  {
+   "id": "lex-dirty",
+   "lemma": "dirty",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "грязный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 559
+  },
+  {
+   "id": "lex-hot",
+   "lemma": "hot",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "горячий, жаркий"
+    }
+   ],
+   "forms": {
+    "comparative": "hotter",
+    "superlative": "hottest"
+   },
+   "tier": 1,
+   "order": 560
+  },
+  {
+   "id": "lex-cold",
+   "lemma": "cold",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "холодный"
+    }
+   ],
+   "forms": {
+    "comparative": "colder",
+    "superlative": "coldest"
+   },
+   "tier": 1,
+   "order": 561
+  },
+  {
+   "id": "lex-warm",
+   "lemma": "warm",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "тёплый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 562
+  },
+  {
+   "id": "lex-cool",
+   "lemma": "cool",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "прохладный, классный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 563
+  },
+  {
+   "id": "lex-wet",
+   "lemma": "wet",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "мокрый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 564
+  },
+  {
+   "id": "lex-dry",
+   "lemma": "dry",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "сухой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 565
+  },
+  {
+   "id": "lex-strong",
+   "lemma": "strong",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "сильный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 566
+  },
+  {
+   "id": "lex-weak",
+   "lemma": "weak",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "слабый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 567
+  },
+  {
+   "id": "lex-heavy",
+   "lemma": "heavy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "тяжёлый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 568
+  },
+  {
+   "id": "lex-light",
+   "lemma": "light",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "лёгкий, светлый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 569
+  },
+  {
+   "id": "lex-dark",
+   "lemma": "dark",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "тёмный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 570
+  },
+  {
+   "id": "lex-bright",
+   "lemma": "bright",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "яркий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 571
+  },
+  {
+   "id": "lex-beautiful",
+   "lemma": "beautiful",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "красивый"
+    }
+   ],
+   "forms": {
+    "comparative": "more beautiful",
+    "superlative": "most beautiful"
+   },
+   "tier": 1,
+   "order": 572
+  },
+  {
+   "id": "lex-nice",
+   "lemma": "nice",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "приятный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 573
+  },
+  {
+   "id": "lex-happy",
+   "lemma": "happy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "счастливый, довольный"
+    }
+   ],
+   "forms": {
+    "comparative": "happier",
+    "superlative": "happiest"
+   },
+   "tier": 1,
+   "order": 574
+  },
+  {
+   "id": "lex-sad",
+   "lemma": "sad",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "грустный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 575
+  },
+  {
+   "id": "lex-angry",
+   "lemma": "angry",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "сердитый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 576
+  },
+  {
+   "id": "lex-tired",
+   "lemma": "tired",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "уставший"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 577
+  },
+  {
+   "id": "lex-hungry",
+   "lemma": "hungry",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "голодный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 578
+  },
+  {
+   "id": "lex-thirsty",
+   "lemma": "thirsty",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "испытывающий жажду"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 579
+  },
+  {
+   "id": "lex-sick",
+   "lemma": "sick",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "больной"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 580
+  },
+  {
+   "id": "lex-healthy",
+   "lemma": "healthy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "здоровый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 581
+  },
+  {
+   "id": "lex-safe",
+   "lemma": "safe",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "безопасный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 582
+  },
+  {
+   "id": "lex-dangerous",
+   "lemma": "dangerous",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "опасный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 583
+  },
+  {
+   "id": "lex-quiet",
+   "lemma": "quiet",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "тихий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 584
+  },
+  {
+   "id": "lex-noisy",
+   "lemma": "noisy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "шумный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 585
+  },
+  {
+   "id": "lex-comfortable",
+   "lemma": "comfortable",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "удобный, комфортный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 586
+  },
+  {
+   "id": "lex-convenient",
+   "lemma": "convenient",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "удобный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 587
+  },
+  {
+   "id": "lex-expensive",
+   "lemma": "expensive",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "дорогой"
+    }
+   ],
+   "forms": {
+    "comparative": "more expensive",
+    "superlative": "most expensive"
+   },
+   "tier": 1,
+   "order": 588
+  },
+  {
+   "id": "lex-cheap",
+   "lemma": "cheap",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "дешёвый"
+    }
+   ],
+   "forms": {
+    "comparative": "cheaper",
+    "superlative": "cheapest"
+   },
+   "tier": 1,
+   "order": 589
+  },
+  {
+   "id": "lex-rich",
+   "lemma": "rich",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "богатый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 590
+  },
+  {
+   "id": "lex-poor",
+   "lemma": "poor",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "бедный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 591
+  },
+  {
+   "id": "lex-fresh",
+   "lemma": "fresh",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "свежий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 592
+  },
+  {
+   "id": "lex-sweet",
+   "lemma": "sweet",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "сладкий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 593
+  },
+  {
+   "id": "lex-salty",
+   "lemma": "salty",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "солёный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 594
+  },
+  {
+   "id": "lex-sour",
+   "lemma": "sour",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "кислый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 595
+  },
+  {
+   "id": "lex-spicy",
+   "lemma": "spicy",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "острый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 596
+  },
+  {
+   "id": "lex-delicious",
+   "lemma": "delicious",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "вкусный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 597
+  },
+  {
+   "id": "lex-soft",
+   "lemma": "soft",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "мягкий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 598
+  },
+  {
+   "id": "lex-straight",
+   "lemma": "straight",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "прямой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 599
+  },
+  {
+   "id": "lex-left",
+   "lemma": "left",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "левый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 600
+  },
+  {
+   "id": "lex-local",
+   "lemma": "local",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "местный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 601
+  },
+  {
+   "id": "lex-foreign",
+   "lemma": "foreign",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "иностранный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 602
+  },
+  {
+   "id": "lex-public",
+   "lemma": "public",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "общественный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 603
+  },
+  {
+   "id": "lex-private",
+   "lemma": "private",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "частный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 604
+  },
+  {
+   "id": "lex-personal",
+   "lemma": "personal",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "личный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 605
+  },
+  {
+   "id": "lex-normal",
+   "lemma": "normal",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "обычный, нормальный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 606
+  },
+  {
+   "id": "lex-special",
+   "lemma": "special",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "особый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 607
+  },
+  {
+   "id": "lex-favorite",
+   "lemma": "favorite",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "любимый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 608
+  },
+  {
+   "id": "lex-popular",
+   "lemma": "popular",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "популярный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 609
+  },
+  {
+   "id": "lex-famous",
+   "lemma": "famous",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "известный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 610
+  },
+  {
+   "id": "lex-friendly",
+   "lemma": "friendly",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "дружелюбный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 611
+  },
+  {
+   "id": "lex-polite",
+   "lemma": "polite",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "вежливый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 612
+  },
+  {
+   "id": "lex-careful",
+   "lemma": "careful",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "осторожный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 613
+  },
+  {
+   "id": "lex-sure",
+   "lemma": "sure",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "уверенный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 614
+  },
+  {
+   "id": "lex-correct",
+   "lemma": "correct",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "правильный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 615
+  },
+  {
+   "id": "lex-useful",
+   "lemma": "useful",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "полезный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 616
+  },
+  {
+   "id": "lex-necessary",
+   "lemma": "necessary",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "необходимый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 617
+  },
+  {
+   "id": "lex-interesting",
+   "lemma": "interesting",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "интересный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 618
+  },
+  {
+   "id": "lex-boring",
+   "lemma": "boring",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "скучный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 619
+  },
+  {
+   "id": "lex-funny",
+   "lemma": "funny",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "смешной"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 620
+  },
+  {
+   "id": "lex-strange",
+   "lemma": "strange",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "странный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 621
+  },
+  {
+   "id": "lex-common",
+   "lemma": "common",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "распространённый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 622
+  },
+  {
+   "id": "lex-usual",
+   "lemma": "usual",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "обычный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 623
+  },
+  {
+   "id": "lex-real",
+   "lemma": "real",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "настоящий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 624
+  },
+  {
+   "id": "lex-quick",
+   "lemma": "quick",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "быстрый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 625
+  },
+  {
+   "id": "lex-online",
+   "lemma": "online",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "онлайн"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 626
+  },
+  {
+   "id": "lex-offline",
+   "lemma": "offline",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "без подключения к интернету"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 627
+  },
+  {
+   "id": "lex-digital",
+   "lemma": "digital",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "цифровой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 628
+  },
+  {
+   "id": "lex-main",
+   "lemma": "main",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "главный"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 629
+  },
+  {
+   "id": "lex-next",
+   "lemma": "next",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "следующий"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 630
+  },
+  {
+   "id": "lex-last",
+   "lemma": "last",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "последний, прошлый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 631
+  },
+  {
+   "id": "lex-first",
+   "lemma": "first",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "первый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 632
+  },
+  {
+   "id": "lex-another",
+   "lemma": "another",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "другой, ещё один"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 633
+  },
+  {
+   "id": "lex-other",
+   "lemma": "other",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "другой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 634
+  },
+  {
+   "id": "lex-each",
+   "lemma": "each",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "каждый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 635
+  },
+  {
+   "id": "lex-every",
+   "lemma": "every",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "каждый"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 636
+  },
+  {
+   "id": "lex-some",
+   "lemma": "some",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "некоторый, несколько"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 637
+  },
+  {
+   "id": "lex-any",
+   "lemma": "any",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "любой, какой-либо"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 638
+  },
+  {
+   "id": "lex-many",
+   "lemma": "many",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "много (исчисляемое)"
+    }
+   ],
+   "forms": {
+    "comparative": "more",
+    "superlative": "most"
+   },
+   "tier": 1,
+   "order": 639
+  },
+  {
+   "id": "lex-much",
+   "lemma": "much",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "много (неисчисляемое)"
+    }
+   ],
+   "forms": {
+    "comparative": "more",
+    "superlative": "most"
+   },
+   "tier": 1,
+   "order": 640
+  },
+  {
+   "id": "lex-few",
+   "lemma": "few",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "мало, немного (исчисляемое)"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 641
+  },
+  {
+   "id": "lex-little",
+   "lemma": "little",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "мало (неисчисляемое); маленький"
+    }
+   ],
+   "forms": {
+    "comparative": "less",
+    "superlative": "least"
+   },
+   "tier": 1,
+   "order": 642
+  },
+  {
+   "id": "lex-enough",
+   "lemma": "enough",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "достаточно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 643
+  },
+  {
+   "id": "lex-more",
+   "lemma": "more",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "больше"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 644
+  },
+  {
+   "id": "lex-less",
+   "lemma": "less",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "меньше"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 645
+  },
+  {
+   "id": "lex-all",
+   "lemma": "all",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "все, весь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 646
+  },
+  {
+   "id": "lex-both",
+   "lemma": "both",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "оба"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 647
+  },
+  {
+   "id": "lex-most",
+   "lemma": "most",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "большинство"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 648
+  },
+  {
+   "id": "lex-only",
+   "lemma": "only",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "только"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 649
+  },
+  {
+   "id": "lex-very",
+   "lemma": "very",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "очень"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 650
+  },
+  {
+   "id": "lex-really",
+   "lemma": "really",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "действительно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 651
+  },
+  {
+   "id": "lex-quite",
+   "lemma": "quite",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "довольно, вполне"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 652
+  },
+  {
+   "id": "lex-too",
+   "lemma": "too",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "тоже, слишком"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 653
+  },
+  {
+   "id": "lex-almost",
+   "lemma": "almost",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "почти"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 654
+  },
+  {
+   "id": "lex-already",
+   "lemma": "already",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "уже"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 655
+  },
+  {
+   "id": "lex-still",
+   "lemma": "still",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "всё ещё"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 656
+  },
+  {
+   "id": "lex-yet",
+   "lemma": "yet",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "ещё, уже (в вопросах)"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 657
+  },
+  {
+   "id": "lex-just",
+   "lemma": "just",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "только что, просто"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 658
+  },
+  {
+   "id": "lex-always",
+   "lemma": "always",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "всегда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 659
+  },
+  {
+   "id": "lex-usually",
+   "lemma": "usually",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "обычно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 660
+  },
+  {
+   "id": "lex-often",
+   "lemma": "often",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "часто"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 661
+  },
+  {
+   "id": "lex-sometimes",
+   "lemma": "sometimes",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "иногда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 662
+  },
+  {
+   "id": "lex-rarely",
+   "lemma": "rarely",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "редко"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 663
+  },
+  {
+   "id": "lex-never",
+   "lemma": "never",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "никогда"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 664
+  },
+  {
+   "id": "lex-again",
+   "lemma": "again",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "снова"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 665
+  },
+  {
+   "id": "lex-now",
+   "lemma": "now",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "сейчас"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 666
+  },
+  {
+   "id": "lex-then",
+   "lemma": "then",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "тогда, затем"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 667
+  },
+  {
+   "id": "lex-soon",
+   "lemma": "soon",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "скоро"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 668
+  },
+  {
+   "id": "lex-later",
+   "lemma": "later",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "позже"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 669
+  },
+  {
+   "id": "lex-together",
+   "lemma": "together",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вместе"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 670
+  },
+  {
+   "id": "lex-alone",
+   "lemma": "alone",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "один, в одиночку"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 671
+  },
+  {
+   "id": "lex-here",
+   "lemma": "here",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "здесь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 672
+  },
+  {
+   "id": "lex-there",
+   "lemma": "there",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "там"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 673
+  },
+  {
+   "id": "lex-nearby",
+   "lemma": "nearby",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "поблизости"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 674
+  },
+  {
+   "id": "lex-away",
+   "lemma": "away",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "прочь, вдали"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 675
+  },
+  {
+   "id": "lex-inside",
+   "lemma": "inside",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "внутри"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 676
+  },
+  {
+   "id": "lex-outside",
+   "lemma": "outside",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "снаружи"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 677
+  },
+  {
+   "id": "lex-up",
+   "lemma": "up",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вверх"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 678
+  },
+  {
+   "id": "lex-down",
+   "lemma": "down",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вниз"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 679
+  },
+  {
+   "id": "lex-forward",
+   "lemma": "forward",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вперёд"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 680
+  },
+  {
+   "id": "lex-well",
+   "lemma": "well",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "хорошо"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 681
+  },
+  {
+   "id": "lex-quickly",
+   "lemma": "quickly",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "быстро"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 682
+  },
+  {
+   "id": "lex-slowly",
+   "lemma": "slowly",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "медленно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 683
+  },
+  {
+   "id": "lex-carefully",
+   "lemma": "carefully",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "осторожно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 684
+  },
+  {
+   "id": "lex-probably",
+   "lemma": "probably",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вероятно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 685
+  },
+  {
+   "id": "lex-maybe",
+   "lemma": "maybe",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "может быть"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 686
+  },
+  {
+   "id": "lex-perhaps",
+   "lemma": "perhaps",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "возможно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 687
+  },
+  {
+   "id": "lex-actually",
+   "lemma": "actually",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "на самом деле"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 688
+  },
+  {
+   "id": "lex-especially",
+   "lemma": "especially",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "особенно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 689
+  },
+  {
+   "id": "lex-exactly",
+   "lemma": "exactly",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "точно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 690
+  },
+  {
+   "id": "lex-also",
+   "lemma": "also",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "также"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 691
+  },
+  {
+   "id": "lex-instead",
+   "lemma": "instead",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "вместо этого"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 692
+  },
+  {
+   "id": "lex-otherwise",
+   "lemma": "otherwise",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "иначе"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 693
+  },
+  {
+   "id": "lex-which",
+   "lemma": "which",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "который, какой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 694
+  },
+  {
+   "id": "lex-whose",
+   "lemma": "whose",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "чей"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 695
+  },
+  {
+   "id": "lex-someone",
+   "lemma": "someone",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "кто-то"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 696
+  },
+  {
+   "id": "lex-anyone",
+   "lemma": "anyone",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "кто-нибудь, любой"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 697
+  },
+  {
+   "id": "lex-everyone",
+   "lemma": "everyone",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "все"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 698
+  },
+  {
+   "id": "lex-nobody",
+   "lemma": "nobody",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "никто"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 699
+  },
+  {
+   "id": "lex-something",
+   "lemma": "something",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "что-то"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 700
+  },
+  {
+   "id": "lex-anything",
+   "lemma": "anything",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "что-нибудь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 701
+  },
+  {
+   "id": "lex-everything",
+   "lemma": "everything",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "всё"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 702
+  },
+  {
+   "id": "lex-nothing",
+   "lemma": "nothing",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "ничего"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 703
+  },
+  {
+   "id": "lex-me",
+   "lemma": "me",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "меня, мне"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 704
+  },
+  {
+   "id": "lex-him",
+   "lemma": "him",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "его, ему"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 705
+  },
+  {
+   "id": "lex-her",
+   "lemma": "her",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "её, ей"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 706
+  },
+  {
+   "id": "lex-us",
+   "lemma": "us",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "нас, нам"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 707
+  },
+  {
+   "id": "lex-them",
+   "lemma": "them",
+   "senses": [
+    {
+     "pos": "pron",
+     "ru": "их, им"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 708
+  },
+  {
+   "id": "lex-his",
+   "lemma": "his",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "его"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 709
+  },
+  {
+   "id": "lex-our",
+   "lemma": "our",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "наш"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 710
+  },
+  {
+   "id": "lex-their",
+   "lemma": "their",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "их"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 711
+  },
+  {
+   "id": "lex-these",
+   "lemma": "these",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "эти"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 712
+  },
+  {
+   "id": "lex-those",
+   "lemma": "those",
+   "senses": [
+    {
+     "pos": "det",
+     "ru": "те"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 713
+  },
+  {
+   "id": "lex-although",
+   "lemma": "although",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "хотя"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 714
+  },
+  {
+   "id": "lex-so",
+   "lemma": "so",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "поэтому, так что"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 715
+  },
+  {
+   "id": "lex-while",
+   "lemma": "while",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "пока, в то время как"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 716
+  },
+  {
+   "id": "lex-before",
+   "lemma": "before",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "до, перед"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 717
+  },
+  {
+   "id": "lex-after",
+   "lemma": "after",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "после"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 718
+  },
+  {
+   "id": "lex-of",
+   "lemma": "of",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "принадлежность, связь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 719
+  },
+  {
+   "id": "lex-by",
+   "lemma": "by",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "у, посредством"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 720
+  },
+  {
+   "id": "lex-about",
+   "lemma": "about",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "о, около"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 721
+  },
+  {
+   "id": "lex-into",
+   "lemma": "into",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "внутрь, в"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 722
+  },
+  {
+   "id": "lex-out",
+   "lemma": "out",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "наружу"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 723
+  },
+  {
+   "id": "lex-through",
+   "lemma": "through",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "через, сквозь"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 724
+  },
+  {
+   "id": "lex-across",
+   "lemma": "across",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "через, поперёк"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 725
+  },
+  {
+   "id": "lex-between",
+   "lemma": "between",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "между"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 726
+  },
+  {
+   "id": "lex-among",
+   "lemma": "among",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "среди"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 727
+  },
+  {
+   "id": "lex-under",
+   "lemma": "under",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "под"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 728
+  },
+  {
+   "id": "lex-over",
+   "lemma": "over",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "над, через"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 729
+  },
+  {
+   "id": "lex-above",
+   "lemma": "above",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "выше"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 730
+  },
+  {
+   "id": "lex-below",
+   "lemma": "below",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "ниже"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 731
+  },
+  {
+   "id": "lex-behind",
+   "lemma": "behind",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "позади"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 732
+  },
+  {
+   "id": "lex-near",
+   "lemma": "near",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "около"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 733
+  },
+  {
+   "id": "lex-beside",
+   "lemma": "beside",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "рядом с"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 734
+  },
+  {
+   "id": "lex-around",
+   "lemma": "around",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "вокруг, около"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 735
+  },
+  {
+   "id": "lex-toward",
+   "lemma": "toward",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "по направлению к"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 736
+  },
+  {
+   "id": "lex-until",
+   "lemma": "until",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "до (времени)"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 737
+  },
+  {
+   "id": "lex-during",
+   "lemma": "during",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "во время"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 738
+  },
+  {
+   "id": "lex-since",
+   "lemma": "since",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "с (момента)"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 739
+  },
+  {
+   "id": "lex-against",
+   "lemma": "against",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "против, у"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 740
+  },
+  {
+   "id": "lex-as",
+   "lemma": "as",
+   "senses": [
+    {
+     "pos": "prep",
+     "ru": "как, в качестве"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 741
+  },
+  {
+   "id": "lex-than",
+   "lemma": "than",
+   "senses": [
+    {
+     "pos": "conj",
+     "ru": "чем (сравнение)"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 742
+  },
+  {
+   "id": "lex-could",
+   "lemma": "could",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "мог; вежливая просьба"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 743
+  },
+  {
+   "id": "lex-would",
+   "lemma": "would",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "бы, вежливая просьба"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 744
+  },
+  {
+   "id": "lex-must",
+   "lemma": "must",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "должен, необходимо"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 745
+  },
+  {
+   "id": "lex-may",
+   "lemma": "may",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "можно, возможно"
+    },
+    {
+     "pos": "noun",
+     "ru": "май"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 746
+  },
+  {
+   "id": "lex-might",
+   "lemma": "might",
+   "senses": [
+    {
+     "pos": "modal",
+     "ru": "мог бы, возможно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 747
+  },
+  {
+   "id": "lex-hi",
+   "lemma": "hi",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "привет"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 748
+  },
+  {
+   "id": "lex-bye",
+   "lemma": "bye",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "пока"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 749
+  },
+  {
+   "id": "lex-okay",
+   "lemma": "okay",
+   "senses": [
+    {
+     "pos": "interj",
+     "ru": "хорошо, ладно"
+    }
+   ],
+   "forms": {},
+   "tier": 1,
+   "order": 750
+  },
+  {
+   "id": "lex-four",
+   "lemma": "four",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "четыре"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 751
+  },
+  {
+   "id": "lex-five",
+   "lemma": "five",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "пять"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 752
+  },
+  {
+   "id": "lex-six",
+   "lemma": "six",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "шесть"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 753
+  },
+  {
+   "id": "lex-seven",
+   "lemma": "seven",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "семь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 754
+  },
+  {
+   "id": "lex-eight",
+   "lemma": "eight",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "восемь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 755
+  },
+  {
+   "id": "lex-nine",
+   "lemma": "nine",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "девять"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 756
+  },
+  {
+   "id": "lex-ten",
+   "lemma": "ten",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "десять"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 757
+  },
+  {
+   "id": "lex-eleven",
+   "lemma": "eleven",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "одиннадцать"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 758
+  },
+  {
+   "id": "lex-twelve",
+   "lemma": "twelve",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "двенадцать"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 759
+  },
+  {
+   "id": "lex-twenty",
+   "lemma": "twenty",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "двадцать"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 760
+  },
+  {
+   "id": "lex-thirty",
+   "lemma": "thirty",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "тридцать"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 761
+  },
+  {
+   "id": "lex-hundred",
+   "lemma": "hundred",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "сто"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 762
+  },
+  {
+   "id": "lex-thousand",
+   "lemma": "thousand",
+   "senses": [
+    {
+     "pos": "num",
+     "ru": "тысяча"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 763
+  },
+  {
+   "id": "lex-monday",
+   "lemma": "Monday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "понедельник"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 764
+  },
+  {
+   "id": "lex-tuesday",
+   "lemma": "Tuesday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "вторник"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 765
+  },
+  {
+   "id": "lex-wednesday",
+   "lemma": "Wednesday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "среда"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 766
+  },
+  {
+   "id": "lex-thursday",
+   "lemma": "Thursday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "четверг"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 767
+  },
+  {
+   "id": "lex-friday",
+   "lemma": "Friday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "пятница"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 768
+  },
+  {
+   "id": "lex-saturday",
+   "lemma": "Saturday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "суббота"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 769
+  },
+  {
+   "id": "lex-sunday",
+   "lemma": "Sunday",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "воскресенье"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 770
+  },
+  {
+   "id": "lex-january",
+   "lemma": "January",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "январь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 771
+  },
+  {
+   "id": "lex-february",
+   "lemma": "February",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "февраль"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 772
+  },
+  {
+   "id": "lex-march",
+   "lemma": "March",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "март"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 773
+  },
+  {
+   "id": "lex-april",
+   "lemma": "April",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "апрель"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 774
+  },
+  {
+   "id": "lex-june",
+   "lemma": "June",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "июнь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 775
+  },
+  {
+   "id": "lex-july",
+   "lemma": "July",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "июль"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 776
+  },
+  {
+   "id": "lex-august",
+   "lemma": "August",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "август"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 777
+  },
+  {
+   "id": "lex-september",
+   "lemma": "September",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "сентябрь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 778
+  },
+  {
+   "id": "lex-october",
+   "lemma": "October",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "октябрь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 779
+  },
+  {
+   "id": "lex-november",
+   "lemma": "November",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "ноябрь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 780
+  },
+  {
+   "id": "lex-december",
+   "lemma": "December",
+   "senses": [
+    {
+     "pos": "noun",
+     "ru": "декабрь"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 781
+  },
+  {
+   "id": "lex-black",
+   "lemma": "black",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "чёрный"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 782
+  },
+  {
+   "id": "lex-white",
+   "lemma": "white",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "белый"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 783
+  },
+  {
+   "id": "lex-red",
+   "lemma": "red",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "красный"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 784
+  },
+  {
+   "id": "lex-green",
+   "lemma": "green",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "зелёный"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 785
+  },
+  {
+   "id": "lex-blue",
+   "lemma": "blue",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "синий, голубой"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 786
+  },
+  {
+   "id": "lex-yellow",
+   "lemma": "yellow",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "жёлтый"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 787
+  },
+  {
+   "id": "lex-brown",
+   "lemma": "brown",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "коричневый"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 788
+  },
+  {
+   "id": "lex-gray",
+   "lemma": "gray",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "серый"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 789
+  },
+  {
+   "id": "lex-pink",
+   "lemma": "pink",
+   "senses": [
+    {
+     "pos": "adj",
+     "ru": "розовый"
+    }
+   ],
+   "forms": {},
+   "tier": 2,
+   "order": 790
+  },
+  {
+   "id": "lex-far",
+   "lemma": "far",
+   "senses": [
+    {
+     "pos": "adv",
+     "ru": "далеко"
+    }
+   ],
+   "forms": {
+    "comparative": "farther/further",
+    "superlative": "farthest/furthest"
+   },
+   "tier": 2,
+   "order": 791
+  }
+ ],
+ "phrases": [
+  {
+   "id": "lexp-take%20a%20shower",
+   "en": "take a shower",
+   "ru": "принять душ"
+  },
+  {
+   "id": "lexp-take%20a%20photo",
+   "en": "take a photo",
+   "ru": "сделать фотографию"
+  },
+  {
+   "id": "lexp-take%20a%20taxi",
+   "en": "take a taxi",
+   "ru": "поехать на такси"
+  },
+  {
+   "id": "lexp-take%20your%20time",
+   "en": "take your time",
+   "ru": "не торопись"
+  },
+  {
+   "id": "lexp-how%20long%20does%20it%20take",
+   "en": "how long does it take?",
+   "ru": "сколько времени это занимает?"
+  },
+  {
+   "id": "lexp-go%20home",
+   "en": "go home",
+   "ru": "идти домой"
+  },
+  {
+   "id": "lexp-go%20to%20work",
+   "en": "go to work",
+   "ru": "идти на работу"
+  },
+  {
+   "id": "lexp-go%20shopping",
+   "en": "go shopping",
+   "ru": "ходить за покупками"
+  },
+  {
+   "id": "lexp-go%20back",
+   "en": "go back",
+   "ru": "возвращаться"
+  },
+  {
+   "id": "lexp-get%20up",
+   "en": "get up",
+   "ru": "вставать"
+  },
+  {
+   "id": "lexp-wake%20up",
+   "en": "wake up",
+   "ru": "просыпаться"
+  },
+  {
+   "id": "lexp-get%20ready",
+   "en": "get ready",
+   "ru": "собираться, готовиться"
+  },
+  {
+   "id": "lexp-look%20for",
+   "en": "look for",
+   "ru": "искать"
+  },
+  {
+   "id": "lexp-look%20at",
+   "en": "look at",
+   "ru": "смотреть на"
+  },
+  {
+   "id": "lexp-look%20after",
+   "en": "look after",
+   "ru": "присматривать за"
+  },
+  {
+   "id": "lexp-find%20out",
+   "en": "find out",
+   "ru": "выяснить"
+  },
+  {
+   "id": "lexp-turn%20on",
+   "en": "turn on",
+   "ru": "включить"
+  },
+  {
+   "id": "lexp-turn%20off",
+   "en": "turn off",
+   "ru": "выключить"
+  },
+  {
+   "id": "lexp-pick%20up",
+   "en": "pick up",
+   "ru": "поднять, забрать"
+  },
+  {
+   "id": "lexp-put%20down",
+   "en": "put down",
+   "ru": "положить"
+  },
+  {
+   "id": "lexp-come%20in",
+   "en": "come in",
+   "ru": "войти"
+  },
+  {
+   "id": "lexp-come%20back",
+   "en": "come back",
+   "ru": "вернуться"
+  },
+  {
+   "id": "lexp-sit%20down",
+   "en": "sit down",
+   "ru": "сесть"
+  },
+  {
+   "id": "lexp-stand%20up",
+   "en": "stand up",
+   "ru": "встать"
+  },
+  {
+   "id": "lexp-wait%20a%20minute",
+   "en": "wait a minute",
+   "ru": "подожди минуту"
+  },
+  {
+   "id": "lexp-no%20problem",
+   "en": "no problem",
+   "ru": "без проблем"
+  },
+  {
+   "id": "lexp-of%20course",
+   "en": "of course",
+   "ru": "конечно"
+  },
+  {
+   "id": "lexp-i%20don't%20know",
+   "en": "I don't know.",
+   "ru": "Я не знаю."
+  },
+  {
+   "id": "lexp-i%20don't%20understand",
+   "en": "I don't understand.",
+   "ru": "Я не понимаю."
+  },
+  {
+   "id": "lexp-what%20does%20it%20mean",
+   "en": "What does it mean?",
+   "ru": "Что это означает?"
+  },
+  {
+   "id": "lexp-how%20do%20you%20say%20this%20in%20english",
+   "en": "How do you say this in English?",
+   "ru": "Как это сказать по-английски?"
+  },
+  {
+   "id": "lexp-could%20you%20repeat%20that%2C%20please",
+   "en": "Could you repeat that, please?",
+   "ru": "Не могли бы вы повторить?"
+  },
+  {
+   "id": "lexp-could%20you%20speak%20more%20slowly",
+   "en": "Could you speak more slowly?",
+   "ru": "Не могли бы вы говорить медленнее?"
+  },
+  {
+   "id": "lexp-can%20you%20help%20me",
+   "en": "Can you help me?",
+   "ru": "Можете мне помочь?"
+  },
+  {
+   "id": "lexp-just%20a%20moment",
+   "en": "Just a moment.",
+   "ru": "Одну минуту."
+  },
+  {
+   "id": "lexp-how%20much%20is%20it",
+   "en": "How much is it?",
+   "ru": "Сколько это стоит?"
+  },
+  {
+   "id": "lexp-can%20i%20pay%20by%20card",
+   "en": "Can I pay by card?",
+   "ru": "Можно оплатить картой?"
+  },
+  {
+   "id": "lexp-i'd%20like%20to%20order",
+   "en": "I'd like to order.",
+   "ru": "Я хотел бы сделать заказ."
+  },
+  {
+   "id": "lexp-can%20i%20have%20the%20bill%2C%20please",
+   "en": "Can I have the bill, please?",
+   "ru": "Можно счёт, пожалуйста?"
+  },
+  {
+   "id": "lexp-without%20sugar%2C%20please",
+   "en": "Without sugar, please.",
+   "ru": "Без сахара, пожалуйста."
+  },
+  {
+   "id": "lexp-where%20is%20the%20nearest%20pharmacy",
+   "en": "Where is the nearest pharmacy?",
+   "ru": "Где ближайшая аптека?"
+  },
+  {
+   "id": "lexp-is%20there%20an%20atm%20nearby",
+   "en": "Is there an ATM nearby?",
+   "ru": "Есть ли поблизости банкомат?"
+  },
+  {
+   "id": "lexp-how%20do%20i%20get%20there",
+   "en": "How do I get there?",
+   "ru": "Как мне туда добраться?"
+  },
+  {
+   "id": "lexp-turn%20left",
+   "en": "Turn left.",
+   "ru": "Поверните налево."
+  },
+  {
+   "id": "lexp-turn%20right",
+   "en": "Turn right.",
+   "ru": "Поверните направо."
+  },
+  {
+   "id": "lexp-go%20straight%20ahead",
+   "en": "Go straight ahead.",
+   "ru": "Идите прямо."
+  },
+  {
+   "id": "lexp-i'm%20looking%20for%20a%20hotel",
+   "en": "I'm looking for a hotel.",
+   "ru": "Я ищу отель."
+  },
+  {
+   "id": "lexp-i%20have%20a%20reservation",
+   "en": "I have a reservation.",
+   "ru": "У меня есть бронь."
+  },
+  {
+   "id": "lexp-i%20need%20a%20charger",
+   "en": "I need a charger.",
+   "ru": "Мне нужно зарядное устройство."
+  },
+  {
+   "id": "lexp-could%20you%20show%20me",
+   "en": "Could you show me?",
+   "ru": "Не могли бы вы показать?"
+  },
+  {
+   "id": "lexp-what's%20wrong",
+   "en": "What's wrong?",
+   "ru": "Что случилось?"
+  },
+  {
+   "id": "lexp-i'm%20not%20sure",
+   "en": "I'm not sure.",
+   "ru": "Я не уверен."
+  },
+  {
+   "id": "lexp-i%20think%20so",
+   "en": "I think so.",
+   "ru": "Думаю, да."
+  },
+  {
+   "id": "lexp-i%20don't%20think%20so",
+   "en": "I don't think so.",
+   "ru": "Не думаю."
+  },
+  {
+   "id": "lexp-sounds%20good",
+   "en": "Sounds good.",
+   "ru": "Звучит хорошо."
+  },
+  {
+   "id": "lexp-that's%20a%20good%20idea",
+   "en": "That's a good idea.",
+   "ru": "Это хорошая идея."
+  },
+  {
+   "id": "lexp-see%20you%20later",
+   "en": "See you later.",
+   "ru": "Увидимся позже."
+  },
+  {
+   "id": "lexp-nice%20to%20meet%20you",
+   "en": "Nice to meet you.",
+   "ru": "Приятно познакомиться."
+  },
+  {
+   "id": "lexp-have%20a%20nice%20day",
+   "en": "Have a nice day.",
+   "ru": "Хорошего дня."
+  },
+  {
+   "id": "lexp-i'm%20learning%20english",
+   "en": "I'm learning English.",
+   "ru": "Я изучаю английский."
+  },
+  {
+   "id": "lexp-i'm%20on%20my%20way",
+   "en": "I'm on my way.",
+   "ru": "Я уже в пути."
+  },
+  {
+   "id": "lexp-it%20depends",
+   "en": "It depends.",
+   "ru": "Зависит от обстоятельств."
+  },
+  {
+   "id": "lexp-what%20happened",
+   "en": "What happened?",
+   "ru": "Что случилось?"
+  },
+  {
+   "id": "lexp-i%20feel%20better",
+   "en": "I feel better.",
+   "ru": "Мне лучше."
+  },
+  {
+   "id": "lexp-i%20need%20some%20help",
+   "en": "I need some help.",
+   "ru": "Мне нужна помощь."
+  },
+  {
+   "id": "lexp-can%20i%20try%20it%20on",
+   "en": "Can I try it on?",
+   "ru": "Могу я это примерить?"
+  },
+  {
+   "id": "lexp-how%20far%20is%20it",
+   "en": "How far is it?",
+   "ru": "Как далеко это?"
+  },
+  {
+   "id": "lexp-is%20it%20open%20now",
+   "en": "Is it open now?",
+   "ru": "Сейчас открыто?"
+  },
+  {
+   "id": "lexp-could%20you%20write%20it%20down",
+   "en": "Could you write it down?",
+   "ru": "Не могли бы вы это записать?"
+  },
+  {
+   "id": "lexp-i%20have%20a%20question",
+   "en": "I have a question.",
+   "ru": "У меня есть вопрос."
+  },
+  {
+   "id": "lexp-what%20do%20you%20recommend",
+   "en": "What do you recommend?",
+   "ru": "Что вы рекомендуете?"
+  },
+  {
+   "id": "lexp-that's%20all%2C%20thanks",
+   "en": "That's all, thanks.",
+   "ru": "Это всё, спасибо."
+  },
+  {
+   "id": "lexp-i'd%20rather%20stay%20here",
+   "en": "I'd rather stay here.",
+   "ru": "Я предпочёл бы остаться здесь."
+  },
+  {
+   "id": "lexp-let%20me%20check",
+   "en": "Let me check.",
+   "ru": "Дай мне проверить."
+  },
+  {
+   "id": "lexp-i'll%20be%20right%20back",
+   "en": "I'll be right back.",
+   "ru": "Я скоро вернусь."
+  },
+  {
+   "id": "lexp-see%20you%20tomorrow",
+   "en": "See you tomorrow.",
+   "ru": "Увидимся завтра."
+  },
+  {
+   "id": "lexp-never%20mind",
+   "en": "Never mind.",
+   "ru": "Неважно."
+  },
+  {
+   "id": "lexp-i'm%20sorry%20i'm%20late",
+   "en": "I'm sorry I'm late.",
+   "ru": "Извините, что опоздал."
+  },
+  {
+   "id": "lexp-can%20i%20use%20your%20phone",
+   "en": "Can I use your phone?",
+   "ru": "Можно воспользоваться вашим телефоном?"
+  },
+  {
+   "id": "lexp-i%20forgot%20my%20password",
+   "en": "I forgot my password.",
+   "ru": "Я забыл свой пароль."
+  },
+  {
+   "id": "lexp-could%20you%20send%20me%20the%20address",
+   "en": "Could you send me the address?",
+   "ru": "Не могли бы вы отправить мне адрес?"
+  },
+  {
+   "id": "lexp-i'm%20looking%20forward%20to%20it",
+   "en": "I'm looking forward to it.",
+   "ru": "Жду этого с нетерпением."
+  },
+  {
+   "id": "lexp-it%20doesn't%20work",
+   "en": "It doesn't work.",
+   "ru": "Это не работает."
+  },
+  {
+   "id": "lexp-let's%20try%20again",
+   "en": "Let's try again.",
+   "ru": "Давайте попробуем ещё раз."
+  },
+  {
+   "id": "lexp-i'm%20ready",
+   "en": "I'm ready.",
+   "ru": "Я готов."
+  },
+  {
+   "id": "lexp-i'm%20tired",
+   "en": "I'm tired.",
+   "ru": "Я устал."
+  },
+  {
+   "id": "lexp-i%20need%20a%20break",
+   "en": "I need a break.",
+   "ru": "Мне нужен перерыв."
+  },
+  {
+   "id": "lexp-i%20have%20to%20go",
+   "en": "I have to go.",
+   "ru": "Мне нужно идти."
+  },
+  {
+   "id": "lexp-what%20time%20is%20it",
+   "en": "What time is it?",
+   "ru": "Который час?"
+  },
+  {
+   "id": "lexp-where%20are%20you%20from",
+   "en": "Where are you from?",
+   "ru": "Откуда вы?"
+  },
+  {
+   "id": "lexp-how%20are%20you%20doing",
+   "en": "How are you doing?",
+   "ru": "Как дела?"
+  },
+  {
+   "id": "lexp-what%20are%20you%20doing",
+   "en": "What are you doing?",
+   "ru": "Что ты делаешь?"
+  },
+  {
+   "id": "lexp-what%20would%20you%20like",
+   "en": "What would you like?",
+   "ru": "Что бы вы хотели?"
+  },
+  {
+   "id": "lexp-would%20you%20like%20some%20coffee",
+   "en": "Would you like some coffee?",
+   "ru": "Хотите кофе?"
+  },
+  {
+   "id": "lexp-how%20was%20your%20day",
+   "en": "How was your day?",
+   "ru": "Как прошёл твой день?"
+  },
+  {
+   "id": "lexp-have%20you%20been%20here%20before",
+   "en": "Have you been here before?",
+   "ru": "Вы здесь уже бывали?"
+  },
+  {
+   "id": "lexp-i'm%20just%20looking",
+   "en": "I'm just looking.",
+   "ru": "Я просто смотрю."
+  },
+  {
+   "id": "lexp-could%20you%20take%20a%20picture%20of%20us",
+   "en": "Could you take a picture of us?",
+   "ru": "Не могли бы вы нас сфотографировать?"
+  },
+  {
+   "id": "lexp-keep%20the%20change",
+   "en": "Keep the change.",
+   "ru": "Оставьте сдачу себе."
+  },
+  {
+   "id": "lexp-is%20this%20seat%20taken",
+   "en": "Is this seat taken?",
+   "ru": "Это место занято?"
+  }
+ ]
+}
