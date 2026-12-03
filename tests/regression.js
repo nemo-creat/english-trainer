@@ -73,3 +73,14 @@ assert.equal(route.length,6);
 assert.equal(route.find(r=>r.kind==='grammar').done,1);
 assert.equal(route.find(r=>r.kind==='sentences').train,'generatedType');
 console.log('Daily lesson and dialogue tests passed');
+
+const phone=cards.filter(c=>c.pack==='samsung1');
+assert.ok(phone.length>=90);
+assert.equal(new Set(cards.filter(c=>c.en).map(c=>p.norm(c.en))).size,new Set(cards.filter(c=>c.en&&c.pack!=='samsung1').map(c=>p.norm(c.en))).size+phone.length);
+for(const c of phone) assert.ok(c.en&&c.ru&&c.ex&&c.exRu);
+const phoneTasks=p.sentenceTasks(cards,{cards:{}},{}).filter(t=>t.card.pack==='samsung1');
+assert.equal(phoneTasks.length,360);
+assert.ok(p.sentenceTasks(cards,{cards:{}},{samsung1:false}).every(t=>t.card.pack!=='samsung1'));
+assert.equal(phoneTasks.find(t=>t.id==='gen:sam-w-turn-on:wifi:he:positive').answer,'He turns on Wi-Fi every morning.');
+assert.equal(phoneTasks.find(t=>t.id==='gen:sam-w-turn-on:wifi:he:question').answer,'Does he turn on Wi-Fi every morning?');
+console.log('Samsung interface vocabulary tests passed');

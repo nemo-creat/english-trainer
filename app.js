@@ -1099,15 +1099,15 @@
   }
 
   /* ---------- сессия ---------- */
-  function startSession(part) {
+  function startSession(part, packId) {
     var day = today();
     var limit = settings.newPerDay + (state.extra[day] || 0);
-    var plan = buildQueue(cards, state, day, limit, isOn);
-    var chosen = part==='review' ? plan.due.slice(0,5) : part==='fresh' ? plan.fresh.slice(0,5) : plan.due.concat(plan.fresh);
+    var plan = buildQueue(cards, state, day, limit, function(c){return isOn(c) && (!packId || c.pack===packId);});
+    var chosen = packId ? plan.due.filter(function(c){return c.pack===packId;}).concat(plan.fresh).slice(0,5) : part==='review' ? plan.due.slice(0,5) : part==='fresh' ? plan.fresh.slice(0,5) : plan.due.concat(plan.fresh);
     var items = chosen.map(function (c) {
       return { card: c, mode: modeFor(c, state.cards[c.id], day, ttsOk), tries: 0, activityKind:state.cards[c.id]?'review':'fresh' };
     });
-    if (!items.length) {toast('На сегодня здесь всё выполнено');return;}
+    if (!items.length) {toast(packId?'Нет карточек к повторению или исчерпан дневной лимит новых. Попробуй тематический тренажёр.':'На сегодня здесь всё выполнено');return;}
     session = { queue: items, total: items.length, done: 0, step: 'ask', result: null, stats: { good: 0, easy: 0, again: 0 } };
     view = 'session';
     render();
@@ -1330,7 +1330,13 @@
   function startTraining(kind, ch) {
     var items = [], list;
     if (kind==='listen' && !ttsOk){toast('Озвучка в этом браузере недоступна');return;}
-    if (kind === 'dialogue') {
+    if (kind === 'packReview' || kind === 'packType' || kind === 'packSentence') {
+      var packPool=wordPool().filter(function(c){return c.pack===ch;});
+      var source=packPool, mode=kind==='packReview'?'en2ru':kind==='packType'?'typeword':'sentence';
+      if(mode==='sentence')source=source.filter(function(c){return c.ex&&c.exRu || c.type==='phrase';});
+      var history=mode==='sentence'?state.sentence:state.train, unique=Object.create(null);
+      items=pickWeighted(source,history,source.length).filter(function(c){var key=canon(mode==='sentence'?(c.ex||c.en):c.en);if(unique[key])return false;unique[key]=true;return true;}).slice(0,10).map(function(c){return wordItem(mode,c,packPool);});
+    } else if (kind === 'dialogue') {
       items=dialogueItems(cards,state,settings.packs,ch);
     } else if (kind === 'generatedBuild' || kind === 'generatedType') {
       items = selectSentenceTasks(sentenceTasks(wordPool(),state,settings.packs),state,10).map(function(t){return generatedItem(t,kind);});
@@ -1490,6 +1496,7 @@
   function tRetry() {
     if (!ts || !ts.wrong.length) return;
     var pool = wordPool();
+    if(/^pack/.test(ts.kind))pool=pool.filter(function(c){return c.pack===ts.ch;});
     var items = ts.wrong.map(function (it) {
       if (it.store === 'drills') return drillItem(it.d);
       if (it.task) return generatedItem(it.task,it.origKind);
@@ -1583,6 +1590,7 @@
     h += '<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря. Present Simple: утверждения, отрицания, вопросы. Приоритет знакомым словам и ошибкам; добавляем новую лексику.</p><div class="stack">' +
       '<button class="btn primary" data-act="tstart" data-kind="generatedBuild">🧩 Собрать из слов</button>' +
       '<button class="btn" data-act="tstart" data-kind="generatedType">⌨️ Написать самостоятельно</button></div></div>';
+    if(meta.packs && meta.packs.samsung1){var phone=wordPool().filter(function(c){return c.pack==='samsung1';});h+='<div class="panel"><h2>Samsung / Android</h2><p class="muted small">Тренируй английский интерфейс отдельно: '+phone.length+' доступных карточек. Изучение учитывает дневной лимит новых слов.</p><div class="stack"><button class="btn" data-act="pack-learn" data-packid="samsung1"'+(settings.packs.samsung1===false?' disabled':'')+'>Изучить и повторить карточки · до 5</button><button class="btn" data-act="tstart" data-kind="packReview" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Узнай перевод · 10</button><button class="btn" data-act="tstart" data-kind="packType" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Напиши по-английски · 10</button><button class="btn" data-act="tstart" data-kind="packSentence" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Собери фразы · 10</button></div></div>';}
     var src = wordSource(), all = wordPool();
     h += '<div class="panel"><h2>Слова</h2><p class="muted small">Берём слова, которые ты уже видел в приложении (' +
       src.length + ' из ' + all.length + '). Чаще попадаются те, где были ошибки.</p><div class="stack">';
@@ -1735,6 +1743,7 @@
       case 'start': startSession(); break;
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
+      case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
       case 'plan': case 'skills': case 'dialogues': case 'journal': view=act; session=null; ts=null; render(); break;
       case 'extra':
         state.extra[today()] = (state.extra[today()] || 0) + 10;

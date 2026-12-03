@@ -3138,6 +3138,1348 @@
     "I am learning English now.",
     "I'm learning English right now."
    ]
+  },
+  {
+   "id": "sam-w-settings",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Settings",
+   "ru": "настройки",
+   "ex": "Open Settings on your phone.",
+   "exRu": "Открой настройки на телефоне.",
+   "sentenceFrames": [
+    {
+     "id": "open",
+     "verb": "open",
+     "third": "opens",
+     "tail": "Settings",
+     "ruVerb": [
+      "открываю",
+      "открываешь",
+      "открывает",
+      "открываем",
+      "открывают"
+     ],
+     "ruTail": "настройки",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-general",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "General management",
+   "ru": "общие настройки",
+   "ex": "Open General management to change the language.",
+   "exRu": "Открой общие настройки, чтобы изменить язык."
+  },
+  {
+   "id": "sam-w-language",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Language",
+   "ru": "язык",
+   "ex": "Select your language.",
+   "exRu": "Выбери язык."
+  },
+  {
+   "id": "sam-w-add-language",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Add language",
+   "ru": "добавить язык",
+   "ex": "Tap Add language.",
+   "exRu": "Нажми «Добавить язык»."
+  },
+  {
+   "id": "sam-w-default",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Set as default",
+   "ru": "установить по умолчанию",
+   "ex": "Set English as the default language.",
+   "exRu": "Установи английский языком по умолчанию."
+  },
+  {
+   "id": "sam-w-app-languages",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "App languages",
+   "ru": "языки приложений",
+   "ex": "You can change app languages separately.",
+   "exRu": "Можно изменить языки приложений отдельно."
+  },
+  {
+   "id": "sam-w-search",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Search",
+   "ru": "поиск",
+   "ex": "Search for a setting.",
+   "exRu": "Найди настройку через поиск."
+  },
+  {
+   "id": "sam-w-connections",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Connections",
+   "ru": "подключения",
+   "ex": "Open Connections to find Wi-Fi.",
+   "exRu": "Открой подключения, чтобы найти Wi-Fi."
+  },
+  {
+   "id": "sam-w-wifi",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Wi-Fi",
+   "ru": "вайфай, беспроводная сеть",
+   "ex": "I use Wi-Fi at home.",
+   "exRu": "Я пользуюсь Wi-Fi дома.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "Wi-Fi at home",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "Wi-Fi дома",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-bluetooth",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Bluetooth",
+   "ru": "блютус",
+   "ex": "I use Bluetooth with my headphones.",
+   "exRu": "Я использую Bluetooth с наушниками.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "Bluetooth",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "Bluetooth",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-mobile-data",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Mobile data",
+   "ru": "мобильные данные",
+   "ex": "Turn on mobile data.",
+   "exRu": "Включи мобильные данные.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "mobile data",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "мобильные данные",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-airplane",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Airplane mode",
+   "ru": "режим полёта",
+   "ex": "Turn off Airplane mode.",
+   "exRu": "Выключи режим полёта.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "Airplane mode on flights",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "режим полёта в самолётах",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-sim",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "SIM manager",
+   "ru": "диспетчер SIM-карт",
+   "ex": "Open SIM manager to check your SIM cards.",
+   "exRu": "Открой диспетчер SIM-карт, чтобы проверить SIM-карты."
+  },
+  {
+   "id": "sam-w-roaming",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Data roaming",
+   "ru": "роуминг данных",
+   "ex": "Check data roaming before you travel.",
+   "exRu": "Проверь роуминг данных перед поездкой."
+  },
+  {
+   "id": "sam-w-mobile-networks",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Mobile networks",
+   "ru": "мобильные сети",
+   "ex": "Open Mobile networks.",
+   "exRu": "Открой мобильные сети."
+  },
+  {
+   "id": "sam-w-hotspot",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Mobile hotspot",
+   "ru": "мобильная точка доступа",
+   "ex": "Turn on Mobile hotspot.",
+   "exRu": "Включи мобильную точку доступа.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "a mobile hotspot",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "мобильную точку доступа",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-data-usage",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Data usage",
+   "ru": "использование данных",
+   "ex": "I check my data usage.",
+   "exRu": "Я проверяю расход данных.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "data usage",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "расход данных",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-wifi-calling",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Wi-Fi Calling",
+   "ru": "звонки по Wi-Fi",
+   "ex": "My phone supports Wi-Fi Calling.",
+   "exRu": "Мой телефон поддерживает звонки по Wi-Fi."
+  },
+  {
+   "id": "sam-w-connected-devices",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Connected devices",
+   "ru": "подключённые устройства",
+   "ex": "Open Connected devices.",
+   "exRu": "Открой подключённые устройства."
+  },
+  {
+   "id": "sam-w-pair",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Pair",
+   "ru": "сопряжение (выполнить)",
+   "ex": "Pair the headphones with your phone.",
+   "exRu": "Выполни сопряжение наушников с телефоном."
+  },
+  {
+   "id": "sam-w-connected",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Connected",
+   "ru": "подключено",
+   "ex": "My headphones are connected.",
+   "exRu": "Мои наушники подключены."
+  },
+  {
+   "id": "sam-w-disconnect",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Disconnect",
+   "ru": "отключить соединение",
+   "ex": "Disconnect the headphones.",
+   "exRu": "Отключи наушники."
+  },
+  {
+   "id": "sam-w-quick-settings",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Quick settings",
+   "ru": "быстрые настройки",
+   "ex": "Open the Quick settings panel.",
+   "exRu": "Открой панель быстрых настроек."
+  },
+  {
+   "id": "sam-w-flashlight",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Flashlight",
+   "ru": "фонарик",
+   "ex": "Turn on the flashlight.",
+   "exRu": "Включи фонарик.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "the flashlight at night",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "фонарик ночью",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-auto-rotate",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Auto rotate",
+   "ru": "автоповорот экрана",
+   "ex": "Turn off Auto rotate.",
+   "exRu": "Выключи автоповорот экрана."
+  },
+  {
+   "id": "sam-w-dnd",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Do not disturb",
+   "ru": "не беспокоить",
+   "ex": "I use Do not disturb at night.",
+   "exRu": "Я использую режим «Не беспокоить» ночью.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "Do not disturb at night",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "режим «Не беспокоить» ночью",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-location",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Location",
+   "ru": "местоположение",
+   "ex": "Turn on Location for the map app.",
+   "exRu": "Включи местоположение для приложения карт."
+  },
+  {
+   "id": "sam-w-screen-recorder",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Screen recorder",
+   "ru": "запись экрана",
+   "ex": "Open Screen recorder.",
+   "exRu": "Открой запись экрана."
+  },
+  {
+   "id": "sam-w-screenshot",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Screenshot",
+   "ru": "снимок экрана",
+   "ex": "Take a screenshot.",
+   "exRu": "Сделай снимок экрана."
+  },
+  {
+   "id": "sam-w-sounds",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Sounds and vibration",
+   "ru": "звуки и вибрация",
+   "ex": "Open Sounds and vibration.",
+   "exRu": "Открой звуки и вибрацию."
+  },
+  {
+   "id": "sam-w-sound",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Sound",
+   "ru": "звук",
+   "ex": "Turn on sound.",
+   "exRu": "Включи звук."
+  },
+  {
+   "id": "sam-w-vibrate",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Vibrate",
+   "ru": "вибрация (режим)",
+   "ex": "Switch to Vibrate.",
+   "exRu": "Переключись на вибрацию."
+  },
+  {
+   "id": "sam-w-mute",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Mute",
+   "ru": "без звука",
+   "ex": "Tap Mute to silence the sound.",
+   "exRu": "Нажми Mute, чтобы отключить звук."
+  },
+  {
+   "id": "sam-w-volume",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Volume",
+   "ru": "громкость",
+   "ex": "Turn down the volume.",
+   "exRu": "Уменьши громкость.",
+   "sentenceFrames": [
+    {
+     "id": "change",
+     "verb": "change",
+     "third": "changes",
+     "tail": "the volume",
+     "ruVerb": [
+      "изменяю",
+      "изменяешь",
+      "изменяет",
+      "изменяем",
+      "изменяют"
+     ],
+     "ruTail": "громкость",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-ringtone",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Ringtone",
+   "ru": "мелодия звонка",
+   "ex": "Choose a new ringtone.",
+   "exRu": "Выбери новую мелодию звонка."
+  },
+  {
+   "id": "sam-w-notifications",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Notifications",
+   "ru": "уведомления",
+   "ex": "I check my notifications every morning.",
+   "exRu": "Я проверяю уведомления каждое утро.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "notifications every morning",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "уведомления каждое утро",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-display",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Display",
+   "ru": "дисплей, экран (раздел настроек)",
+   "ex": "Open Display to change the brightness.",
+   "exRu": "Открой настройки дисплея, чтобы изменить яркость."
+  },
+  {
+   "id": "sam-w-brightness",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Brightness",
+   "ru": "яркость",
+   "ex": "Increase the brightness.",
+   "exRu": "Увеличь яркость.",
+   "sentenceFrames": [
+    {
+     "id": "change",
+     "verb": "change",
+     "third": "changes",
+     "tail": "the brightness",
+     "ruVerb": [
+      "изменяю",
+      "изменяешь",
+      "изменяет",
+      "изменяем",
+      "изменяют"
+     ],
+     "ruTail": "яркость",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-adaptive-brightness",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Adaptive brightness",
+   "ru": "адаптивная яркость",
+   "ex": "I use adaptive brightness.",
+   "exRu": "Я использую адаптивную яркость."
+  },
+  {
+   "id": "sam-w-dark-mode",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Dark mode",
+   "ru": "тёмный режим",
+   "ex": "I use dark mode at night.",
+   "exRu": "Я использую тёмный режим ночью.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "dark mode",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "тёмный режим",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-screen-timeout",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Screen timeout",
+   "ru": "время до отключения экрана",
+   "ex": "Change the screen timeout.",
+   "exRu": "Измени время до отключения экрана."
+  },
+  {
+   "id": "sam-w-eye-comfort",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Eye comfort shield",
+   "ru": "защита для комфорта глаз",
+   "ex": "Turn on Eye comfort shield.",
+   "exRu": "Включи защиту для комфорта глаз."
+  },
+  {
+   "id": "sam-w-font-size",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Font size",
+   "ru": "размер шрифта",
+   "ex": "Change the font size.",
+   "exRu": "Измени размер шрифта."
+  },
+  {
+   "id": "sam-w-home-screen",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Home screen",
+   "ru": "главный экран",
+   "ex": "Return to the home screen.",
+   "exRu": "Вернись на главный экран."
+  },
+  {
+   "id": "sam-w-lock-screen",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Lock screen",
+   "ru": "экран блокировки",
+   "ex": "Change the lock screen wallpaper.",
+   "exRu": "Измени обои экрана блокировки."
+  },
+  {
+   "id": "sam-w-wallpaper",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Wallpaper",
+   "ru": "обои",
+   "ex": "Choose a new wallpaper.",
+   "exRu": "Выбери новые обои."
+  },
+  {
+   "id": "sam-w-battery",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Battery",
+   "ru": "батарея, аккумулятор",
+   "ex": "My battery is low.",
+   "exRu": "Моя батарея разряжена."
+  },
+  {
+   "id": "sam-w-power-saving",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Power saving",
+   "ru": "энергосбережение",
+   "ex": "I use power saving when I travel.",
+   "exRu": "Я использую энергосбережение во время поездок.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "power saving",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "энергосбережение",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-battery-protection",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Battery protection",
+   "ru": "защита аккумулятора",
+   "ex": "Open Battery protection.",
+   "exRu": "Открой защиту аккумулятора."
+  },
+  {
+   "id": "sam-w-device-care",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Device care",
+   "ru": "обслуживание устройства",
+   "ex": "Open Device care to check your phone.",
+   "exRu": "Открой обслуживание устройства, чтобы проверить телефон."
+  },
+  {
+   "id": "sam-w-storage",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Storage",
+   "ru": "хранилище, память для файлов",
+   "ex": "Check the available storage.",
+   "exRu": "Проверь свободное место в хранилище.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "available storage",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "свободное место в хранилище",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-memory",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Memory",
+   "ru": "оперативная память (в Device care)",
+   "ex": "Check the memory usage.",
+   "exRu": "Проверь использование оперативной памяти."
+  },
+  {
+   "id": "sam-w-apps",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Apps",
+   "ru": "приложения",
+   "ex": "Open Apps in Settings.",
+   "exRu": "Открой приложения в настройках."
+  },
+  {
+   "id": "sam-w-app-info",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "App info",
+   "ru": "сведения о приложении",
+   "ex": "Open App info.",
+   "exRu": "Открой сведения о приложении."
+  },
+  {
+   "id": "sam-w-permissions",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Permissions",
+   "ru": "разрешения",
+   "ex": "Check the app permissions.",
+   "exRu": "Проверь разрешения приложения.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "app permissions",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "разрешения приложения",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-permission-manager",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Permission manager",
+   "ru": "диспетчер разрешений",
+   "ex": "Open Permission manager.",
+   "exRu": "Открой диспетчер разрешений."
+  },
+  {
+   "id": "sam-w-allow",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Allow",
+   "ru": "разрешить",
+   "ex": "Tap Allow if you trust the app.",
+   "exRu": "Нажми «Разрешить», если доверяешь приложению."
+  },
+  {
+   "id": "sam-w-dont-allow",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Don't allow",
+   "ru": "не разрешать",
+   "ex": "Tap Don't allow to deny access.",
+   "exRu": "Нажми «Не разрешать», чтобы отклонить доступ."
+  },
+  {
+   "id": "sam-w-allow-while",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Allow only while using the app",
+   "ru": "разрешить только во время использования приложения",
+   "ex": "Choose Allow only while using the app.",
+   "exRu": "Выбери «Разрешить только во время использования приложения»."
+  },
+  {
+   "id": "sam-w-ask-every-time",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Ask every time",
+   "ru": "спрашивать каждый раз",
+   "ex": "Choose Ask every time.",
+   "exRu": "Выбери «Спрашивать каждый раз»."
+  },
+  {
+   "id": "sam-w-force-stop",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Force stop",
+   "ru": "принудительно остановить",
+   "ex": "Force stop the app if necessary.",
+   "exRu": "Принудительно останови приложение при необходимости."
+  },
+  {
+   "id": "sam-w-clear-cache",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Clear cache",
+   "ru": "очистить кэш",
+   "ex": "Clear the cache, not the app data.",
+   "exRu": "Очисти кэш, а не данные приложения."
+  },
+  {
+   "id": "sam-w-clear-data",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Clear data",
+   "ru": "очистить данные приложения",
+   "ex": "Clear data can remove saved app data.",
+   "exRu": "Очистка данных может удалить сохранённые данные приложения."
+  },
+  {
+   "id": "sam-w-uninstall",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Uninstall",
+   "ru": "удалить приложение",
+   "ex": "Uninstall the app if you no longer need it.",
+   "exRu": "Удали приложение, если оно больше не нужно."
+  },
+  {
+   "id": "sam-w-security",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Security and privacy",
+   "ru": "безопасность и конфиденциальность",
+   "ex": "Open Security and privacy.",
+   "exRu": "Открой безопасность и конфиденциальность."
+  },
+  {
+   "id": "sam-w-fingerprints",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Fingerprints",
+   "ru": "отпечатки пальцев",
+   "ex": "Add a fingerprint.",
+   "exRu": "Добавь отпечаток пальца."
+  },
+  {
+   "id": "sam-w-face-recognition",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Face recognition",
+   "ru": "распознавание лица",
+   "ex": "Open Face recognition.",
+   "exRu": "Открой распознавание лица."
+  },
+  {
+   "id": "sam-w-screen-lock",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Screen lock",
+   "ru": "блокировка экрана",
+   "ex": "Set a screen lock.",
+   "exRu": "Настрой блокировку экрана."
+  },
+  {
+   "id": "sam-w-accounts-backup",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Accounts and backup",
+   "ru": "учётные записи и резервное копирование",
+   "ex": "Open Accounts and backup.",
+   "exRu": "Открой учётные записи и резервное копирование."
+  },
+  {
+   "id": "sam-w-backup",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Back up data",
+   "ru": "создать резервную копию данных",
+   "ex": "Back up your data before resetting the phone.",
+   "exRu": "Создай резервную копию данных перед сбросом телефона."
+  },
+  {
+   "id": "sam-w-restore",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Restore data",
+   "ru": "восстановить данные",
+   "ex": "Restore your data from a backup.",
+   "exRu": "Восстанови данные из резервной копии."
+  },
+  {
+   "id": "sam-w-software-update",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Software update",
+   "ru": "обновление ПО",
+   "ex": "Open Software update.",
+   "exRu": "Открой обновление ПО."
+  },
+  {
+   "id": "sam-w-download-install",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Download and install",
+   "ru": "скачать и установить",
+   "ex": "Tap Download and install to check for updates.",
+   "exRu": "Нажми «Скачать и установить», чтобы проверить обновления."
+  },
+  {
+   "id": "sam-w-about-phone",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "About phone",
+   "ru": "сведения о телефоне",
+   "ex": "Open About phone to find the model name.",
+   "exRu": "Открой сведения о телефоне, чтобы найти название модели."
+  },
+  {
+   "id": "sam-w-accessibility",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Accessibility",
+   "ru": "специальные возможности",
+   "ex": "Open Accessibility.",
+   "exRu": "Открой специальные возможности."
+  },
+  {
+   "id": "sam-w-modes",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Modes and Routines",
+   "ru": "режимы и сценарии",
+   "ex": "Open Modes and Routines.",
+   "exRu": "Открой режимы и сценарии."
+  },
+  {
+   "id": "sam-w-keyboard",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Samsung Keyboard settings",
+   "ru": "настройки клавиатуры Samsung",
+   "ex": "Open Samsung Keyboard settings.",
+   "exRu": "Открой настройки клавиатуры Samsung."
+  },
+  {
+   "id": "sam-w-input-languages",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Languages and types",
+   "ru": "языки и типы клавиатуры",
+   "ex": "Open Languages and types to add a keyboard language.",
+   "exRu": "Открой языки и типы клавиатуры, чтобы добавить язык ввода."
+  },
+  {
+   "id": "sam-w-cancel",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Cancel",
+   "ru": "отмена",
+   "ex": "Tap Cancel to go back.",
+   "exRu": "Нажми «Отмена», чтобы вернуться."
+  },
+  {
+   "id": "sam-w-apply",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Apply",
+   "ru": "применить",
+   "ex": "Tap Apply to save the new setting.",
+   "exRu": "Нажми «Применить», чтобы сохранить новую настройку."
+  },
+  {
+   "id": "sam-w-done",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Done",
+   "ru": "готово",
+   "ex": "Tap Done when you finish.",
+   "exRu": "Нажми «Готово», когда закончишь."
+  },
+  {
+   "id": "sam-w-reset",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Reset",
+   "ru": "сброс",
+   "ex": "Check what Reset will change before you confirm.",
+   "exRu": "Проверь, что изменит сброс, прежде чем подтверждать."
+  },
+  {
+   "id": "sam-w-factory-reset",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Factory data reset",
+   "ru": "сброс до заводских настроек",
+   "ex": "Factory data reset removes personal data from the phone.",
+   "exRu": "Сброс до заводских настроек удаляет личные данные с телефона."
+  },
+  {
+   "id": "sam-w-power-off",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Power off",
+   "ru": "выключение телефона",
+   "ex": "Tap Power off to turn off the phone.",
+   "exRu": "Нажми «Выключение», чтобы выключить телефон."
+  },
+  {
+   "id": "sam-w-restart",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Restart",
+   "ru": "перезагрузка телефона",
+   "ex": "Restart your phone.",
+   "exRu": "Перезагрузи телефон.",
+   "sentenceFrames": [
+    {
+     "id": "phone",
+     "verb": "restart",
+     "third": "restarts",
+     "tail": "the phone",
+     "ruVerb": [
+      "перезагружаю",
+      "перезагружаешь",
+      "перезагружает",
+      "перезагружаем",
+      "перезагружают"
+     ],
+     "ruTail": "телефон",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-swipe",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "to swipe",
+   "ru": "проводить пальцем по экрану",
+   "ex": "Swipe down to open Quick settings.",
+   "exRu": "Проведи пальцем вниз, чтобы открыть быстрые настройки."
+  },
+  {
+   "id": "sam-w-tap",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "to tap",
+   "ru": "нажимать (касанием)",
+   "ex": "Tap the icon.",
+   "exRu": "Нажми на значок."
+  },
+  {
+   "id": "sam-w-touch-hold",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Touch and hold",
+   "ru": "нажать и удерживать",
+   "ex": "Touch and hold the icon.",
+   "exRu": "Нажми и удерживай значок."
+  },
+  {
+   "id": "sam-w-turn-on",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "to turn on",
+   "ru": "включать",
+   "ex": "Turn on Wi-Fi.",
+   "exRu": "Включи Wi-Fi.",
+   "sentenceFrames": [
+    {
+     "id": "wifi",
+     "verb": "turn on",
+     "third": "turns on",
+     "tail": "Wi-Fi every morning",
+     "ruVerb": [
+      "включаю",
+      "включаешь",
+      "включает",
+      "включаем",
+      "включают"
+     ],
+     "ruTail": "Wi-Fi каждое утро",
+     "requires": [
+      "sam-w-wifi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-turn-off",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "to turn off",
+   "ru": "выключать",
+   "ex": "Turn off Bluetooth.",
+   "exRu": "Выключи Bluetooth.",
+   "sentenceFrames": [
+    {
+     "id": "bluetooth",
+     "verb": "turn off",
+     "third": "turns off",
+     "tail": "Bluetooth at night",
+     "ruVerb": [
+      "выключаю",
+      "выключаешь",
+      "выключает",
+      "выключаем",
+      "выключают"
+     ],
+     "ruTail": "Bluetooth ночью",
+     "requires": [
+      "sam-w-bluetooth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sam-w-share",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Share",
+   "ru": "поделиться",
+   "ex": "Tap Share to send a photo.",
+   "exRu": "Нажми «Поделиться», чтобы отправить фото."
+  },
+  {
+   "id": "sam-w-quick-share",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Quick Share",
+   "ru": "быстрый обмен (функция Samsung)",
+   "ex": "Use Quick Share to send a file.",
+   "exRu": "Используй Quick Share, чтобы отправить файл.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "Quick Share",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "Quick Share",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "sam-w-low-battery",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Low battery",
+   "ru": "низкий заряд батареи",
+   "ex": "Charge your phone when the battery is low.",
+   "exRu": "Заряди телефон, когда батарея разряжена."
+  },
+  {
+   "id": "sam-w-charging",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Charging",
+   "ru": "зарядка (идёт)",
+   "ex": "My phone is charging.",
+   "exRu": "Мой телефон заряжается."
+  },
+  {
+   "id": "sam-w-no-service",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "No service",
+   "ru": "нет сети",
+   "ex": "My phone says No service.",
+   "exRu": "На телефоне написано «Нет сети»."
+  },
+  {
+   "id": "sam-w-missed-call",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Missed call",
+   "ru": "пропущенный вызов",
+   "ex": "I have a missed call.",
+   "exRu": "У меня пропущенный вызов."
+  },
+  {
+   "id": "sam-w-incoming-call",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Incoming call",
+   "ru": "входящий вызов",
+   "ex": "I have an incoming call.",
+   "exRu": "У меня входящий вызов."
+  },
+  {
+   "id": "sam-w-answer",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Answer",
+   "ru": "ответить на звонок",
+   "ex": "Answer the call.",
+   "exRu": "Ответь на звонок."
+  },
+  {
+   "id": "sam-w-decline",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "samsung1",
+   "en": "Decline",
+   "ru": "отклонить звонок",
+   "ex": "Decline the call.",
+   "exRu": "Отклони звонок."
   }
  ],
  "packs": {
@@ -3152,6 +4494,10 @@
   "travel1": {
    "title": "Быт и путешествия 1",
    "desc": "Кафе, покупки, транспорт, общение. Слова и фразы из повседневных ситуаций."
+  },
+  "samsung1": {
+   "title": "Samsung Galaxy / Android — интерфейс",
+   "desc": "One UI: язык, быстрые настройки, связь, звук, экран, батарея, приложения, разрешения, системные кнопки. Учим реальные английские названия и действия."
   }
  }
 }
