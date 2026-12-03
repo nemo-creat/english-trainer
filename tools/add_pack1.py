@@ -182,8 +182,8 @@ def main(path):
             data["cards"].append(card)
             have.add(cid)
             added += 1
-    data["packs"] = PACKS
-    data["updated"] = LESSON
+    data["packs"] = {**data.get("packs", {}), **PACKS}
+    data["updated"] = max(data.get("updated", LESSON), LESSON)
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("добавлено", added, "| всего карточек", len(data["cards"]))
 

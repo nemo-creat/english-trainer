@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-15",
+ "updated": "2026-12-03",
  "cards": [
   {
    "id": "w-software",
@@ -10,7 +10,24 @@
    "ru": "программа, программное обеспечение",
    "ex": "My software helps sellers.",
    "exRu": "Моя программа помогает продавцам.",
-   "note": "Пишется software: soft + ware, без лишней «e» на конце."
+   "note": "Пишется software: soft + ware, без лишней «e» на конце.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "the software",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "программу",
+     "requires": []
+    }
+   ]
   },
   {
    "id": "p-nicetomeet",
@@ -48,7 +65,26 @@
    "en": "seller",
    "ru": "продавец",
    "ex": "A seller checks sales every day.",
-   "exRu": "Продавец проверяет продажи каждый день."
+   "exRu": "Продавец проверяет продажи каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "help",
+     "verb": "help",
+     "third": "helps",
+     "tail": "the sellers",
+     "ruVerb": [
+      "помогаю",
+      "помогаешь",
+      "помогает",
+      "помогаем",
+      "помогают"
+     ],
+     "ruTail": "продавцам",
+     "requires": [
+      "w-help"
+     ]
+    }
+   ]
   },
   {
    "id": "p-workingnow",
@@ -89,7 +125,26 @@
    "en": "sales",
    "ru": "продажи",
    "ex": "My software shows sales.",
-   "exRu": "Моя программа показывает продажи."
+   "exRu": "Моя программа показывает продажи.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "sales every day",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "продажи каждый день",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
   },
   {
    "id": "p-helpssellers",
@@ -128,7 +183,26 @@
    "en": "profit",
    "ru": "прибыль",
    "ex": "It shows sales and profit.",
-   "exRu": "Она показывает продажи и прибыль."
+   "exRu": "Она показывает продажи и прибыль.",
+   "sentenceFrames": [
+    {
+     "id": "show",
+     "verb": "show",
+     "third": "shows",
+     "tail": "the profit",
+     "ruVerb": [
+      "показываю",
+      "показываешь",
+      "показывает",
+      "показываем",
+      "показывают"
+     ],
+     "ruTail": "прибыль",
+     "requires": [
+      "w-show"
+     ]
+    }
+   ]
   },
   {
    "id": "p-showsall",
@@ -171,6 +245,25 @@
    "exRu": "Я проверяю рекламу каждый день.",
    "alts": [
     "advertising"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "ads",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "рекламу",
+     "requires": [
+      "w-check"
+     ]
+    }
    ]
   },
   {
@@ -202,7 +295,26 @@
    "en": "stock",
    "ru": "остатки на складе",
    "ex": "I check stock every morning.",
-   "exRu": "Я проверяю остатки каждое утро."
+   "exRu": "Я проверяю остатки каждое утро.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "stock",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "остатки",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
   },
   {
    "id": "p-icheck",
@@ -233,6 +345,25 @@
    "note": "software / it / he / she + глагол-s: shows.",
    "alts": [
     "show"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "report",
+     "verb": "show",
+     "third": "shows",
+     "tail": "the report",
+     "ruVerb": [
+      "показываю",
+      "показываешь",
+      "показывает",
+      "показываем",
+      "показывают"
+     ],
+     "ruTail": "отчёт",
+     "requires": [
+      "w-report"
+     ]
+    }
    ]
   },
   {
@@ -263,6 +394,25 @@
    "note": "После help второй глагол без изменений: helps sellers work.",
    "alts": [
     "help"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "sellers",
+     "verb": "help",
+     "third": "helps",
+     "tail": "sellers",
+     "ruVerb": [
+      "помогаю",
+      "помогаешь",
+      "помогает",
+      "помогаем",
+      "помогают"
+     ],
+     "ruTail": "продавцам",
+     "requires": [
+      "w-seller"
+     ]
+    }
    ]
   },
   {
@@ -292,6 +442,25 @@
    "exRu": "Сначала я проверяю продажи.",
    "alts": [
     "check"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "sales",
+     "verb": "check",
+     "third": "checks",
+     "tail": "sales",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "продажи",
+     "requires": [
+      "w-sales"
+     ]
+    }
    ]
   },
   {
@@ -308,7 +477,26 @@
    "en": "logistics",
    "ru": "логистика",
    "ex": "I check logistics.",
-   "exRu": "Я проверяю логистику."
+   "exRu": "Я проверяю логистику.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "logistics",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "логистику",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
   },
   {
    "id": "p-whatwhendown",
@@ -328,6 +516,25 @@
    "alts": [
     "ad costs",
     "advertising costs"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "ad spend",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "расходы на рекламу",
+     "requires": [
+      "w-check"
+     ]
+    }
    ]
   },
   {
@@ -357,6 +564,25 @@
    "note": "Коротко: stats.",
    "alts": [
     "stats"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "the statistics",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "статистику",
+     "requires": [
+      "w-check"
+     ]
+    }
    ]
   },
   {
@@ -366,7 +592,26 @@
    "en": "report",
    "ru": "отчёт",
    "ex": "I check all the reports.",
-   "exRu": "Я проверяю все отчёты."
+   "exRu": "Я проверяю все отчёты.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "the report",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "отчёт",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
   },
   {
    "id": "w-daily",
@@ -376,7 +621,26 @@
    "ru": "ежедневно",
    "ex": "I use it daily.",
    "exRu": "Я пользуюсь этим ежедневно.",
-   "note": "Короче, чем every day."
+   "note": "Короче, чем every day.",
+   "sentenceFrames": [
+    {
+     "id": "work",
+     "verb": "work",
+     "third": "works",
+     "tail": "daily",
+     "ruVerb": [
+      "работаю",
+      "работаешь",
+      "работает",
+      "работаем",
+      "работают"
+     ],
+     "ruTail": "ежедневно",
+     "requires": [
+      "tr-w-work"
+     ]
+    }
+   ]
   },
   {
    "id": "w-godown",
@@ -418,7 +682,26 @@
    "en": "competitors",
    "ru": "конкуренты",
    "ex": "I check my competitors.",
-   "exRu": "Я проверяю своих конкурентов."
+   "exRu": "Я проверяю своих конкурентов.",
+   "sentenceFrames": [
+    {
+     "id": "check",
+     "verb": "check",
+     "third": "checks",
+     "tail": "the competitors",
+     "ruVerb": [
+      "проверяю",
+      "проверяешь",
+      "проверяет",
+      "проверяем",
+      "проверяют"
+     ],
+     "ruTail": "конкурентов",
+     "requires": [
+      "w-check"
+     ]
+    }
+   ]
   },
   {
    "id": "w-highprice",
@@ -455,7 +738,27 @@
    "ru": "баг, ошибка в программе",
    "ex": "Today I fixed small bugs.",
    "exRu": "Сегодня я исправил небольшие баги.",
-   "note": "bug (баг) ≠ bag (сумка). Произносится «баг», а не «бэг»."
+   "note": "bug (баг) ≠ bag (сумка). Произносится «баг», а не «бэг».",
+   "sentenceFrames": [
+    {
+     "id": "fix",
+     "verb": "fix",
+     "third": "fixes",
+     "tail": "small bugs",
+     "ruVerb": [
+      "исправляю",
+      "исправляешь",
+      "исправляет",
+      "исправляем",
+      "исправляют"
+     ],
+     "ruTail": "небольшие баги",
+     "requires": [
+      "w-fix",
+      "w-small"
+     ]
+    }
+   ]
   },
   {
    "id": "p-whatdoyoudo",
@@ -489,7 +792,26 @@
    "en": "mistake",
    "ru": "ошибка",
    "ex": "I fixed small mistakes.",
-   "exRu": "Я исправил небольшие ошибки."
+   "exRu": "Я исправил небольшие ошибки.",
+   "sentenceFrames": [
+    {
+     "id": "fix",
+     "verb": "fix",
+     "third": "fixes",
+     "tail": "mistakes",
+     "ruVerb": [
+      "исправляю",
+      "исправляешь",
+      "исправляет",
+      "исправляем",
+      "исправляют"
+     ],
+     "ruTail": "ошибки",
+     "requires": [
+      "w-fix"
+     ]
+    }
+   ]
   },
   {
    "id": "p-howwasday",
@@ -525,7 +847,27 @@
    "en": "small",
    "ru": "маленький, небольшой",
    "ex": "I fixed small bugs.",
-   "exRu": "Я исправил небольшие баги."
+   "exRu": "Я исправил небольшие баги.",
+   "sentenceFrames": [
+    {
+     "id": "bugs",
+     "verb": "fix",
+     "third": "fixes",
+     "tail": "small bugs every day",
+     "ruVerb": [
+      "исправляю",
+      "исправляешь",
+      "исправляет",
+      "исправляем",
+      "исправляют"
+     ],
+     "ruTail": "небольшие баги каждый день",
+     "requires": [
+      "w-fix",
+      "w-bug"
+     ]
+    }
+   ]
   },
   {
    "id": "p-dayWasNormal",
@@ -568,6 +910,25 @@
    "note": "Прошедшее время: fixed (+ed).",
    "alts": [
     "fix"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "bugs",
+     "verb": "fix",
+     "third": "fixes",
+     "tail": "bugs",
+     "ruVerb": [
+      "исправляю",
+      "исправляешь",
+      "исправляет",
+      "исправляем",
+      "исправляют"
+     ],
+     "ruTail": "баги",
+     "requires": [
+      "w-bug"
+     ]
+    }
    ]
   },
   {
@@ -763,6 +1124,25 @@
    "exRu": "Я хочу добавить новый график.",
    "alts": [
     "add"
+   ],
+   "sentenceFrames": [
+    {
+     "id": "feature",
+     "verb": "add",
+     "third": "adds",
+     "tail": "a new feature",
+     "ruVerb": [
+      "добавляю",
+      "добавляешь",
+      "добавляет",
+      "добавляем",
+      "добавляют"
+     ],
+     "ruTail": "новую функцию",
+     "requires": [
+      "w-feature"
+     ]
+    }
    ]
   },
   {
@@ -772,7 +1152,26 @@
    "en": "feature",
    "ru": "функция, возможность (в программе)",
    "ex": "I want to add a new feature.",
-   "exRu": "Я хочу добавить новую функцию."
+   "exRu": "Я хочу добавить новую функцию.",
+   "sentenceFrames": [
+    {
+     "id": "add",
+     "verb": "add",
+     "third": "adds",
+     "tail": "new features",
+     "ruVerb": [
+      "добавляю",
+      "добавляешь",
+      "добавляет",
+      "добавляем",
+      "добавляют"
+     ],
+     "ruTail": "новые функции",
+     "requires": [
+      "w-add"
+     ]
+    }
+   ]
   },
   {
    "id": "w-chart",
@@ -781,7 +1180,26 @@
    "en": "chart",
    "ru": "график, диаграмма",
    "ex": "I want to add a new chart.",
-   "exRu": "Я хочу добавить новый график."
+   "exRu": "Я хочу добавить новый график.",
+   "sentenceFrames": [
+    {
+     "id": "add",
+     "verb": "add",
+     "third": "adds",
+     "tail": "a chart",
+     "ruVerb": [
+      "добавляю",
+      "добавляешь",
+      "добавляет",
+      "добавляем",
+      "добавляют"
+     ],
+     "ruTail": "график",
+     "requires": [
+      "w-add"
+     ]
+    }
+   ]
   },
   {
    "id": "w-alert",
@@ -800,7 +1218,24 @@
    "ru": "приложение (на телефоне)",
    "ex": "I like the app.",
    "exRu": "Мне нравится приложение.",
-   "note": "Для небольшой программы на телефоне чаще говорят app. Software — «программное обеспечение» вообще, например Imabu software."
+   "note": "Для небольшой программы на телефоне чаще говорят app. Software — «программное обеспечение» вообще, например Imabu software.",
+   "sentenceFrames": [
+    {
+     "id": "use",
+     "verb": "use",
+     "third": "uses",
+     "tail": "the app",
+     "ruVerb": [
+      "использую",
+      "используешь",
+      "использует",
+      "используем",
+      "используют"
+     ],
+     "ruTail": "приложение",
+     "requires": []
+    }
+   ]
   },
   {
    "id": "w-impression",
@@ -1886,6 +2321,823 @@
    "alts": [
     "Drag the file here."
    ]
+  },
+  {
+   "id": "tr-w-drink",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to drink",
+   "ru": "пить",
+   "ex": "I drink tea every morning.",
+   "exRu": "Я пью чай каждое утро.",
+   "sentenceFrames": [
+    {
+     "id": "water",
+     "verb": "drink",
+     "third": "drinks",
+     "tail": "water",
+     "ruVerb": [
+      "пью",
+      "пьёшь",
+      "пьёт",
+      "пьём",
+      "пьют"
+     ],
+     "ruTail": "воду",
+     "requires": [
+      "tr-w-water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-coffee",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "coffee",
+   "ru": "кофе",
+   "ex": "I drink coffee every day.",
+   "exRu": "Я пью кофе каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "drink",
+     "verb": "drink",
+     "third": "drinks",
+     "tail": "coffee every day",
+     "ruVerb": [
+      "пью",
+      "пьёшь",
+      "пьёт",
+      "пьём",
+      "пьют"
+     ],
+     "ruTail": "кофе каждый день",
+     "requires": [
+      "tr-w-drink"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-tea",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "tea",
+   "ru": "чай",
+   "ex": "I drink tea for breakfast.",
+   "exRu": "Я пью чай на завтрак.",
+   "sentenceFrames": [
+    {
+     "id": "drink",
+     "verb": "drink",
+     "third": "drinks",
+     "tail": "tea for breakfast",
+     "ruVerb": [
+      "пью",
+      "пьёшь",
+      "пьёт",
+      "пьём",
+      "пьют"
+     ],
+     "ruTail": "чай на завтрак",
+     "requires": [
+      "tr-w-drink",
+      "tr-w-breakfast"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-water",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "water",
+   "ru": "вода",
+   "ex": "I need some water.",
+   "exRu": "Мне нужна вода.",
+   "sentenceFrames": [
+    {
+     "id": "drink",
+     "verb": "drink",
+     "third": "drinks",
+     "tail": "water every morning",
+     "ruVerb": [
+      "пью",
+      "пьёшь",
+      "пьёт",
+      "пьём",
+      "пьют"
+     ],
+     "ruTail": "воду каждое утро",
+     "requires": [
+      "tr-w-drink"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-eat",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to eat",
+   "ru": "есть, кушать",
+   "ex": "I eat breakfast at home.",
+   "exRu": "Я завтракаю дома.",
+   "sentenceFrames": [
+    {
+     "id": "food",
+     "verb": "eat",
+     "third": "eats",
+     "tail": "food at home",
+     "ruVerb": [
+      "ем",
+      "ешь",
+      "ест",
+      "едим",
+      "едят"
+     ],
+     "ruTail": "еду дома",
+     "requires": [
+      "tr-w-food"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-breakfast",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "breakfast",
+   "ru": "завтрак",
+   "ex": "I have breakfast at eight.",
+   "exRu": "Я завтракаю в восемь.",
+   "sentenceFrames": [
+    {
+     "id": "have",
+     "verb": "have",
+     "third": "has",
+     "tail": "breakfast at eight",
+     "ruVerb": [
+      "завтракаю",
+      "завтракаешь",
+      "завтракает",
+      "завтракаем",
+      "завтракают"
+     ],
+     "ruTail": "в восемь",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "tr-w-buy",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to buy",
+   "ru": "покупать",
+   "ex": "I buy food every day.",
+   "exRu": "Я покупаю еду каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "food",
+     "verb": "buy",
+     "third": "buys",
+     "tail": "food every day",
+     "ruVerb": [
+      "покупаю",
+      "покупаешь",
+      "покупает",
+      "покупаем",
+      "покупают"
+     ],
+     "ruTail": "еду каждый день",
+     "requires": [
+      "tr-w-food"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-food",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "food",
+   "ru": "еда",
+   "ex": "I buy food at the supermarket.",
+   "exRu": "Я покупаю еду в супермаркете.",
+   "sentenceFrames": [
+    {
+     "id": "buy",
+     "verb": "buy",
+     "third": "buys",
+     "tail": "food at the supermarket",
+     "ruVerb": [
+      "покупаю",
+      "покупаешь",
+      "покупает",
+      "покупаем",
+      "покупают"
+     ],
+     "ruTail": "еду в супермаркете",
+     "requires": [
+      "tr-w-buy",
+      "tr-w-supermarket"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-want",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to want",
+   "ru": "хотеть",
+   "ex": "I want some coffee.",
+   "exRu": "Я хочу кофе.",
+   "sentenceFrames": [
+    {
+     "id": "coffee",
+     "verb": "want",
+     "third": "wants",
+     "tail": "some coffee",
+     "ruVerb": [
+      "хочу",
+      "хочешь",
+      "хочет",
+      "хотим",
+      "хотят"
+     ],
+     "ruTail": "кофе",
+     "requires": [
+      "tr-w-coffee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-need",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to need",
+   "ru": "нуждаться, нуждаться в чём-то",
+   "ex": "I need some water.",
+   "exRu": "Мне нужна вода.",
+   "sentenceFrames": [
+    {
+     "id": "water",
+     "verb": "need",
+     "third": "needs",
+     "tail": "some water",
+     "ruVerb": [
+      "нуждаюсь",
+      "нуждаешься",
+      "нуждается",
+      "нуждаемся",
+      "нуждаются"
+     ],
+     "ruTail": "в воде",
+     "requires": [
+      "tr-w-water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-speak",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to speak",
+   "ru": "говорить (на языке)",
+   "ex": "I speak English.",
+   "exRu": "Я говорю по-английски.",
+   "sentenceFrames": [
+    {
+     "id": "english",
+     "verb": "speak",
+     "third": "speaks",
+     "tail": "English",
+     "ruVerb": [
+      "говорю",
+      "говоришь",
+      "говорит",
+      "говорим",
+      "говорят"
+     ],
+     "ruTail": "по-английски",
+     "requires": [
+      "tr-w-english"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-english",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "English",
+   "ru": "английский язык",
+   "ex": "I learn English every day.",
+   "exRu": "Я учу английский каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "learn",
+     "verb": "learn",
+     "third": "learns",
+     "tail": "English every day",
+     "ruVerb": [
+      "учу",
+      "учишь",
+      "учит",
+      "учим",
+      "учат"
+     ],
+     "ruTail": "английский каждый день",
+     "requires": [
+      "tr-w-learn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-understand",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to understand",
+   "ru": "понимать",
+   "ex": "I understand you.",
+   "exRu": "Я понимаю тебя.",
+   "sentenceFrames": [
+    {
+     "id": "english",
+     "verb": "understand",
+     "third": "understands",
+     "tail": "English",
+     "ruVerb": [
+      "понимаю",
+      "понимаешь",
+      "понимает",
+      "понимаем",
+      "понимают"
+     ],
+     "ruTail": "английский",
+     "requires": [
+      "tr-w-english"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-pay",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to pay",
+   "ru": "платить",
+   "ex": "I pay by card.",
+   "exRu": "Я плачу картой.",
+   "sentenceFrames": [
+    {
+     "id": "card",
+     "verb": "pay",
+     "third": "pays",
+     "tail": "by card",
+     "ruVerb": [
+      "плачу",
+      "платишь",
+      "платит",
+      "платим",
+      "платят"
+     ],
+     "ruTail": "картой",
+     "requires": [
+      "tr-w-card"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-card",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "card",
+   "ru": "карта (банковская)",
+   "ex": "I pay by card.",
+   "exRu": "Я плачу картой.",
+   "sentenceFrames": [
+    {
+     "id": "pay",
+     "verb": "pay",
+     "third": "pays",
+     "tail": "by card every day",
+     "ruVerb": [
+      "плачу",
+      "платишь",
+      "платит",
+      "платим",
+      "платят"
+     ],
+     "ruTail": "картой каждый день",
+     "requires": [
+      "tr-w-pay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-hotel",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "hotel",
+   "ru": "отель",
+   "ex": "I stay at a hotel.",
+   "exRu": "Я останавливаюсь в отеле.",
+   "sentenceFrames": [
+    {
+     "id": "stay",
+     "verb": "stay",
+     "third": "stays",
+     "tail": "at a hotel",
+     "ruVerb": [
+      "останавливаюсь",
+      "останавливаешься",
+      "останавливается",
+      "останавливаемся",
+      "останавливаются"
+     ],
+     "ruTail": "в отеле",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "tr-w-restaurant",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "restaurant",
+   "ru": "ресторан",
+   "ex": "I eat at a restaurant.",
+   "exRu": "Я ем в ресторане.",
+   "sentenceFrames": [
+    {
+     "id": "eat",
+     "verb": "eat",
+     "third": "eats",
+     "tail": "at a restaurant",
+     "ruVerb": [
+      "ем",
+      "ешь",
+      "ест",
+      "едим",
+      "едят"
+     ],
+     "ruTail": "в ресторане",
+     "requires": [
+      "tr-w-eat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-learn",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to learn",
+   "ru": "учить, изучать",
+   "ex": "I learn English every day.",
+   "exRu": "Я учу английский каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "english",
+     "verb": "learn",
+     "third": "learns",
+     "tail": "English at home",
+     "ruVerb": [
+      "учу",
+      "учишь",
+      "учит",
+      "учим",
+      "учат"
+     ],
+     "ruTail": "английский дома",
+     "requires": [
+      "tr-w-english"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-w-work",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to work",
+   "ru": "работать",
+   "ex": "I work every day.",
+   "exRu": "Я работаю каждый день.",
+   "sentenceFrames": [
+    {
+     "id": "daily",
+     "verb": "work",
+     "third": "works",
+     "tail": "every day",
+     "ruVerb": [
+      "работаю",
+      "работаешь",
+      "работает",
+      "работаем",
+      "работают"
+     ],
+     "ruTail": "каждый день",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "tr-w-walk",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "to walk",
+   "ru": "ходить пешком, гулять",
+   "ex": "I walk every morning.",
+   "exRu": "Я гуляю каждое утро.",
+   "sentenceFrames": [
+    {
+     "id": "morning",
+     "verb": "walk",
+     "third": "walks",
+     "tail": "every morning",
+     "ruVerb": [
+      "гуляю",
+      "гуляешь",
+      "гуляет",
+      "гуляем",
+      "гуляют"
+     ],
+     "ruTail": "каждое утро",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "tr-w-usually",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "usually",
+   "ru": "обычно",
+   "ex": "I usually drink tea.",
+   "exRu": "Я обычно пью чай."
+  },
+  {
+   "id": "tr-w-nearby",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "nearby",
+   "ru": "поблизости",
+   "ex": "Is there an ATM nearby?",
+   "exRu": "Есть ли поблизости банкомат?"
+  },
+  {
+   "id": "tr-w-pharmacy",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "pharmacy",
+   "ru": "аптека",
+   "ex": "Where is the nearest pharmacy?",
+   "exRu": "Где ближайшая аптека?"
+  },
+  {
+   "id": "tr-w-atm",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "ATM",
+   "ru": "банкомат",
+   "ex": "Is there an ATM nearby?",
+   "exRu": "Есть ли поблизости банкомат?"
+  },
+  {
+   "id": "tr-w-supermarket",
+   "type": "word",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "supermarket",
+   "ru": "супермаркет",
+   "ex": "Where is the nearest supermarket?",
+   "exRu": "Где ближайший супермаркет?",
+   "sentenceFrames": [
+    {
+     "id": "buy",
+     "verb": "buy",
+     "third": "buys",
+     "tail": "food at the supermarket every day",
+     "ruVerb": [
+      "покупаю",
+      "покупаешь",
+      "покупает",
+      "покупаем",
+      "покупают"
+     ],
+     "ruTail": "еду в супермаркете каждый день",
+     "requires": [
+      "tr-w-buy",
+      "tr-w-food"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-p-bananas",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Can I have some bananas, please?",
+   "ru": "Можно мне бананов, пожалуйста?",
+   "note": "Вежливая просьба: Can I have + предмет?"
+  },
+  {
+   "id": "tr-p-slowly",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Can you speak more slowly, please?",
+   "ru": "Можешь говорить медленнее, пожалуйста?",
+   "note": "more slowly — медленнее.",
+   "alts": [
+    "Can you speak slower, please?",
+    "Could you speak more slowly, please?"
+   ]
+  },
+  {
+   "id": "tr-p-repeat",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Can you repeat that, please?",
+   "ru": "Можешь повторить это, пожалуйста?",
+   "note": "После can глагол без to.",
+   "alts": [
+    "Could you repeat that, please?",
+    "Can you say that again, please?"
+   ]
+  },
+  {
+   "id": "tr-p-dontunderstand",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "I don't understand.",
+   "ru": "Я не понимаю.",
+   "note": "don't + глагол.",
+   "alts": [
+    "I do not understand."
+   ]
+  },
+  {
+   "id": "tr-p-coffee",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "I'd like a cold coffee without sugar.",
+   "ru": "Я бы хотел холодный кофе без сахара.",
+   "note": "without — без.",
+   "alts": [
+    "I would like a cold coffee without sugar.",
+    "I'd like cold coffee without sugar."
+   ]
+  },
+  {
+   "id": "tr-p-milk",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Without milk, please.",
+   "ru": "Без молока, пожалуйста.",
+   "note": "without + существительное."
+  },
+  {
+   "id": "tr-p-ice",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "With ice, please.",
+   "ru": "Со льдом, пожалуйста.",
+   "note": "with — с."
+  },
+  {
+   "id": "tr-p-thatsall",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "That's all, thanks.",
+   "ru": "Это всё, спасибо.",
+   "note": "That's all — это всё.",
+   "alts": [
+    "That is all, thank you.",
+    "That's all, thank you."
+   ]
+  },
+  {
+   "id": "tr-p-pay",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Can I pay by card?",
+   "ru": "Могу я оплатить картой?",
+   "note": "by card — картой.",
+   "alts": [
+    "Can I pay with a card?"
+   ]
+  },
+  {
+   "id": "tr-p-pharmacy",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Where is the nearest pharmacy?",
+   "ru": "Где ближайшая аптека?",
+   "note": "Where is + место?",
+   "alts": [
+    "Where's the nearest pharmacy?"
+   ]
+  },
+  {
+   "id": "tr-p-atm",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Is there an ATM nearby?",
+   "ru": "Есть ли поблизости банкомат?",
+   "note": "Is there + предмет?",
+   "alts": [
+    "Is there an ATM near here?"
+   ]
+  },
+  {
+   "id": "tr-p-restaurant",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Is there a good restaurant nearby?",
+   "ru": "Есть ли поблизости хороший ресторан?",
+   "note": "Is there + предмет + nearby?",
+   "alts": [
+    "Is there a good restaurant near here?"
+   ]
+  },
+  {
+   "id": "tr-p-supermarket",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "Where is the nearest supermarket?",
+   "ru": "Где ближайший супермаркет?",
+   "note": "Where is + место?",
+   "alts": [
+    "Where's the nearest supermarket?"
+   ]
+  },
+  {
+   "id": "tr-p-tea",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "I usually drink tea for breakfast.",
+   "ru": "Я обычно пью чай на завтрак.",
+   "note": "usually перед смысловым глаголом."
+  },
+  {
+   "id": "tr-p-learn",
+   "type": "phrase",
+   "lesson": "2026-12-03",
+   "pack": "travel1",
+   "en": "I'm learning English now.",
+   "ru": "Я сейчас учу английский.",
+   "note": "am + learning.",
+   "alts": [
+    "I am learning English now.",
+    "I'm learning English right now."
+   ]
   }
  ],
  "packs": {
@@ -1896,6 +3148,10 @@
   "ui1": {
    "title": "Интерфейс и техника 1",
    "desc": "Слова и сообщения из Claude Desktop, Windows и Android: кнопки, настройки, ошибки, обновления."
+  },
+  "travel1": {
+   "title": "Быт и путешествия 1",
+   "desc": "Кафе, покупки, транспорт, общение. Слова и фразы из повседневных ситуаций."
   }
  }
 }

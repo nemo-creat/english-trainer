@@ -18,3 +18,28 @@ assert.equal(p.checkBuild(['I','check','sales'],'I check sales',false),true);
 assert.equal(p.checkBuild(['sales','I','check'],'I check sales',false),false);
 assert.deepEqual(p.normalizeState({train:{a:{ok:1,bad:0}}}).sentence,{});
 console.log('English Trainer regression tests passed');
+
+const tasks=p.sentenceTasks(cards,{cards:{}},{});
+assert.ok(tasks.length>500);
+assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
+for(const t of tasks){
+ assert.ok(t.answer && t.ru && t.wordIds.every(id=>cards.some(c=>c.id===id)));
+ assert.equal(p.checkText(t.answer,[t.answer].concat(t.alts),false),'ok');
+ if(t.form==='question') assert.ok(/^(Do|Does) /.test(t.answer) && t.answer.endsWith('?'));
+ if(t.form==='negative') assert.ok(/\b(do|does) not\b/.test(t.answer));
+}
+const picked=p.selectSentenceTasks(tasks,{generated:{},weak:{}},10,()=>0.4);
+assert.equal(picked.length,10);
+assert.equal(new Set(picked.map(t=>p.canon(t.answer))).size,10);
+assert.equal(new Set(picked.map(t=>t.form)).size,3);
+const frame=tasks.find(t=>t.id==='gen:tr-w-breakfast:have:he:positive');
+assert.equal(frame.answer,'He has breakfast at eight.');
+assert.equal(tasks.find(t=>t.id==='gen:tr-w-breakfast:have:he:question').answer,'Does he have breakfast at eight?');
+const disabled=p.sentenceTasks(cards,{cards:{}},{travel1:false});
+assert.ok(disabled.every(t=>!t.wordIds.some(id=>id.startsWith('tr-'))));
+const old=p.normalizeState({cards:{a:{stage:2}},train:{a:{ok:1,bad:0}}});
+assert.equal(old.cards.a.stage,2);
+assert.deepEqual(old.generated,{});
+assert.deepEqual(old.generatedBuild,{});
+assert.deepEqual(old.generatedType,{});
+console.log('Generated sentence tests passed');

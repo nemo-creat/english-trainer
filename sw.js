@@ -1,6 +1,6 @@
 'use strict';
 // Офлайн-кэш. cards.json — сначала сеть (чтобы новые карточки появлялись сразу), остальное — из кэша с фоновым обновлением.
-const CACHE = 'english-trainer-v3';
+const CACHE = 'english-trainer-v4';
 const SHELL = [
   './',
   './index.html',

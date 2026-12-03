@@ -178,7 +178,10 @@
       extra: (s && s.extra) || {},
       drills: (s && s.drills) || {},   // прогресс упражнений по правилам: id -> {ok, bad, last}
       train: (s && s.train) || {},
-      sentence: (s && s.sentence) || {}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
+      sentence: (s && s.sentence) || {},
+      generated: (s && s.generated) || {},
+      generatedBuild: (s && s.generatedBuild) || {},
+      generatedType: (s && s.generatedType) || {}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
       weak: (s && s.weak) || {},       // слабые места: 'r:<глава>' или 'w:<слово>' -> {k, ch, w, bad, ok, last, ex}
       used: (s && s.used) || {}        // сколько раз слово использовано в собранных предложениях: id -> n
     };
@@ -232,6 +235,64 @@
   function checkBuild(tokens, answer, byLetters) {
     var joined = tokens.join(byLetters ? '' : ' ');
     return checkText(joined, [answer], false) === 'ok';
+  }
+
+
+  /* Present Simple: проверенные лексические рамки лежат в самих карточках.
+     Генератор меняет лицо, форму глагола и тип предложения, не склеивая произвольные слова. */
+  var SENTENCE_SUBJECTS = [
+    ['I','я',0,false], ['you','ты',1,false], ['he','он',2,true],
+    ['she','она',2,true], ['we','мы',3,false], ['they','они',4,false]
+  ];
+  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function sentenceTasks(pool, progress, packs) {
+    var available = Object.create(null);
+    pool.forEach(function(c){ available[c.id] = c; });
+    var tasks = [];
+    pool.forEach(function(c) {
+      if (!packOn(c,packs) && !(progress.cards || {})[c.id]) return;
+      (c.sentenceFrames || []).forEach(function(f) {
+        if (!f.id || !f.verb || !f.third || !Array.isArray(f.ruVerb) || f.ruVerb.length !== 5) return;
+        var deps = [c.id].concat(f.requires || []);
+        if (!deps.every(function(id){return available[id] && (packOn(available[id],packs) || (progress.cards || {})[id]);})) return;
+        var fresh = deps.some(function(id){return !(progress.cards || {})[id];});
+        SENTENCE_SUBJECTS.forEach(function(sub) {
+          ['positive','negative','question'].forEach(function(form) {
+            var aux = sub[3] ? 'does' : 'do', third = sub[3] ? f.third : f.verb;
+            var en = form === 'positive' ? sub[0] + ' ' + third : form === 'negative' ? sub[0] + ' ' + aux + ' not ' + f.verb : aux + ' ' + sub[0] + ' ' + f.verb;
+            en = capitalize(en + (f.tail ? ' ' + f.tail : '')) + (form === 'question' ? '?' : '.');
+            var ru = capitalize(sub[1] + ' ' + (form === 'negative' ? 'не ' : '') + f.ruVerb[sub[2]] + (f.ruTail ? ' ' + f.ruTail : '')) + (form === 'question' ? '?' : '.');
+            var ch = form === 'question' ? 6 : form === 'negative' ? 7 : 2;
+            var why = form === 'question' ? 'Вопрос: Do/Does + подлежащее + глагол без -s.' : form === 'negative' ? 'Отрицание: подлежащее + do/does not + глагол без -s.' : sub[3] ? 'Present Simple: с he/she к глаголу добавляем -s/-es (или особую форму).' : 'Present Simple: с I/you/we/they глагол в обычной форме.';
+            var alts = [];
+            if (form === 'negative') alts.push(en.replace(/\bdo not\b/,"don't").replace(/\bdoes not\b/,"doesn't"));
+            if (/ every day\.$/.test(en)) alts.push(en.replace(/ every day\.$/,' daily.'));
+            tasks.push({id:'gen:'+c.id+':'+f.id+':'+sub[0]+':'+form,card:c,answer:en,ru:ru,form:form,ch:ch,why:why,alts:alts,fresh:fresh,wordIds:deps});
+          });
+        });
+      });
+    });
+    return tasks;
+  }
+  function selectSentenceTasks(tasks, progress, n, rng) {
+    rng = rng || Math.random;
+    var history = progress.generated || {}, weak = progress.weak || {}, selected = [], used = Object.create(null), anchors = Object.create(null);
+    function score(t) {
+      var r = history[t.id], w = weak['r:'+t.ch], wr = weak['w:'+t.card.en.toLowerCase()];
+      return (r ? r.bad*2-r.ok*0.7 : 1.5) + Math.max(0,w ? w.bad*2-w.ok : 0)*0.25 + Math.max(0,wr ? wr.bad*2-wr.ok : 0)*0.2 + rng()*2;
+    }
+    var ranked = tasks.map(function(t){return {t:t,s:score(t)};}).sort(function(a,b){return b.s-a.s;}).map(function(x){return x.t;});
+    var forms = ['positive','negative','question'];
+    function take(fresh,form,distinct) {
+      var t = ranked.find(function(t){return t.fresh===fresh && (!form || t.form===form) && !used[canon(t.answer)] && (!distinct || !anchors[t.card.id]);});
+      if (!t) return false;
+      selected.push(t); used[canon(t.answer)]=true; anchors[t.card.id]=true; return true;
+    }
+    var reviewN = Math.max(0,n-Math.min(3,n));
+    for(var i=0;i<reviewN;i++) if(!take(false,forms[i%3],true) && !take(false,null,true) && !take(false,forms[i%3],false) && !take(false,null,false)) break;
+    for(var j=selected.length;j<n;j++) if(!take(true,forms[j%3],true) && !take(true,null,true) && !take(true,forms[j%3],false) && !take(true,null,false)) break;
+    while(selected.length<n && (take(false,null,true)||take(false,null,false)||take(true,null,true)||take(true,null,false))) {}
+    return shuffle(selected,rng);
   }
 
   function chapterStats(drills, prog) {
@@ -438,6 +499,7 @@
     var rules = wl.filter(function (x) { return x.e.k === 'r'; }).slice(0, 5);
     var wds = wl.filter(function (x) { return x.e.k === 'w'; }).slice(0, 8);
     L.push('');
+    ['generatedBuild','generatedType'].forEach(function(k){var recs=Object.values(st[k] || {}), ok=0,bad=0;recs.forEach(function(r){ok+=r.ok;bad+=r.bad;});L.push((k==='generatedBuild'?'Сборка новых предложений':'Самостоятельный ввод')+': '+ok+' верно / '+bad+' ошибок.');});
     L.push('Слабые правила (по главам учебника):');
     if (!rules.length) L.push('  — пока нет данных.');
     rules.forEach(function (x) {
@@ -467,6 +529,7 @@
 
   var pure = {
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
+    sentenceTasks: sentenceTasks, selectSentenceTasks: selectSentenceTasks,
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
@@ -1094,9 +1157,26 @@
     return shuffle(items).slice(0, 14);
   }
 
+
+  function generatedItem(task, kind) {
+    var it = {id:task.id, store:'generated', origKind:kind, task:task, card:task.card,
+      kind:kind==='generatedBuild'?'build':'type', ru:task.ru, answer:task.answer,
+      alts:task.alts, why:task.why, tag:'Present Simple · '+({positive:'утверждение',negative:'отрицание',question:'вопрос'}[task.form]),
+      prompt:kind==='generatedBuild'?'Собери предложение':'Напиши предложение по-английски'};
+    if (task.fresh) it.tag += ' · новая лексика';
+    if (it.kind==='build') {
+      // Берём раздельное do/does not: плитки всегда позволяют собрать эталон.
+      var extra = task.form==='positive' ? [] : [task.answer.toLowerCase().indexOf('does')!==-1?'do':'does'];
+      it.tiles=makeTiles(task.answer,extra,false);it.picked=[];it.byLetters=false;
+    }
+    return it;
+  }
+
   function startTraining(kind, ch) {
     var items = [], list;
-    if (kind === 'weak') {
+    if (kind === 'generatedBuild' || kind === 'generatedType') {
+      items = selectSentenceTasks(sentenceTasks(wordPool(),state,settings.packs),state,10).map(function(t){return generatedItem(t,kind);});
+    } else if (kind === 'weak') {
       items = buildWeakItems();
       if (!items.length) { toast(visibleWeak().length ? 'Для этих слабых мест пока нет упражнений' : 'Слабых мест пока нет 👍'); return; }
     } else if (kind === 'rules' || kind === 'mistakes' || kind === 'chapter') {
@@ -1143,6 +1223,11 @@
     var r = store[it.id] || (store[it.id] = { ok: 0, bad: 0, last: day });
     if (ok) r.ok++; else r.bad++;
     r.last = day;
+    if (it.task) {
+      var skills = state[it.origKind], skill = skills[it.id] || (skills[it.id] = {ok:0,bad:0,last:day});
+      if (ok) skill.ok++; else skill.bad++;
+      skill.last=day;
+    }
     state.days[day] = (state.days[day] || 0) + 1;
     saveJSON(LS.progress, state);
     if (ok) ts.stats.ok++; else { ts.stats.bad++; ts.wrong.push(it); }
@@ -1151,7 +1236,11 @@
   function diagForItem(it, ok, given) {
     if (ok) return null;
     var d = it.d, issues = [];
-    if (it.store === 'drills') {
+    if (it.task) {
+      if (given) issues=diagnose(given,[it.answer].concat(it.alts || []),known()).issues;
+      issues=issues.map(function(i){if(i.t==='rule' && (i.ch===1 || i.ch===6) && it.task.form!=='positive') return Object.assign({},i,{ch:it.task.ch,note:it.why});return i;});
+      if (!issues.length) issues=[{t:'rule',ch:it.task.ch,note:it.why,got:given||'',want:it.answer}];
+    } else if (it.store === 'drills') {
       var cat = d.cat || 'rule';
       if (it.kind === 'choice') {
         issues = cat === 'rule' ? [{ t: 'rule', ch: d.ch, note: '', got: given, want: it.answer }]
@@ -1180,11 +1269,12 @@
       it.diag = diagForItem(it, ok, given);
       if (!it.counted) {
         if (!ok) noteIssues(it.diag);
+        else if (it.task) { noteOk('r:'+it.task.ch); noteOk('w:'+it.card.en.toLowerCase()); }
         else noteOk(it.store === 'drills' ? ((it.d.cat || 'rule') === 'rule' ? 'r:' + it.d.ch : 'w:' + String(it.answer).toLowerCase())
           : 'w:' + it.card.en.toLowerCase());
       }
     }
-    if (ok && it.origKind === 'sentence' && !it.counted) { state.used[it.card.id] = (state.used[it.card.id] || 0) + 1; saveState(); }
+    if (ok && !close && (it.origKind === 'sentence' || it.task) && !it.counted) { state.used[it.card.id] = (state.used[it.card.id] || 0) + 1; saveState(); }
     record(it, ok);
     ts.step = 'result';
     render();
@@ -1241,6 +1331,7 @@
     var pool = wordPool();
     var items = ts.wrong.map(function (it) {
       if (it.store === 'drills') return drillItem(it.d);
+      if (it.task) return generatedItem(it.task,it.origKind);
       return wordItem(it.origKind === 'assemble' && !assembleOk(it.card) ? 'en2ru' : (it.origKind || 'en2ru'), it.card, pool);
     });
     ts = { kind: ts.kind, ch: ts.ch, items: items, total: items.length, done: 0, step: 'ask', stats: { ok: 0, bad: 0 }, wrong: [] };
@@ -1327,6 +1418,9 @@
       h += '</div></div>';
     }
 
+    h += '<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря. Present Simple: утверждения, отрицания, вопросы. Приоритет знакомым словам и ошибкам; добавляем новую лексику.</p><div class="stack">' +
+      '<button class="btn primary" data-act="tstart" data-kind="generatedBuild">🧩 Собрать из слов</button>' +
+      '<button class="btn" data-act="tstart" data-kind="generatedType">⌨️ Написать самостоятельно</button></div></div>';
     var src = wordSource(), all = wordPool();
     h += '<div class="panel"><h2>Слова</h2><p class="muted small">Берём слова, которые ты уже видел в приложении (' +
       src.length + ' из ' + all.length + '). Чаще попадаются те, где были ошибки.</p><div class="stack">';
@@ -1347,7 +1441,8 @@
       (!r.ok && r.given ? '<div class="small muted" style="font-weight:400">Ты ответил: ' + esc(r.given) + '</div>' : '') + '</div>';
     if (!r.ok || r.close) h += diagHTML(it.diag);
     if (it.why) h += '<div class="note" style="margin-top:0">' + esc(it.why) + '</div>';
-    if (it.card) h += answerBlock(it.card);
+    if (it.task) h += '<div class="line"><div class="big">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>';
+    else if (it.card) h += answerBlock(it.card);
     return h;
   }
 
@@ -1603,7 +1698,7 @@
       try {
         var data = JSON.parse(reader.result);
         if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
+        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
         state = normalizeState(data);
         saveJSON(LS.progress, state);
         toast('Прогресс загружен');
