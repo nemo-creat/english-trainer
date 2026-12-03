@@ -1,6 +1,6 @@
 'use strict';
 // Network first for application files. Offline cache never touches localStorage.
-const CACHE = 'english-trainer-v16';
+const CACHE = 'english-trainer-v17';
 const SCOPE = new URL(self.registration.scope);
 const SHELL = ['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./cards.json','./drills.json','./lexicon.json'];
 self.addEventListener('install', e => {

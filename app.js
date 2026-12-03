@@ -276,9 +276,69 @@
     return 'type';
   }
 
+
+  var STUDY_IDLE_MS=90000,VISIT_GAP_MS=30*60*1000,STUDY_TICK_MS=5000,STUDY_GOAL_MS=15*60000;
+  function normalizeEngagement(value){
+    var out={days:{},lastSeen:0};
+    if(!value||typeof value!=='object')return out;
+    if(Number.isFinite(value.lastSeen)&&value.lastSeen>0)out.lastSeen=value.lastSeen;
+    Object.keys(value.days||{}).forEach(function(k){
+      var x=value.days[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!x||typeof x!=='object')return;
+      out.days[k]={ms:Math.max(0,Math.min(86400000,Number(x.ms)||0)),visits:Math.max(0,Math.min(2880,Math.floor(Number(x.visits)||0)))};
+    });
+    return out;
+  }
+  function engagementDay(e,day){return e.days[day]||(e.days[day]={ms:0,visits:0});}
+  function visitTouch(e,now){
+    if(!Number.isFinite(now)||now<=0)return false;
+    var newVisit=!e.lastSeen||now-e.lastSeen>=VISIT_GAP_MS;
+    if(newVisit)engagementDay(e,fmtDate(new Date(now))).visits++;
+    // A clock correction must not create another visit or freeze the counter in the future.
+    e.lastSeen=now;
+    return newVisit;
+  }
+  function recordStudyTime(e,start,end,lastInteraction,eligible){
+    if(!eligible||!Number.isFinite(start)||!Number.isFinite(end)||!Number.isFinite(lastInteraction)||end<=start||end-start>15000)return 0;
+    // Do not count a delayed timer after a frozen tab or device sleep.
+    var until=Math.min(end,lastInteraction+STUDY_IDLE_MS);
+    if(until<=start)return 0;
+    var cur=start;
+    while(cur<until){
+      var d=new Date(cur),day=fmtDate(d),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime();
+      var next=Math.min(until,mid);if(next<=cur)break;
+      var row=engagementDay(e,day);row.ms=Math.min(86400000,row.ms+next-cur);cur=next;
+    }
+    return cur-start;
+  }
+  function timeLabel(ms){
+    var minutes=Math.floor(Math.max(0,ms||0)/60000);
+    if(!minutes)return ms>0?'меньше 1 мин':'0 мин';
+    var hours=Math.floor(minutes/60);return hours?hours+' ч '+(minutes%60)+' мин':minutes+' мин';
+  }
+  function engagementSummary(e,day){
+    var rows=e.days||{},total=0,visits=0,studyDays=0;
+    Object.keys(rows).forEach(function(k){var x=rows[k];total+=x.ms;visits+=x.visits;if(x.ms>=60000)studyDays++;});
+    var week=[];
+    for(var i=6;i>=0;i--){var key=addDays(day,-i),r=rows[key]||{ms:0,visits:0};week.push({day:key,ms:r.ms,visits:r.visits});}
+    var today=rows[day]||{ms:0,visits:0},weekMs=week.reduce(function(n,r){return n+r.ms;},0);
+    return {totalMs:total,totalVisits:visits,studyDays:studyDays,todayMs:today.ms,todayVisits:today.visits,week:week,weekMs:weekMs};
+  }
+  function studyMilestones(a){
+    return [
+      {title:'Первый шаг',hint:'Первое посещение',done:a.totalVisits>=1},
+      {title:'15 минут для себя',hint:'15 минут занятий всего',done:a.totalMs>=15*60000},
+      {title:'Час английского',hint:'1 час занятий всего',done:a.totalMs>=60*60000},
+      {title:'Формирую привычку',hint:'3 дня занятий (от 1 минуты)',done:a.studyDays>=3},
+      {title:'10 возвращений',hint:'10 посещений',done:a.totalVisits>=10},
+      {title:'Пять часов практики',hint:'5 часов занятий всего',done:a.totalMs>=5*60*60000},
+      {title:'Моя неделя',hint:'7 дней занятий (от 1 минуты)',done:a.studyDays>=7}
+    ];
+  }
+
   function normalizeState(s) {
     return {
       v: 1,
+      engagement:normalizeEngagement(s&&s.engagement),
       cards: (s && s.cards) || {},
       days: (s && s.days) || {},
       extra: (s && s.extra) || {},
@@ -865,6 +925,8 @@
     L.push('Серия: ' + streak(st.days || {}, day) + ' дн. подряд; за последние 7 дней занимался в ' + days7 + ' из 7.');
     L.push('Слова по ступеням: ' + LADDER.map(function (n, i) { return n + ' ' + counts[i]; }).join(' | ') + '.');
     L.push('К повтору сегодня: ' + due + '.');
+    var eng=engagementSummary(st.engagement||normalizeEngagement(null),day);
+    L.push('Активное время (с момента включения счётчика): сегодня '+timeLabel(eng.todayMs)+', за 7 дней '+timeLabel(eng.weekMs)+', всего '+timeLabel(eng.totalMs)+'. Посещений: сегодня '+eng.todayVisits+', всего '+eng.totalVisits+'.');
     var personal=cards.filter(function(c){return c.personal||(st.focus||{})[c.id];});
     if(personal.length)L.push('Мои слова (последние до 40): '+personal.slice(-40).map(function(c){return c.en+' — '+c.ru+(focused(st,c.id)?' [приоритет]':'');}).join('; ')+'.');
     var pending=Object.values(st.pending||{});if(pending.length)L.push('Нужно разобрать и перевести: '+pending.slice(-40).map(function(x){return x.query;}).join('; ')+'.');
@@ -915,6 +977,7 @@
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
+    normalizeEngagement:normalizeEngagement,visitTouch:visitTouch,recordStudyTime:recordStudyTime,engagementSummary:engagementSummary,timeLabel:timeLabel,studyMilestones:studyMilestones,
     INTERVALS: INTERVALS, addDays: addDays, daysBetween: daysBetween, applyRating: applyRating,
     norm: norm, lev: lev, checkText: checkText, wordDiff: wordDiff, streak: streak,
     buildQueue: buildQueue, modeFor: modeFor, normalizeState: normalizeState, fmtDate: fmtDate,vocabKey:vocabKey,vocabSearch:vocabSearch,focusWord:focusWord,focused:focused,focusRating:focusRating,makePersonalCard:makePersonalCard,combinedCards:combinedCards,lexiconCards:lexiconCards,lexReference:lexReference,lexStudyCards:lexStudyCards,lexForms:lexForms
@@ -935,6 +998,56 @@
   var libQuery = '', personalQuery='', personalDraft=null, personalNotice='', pendingKey=null;
   var drillData = { chapters: {}, drills: [] };
   var ts = null; // сессия тренажёра
+
+
+  // Track only foreground, recently-interacted-with study screens. Render never resets the idle clock.
+  var engagementTracker=null;
+  function studyScreen(){
+    return (view==='session'&&session&&session.queue.length>0)||(view==='tsession'&&ts&&ts.items.length>0)||view==='coach'||view==='library'||view==='personal';
+  }
+  function visibleNow(){return document.visibilityState!=='hidden';}
+  function flushEngagement(now,allowVisit){
+    var t=engagementTracker;if(!t)return;
+    var changed=recordStudyTime(state.engagement,t.lastTick,now,t.interaction,t.visible&&t.study)>0;
+    if(allowVisit&&t.visible&&now-t.interaction<=STUDY_IDLE_MS){
+      visitTouch(state.engagement,now);changed=true;
+    }
+    t.lastTick=now;
+    if(changed)saveJSON(LS.progress,state);
+  }
+  function trackInteraction(){
+    var t=engagementTracker;if(!t||!visibleNow())return;
+    var now=Date.now();flushEngagement(now,false);
+    t.visible=true;t.interaction=now;t.study=!!studyScreen();
+    visitTouch(state.engagement,now);saveJSON(LS.progress,state);
+  }
+  function trackVisibility(visible){
+    var t=engagementTracker;if(!t)return;
+    var now=Date.now();flushEngagement(now,false);t.visible=visible;
+    if(visible){t.interaction=now;visitTouch(state.engagement,now);saveJSON(LS.progress,state);}
+    t.study=!!studyScreen();
+  }
+  function updateTrackedView(){
+    if(!engagementTracker)return;
+    flushEngagement(Date.now(),false);engagementTracker.study=!!studyScreen();engagementTracker.visible=visibleNow();
+  }
+  function resetTracking(){
+    if(!engagementTracker)return;
+    var now=Date.now();engagementTracker.lastTick=now;engagementTracker.interaction=now;
+    engagementTracker.study=!!studyScreen();engagementTracker.visible=visibleNow();
+    if(engagementTracker.visible){visitTouch(state.engagement,now);saveJSON(LS.progress,state);}
+  }
+  function initTracking(){
+    if(!document.addEventListener||typeof window.setInterval!=='function'||engagementTracker)return;
+    var now=Date.now();
+    engagementTracker={lastTick:now,interaction:now,visible:visibleNow(),study:!!studyScreen()};
+    if(engagementTracker.visible){visitTouch(state.engagement,now);saveJSON(LS.progress,state);}
+    ['pointerdown','keydown','input','touchstart'].forEach(function(type){document.addEventListener(type,trackInteraction,{capture:true,passive:true});});
+    document.addEventListener('visibilitychange',function(){trackVisibility(visibleNow());});
+    window.addEventListener('pagehide',function(){trackVisibility(false);});
+    window.addEventListener('pageshow',function(){if(visibleNow())trackVisibility(true);});
+    window.setInterval(function(){var t=engagementTracker;if(!t)return;if(t.visible!==visibleNow()){trackVisibility(visibleNow());return;}flushEngagement(Date.now(),true);},STUDY_TICK_MS);
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -1180,7 +1293,7 @@
     return h;
   }
   function skillsHTML() {
-    var h=headerPage('Мои навыки')+'<div class="panel"><h2>Что получается</h2><p class="muted small">Точность — доля правильных попыток; это не оценка CEFR и не доказательство владения словом в речи.</p>';
+    var h=headerPage('Мои навыки')+timeStatsHTML(true)+'<div class="panel"><h2>Что получается</h2><p class="muted small">Точность — доля правильных попыток; это не оценка CEFR и не доказательство владения словом в речи.</p>';
     h+='<div class="list-item"><b>Словарь по ступеням</b>'+ladderHTML()+'</div>';
     var groups=[['Грамматика',state.drills],['Сборка готовых фраз',state.sentence],['Новые предложения: сборка',state.generatedBuild],['Новые предложения: самостоятельный ввод',state.generatedType],['Ситуационные диалоги: письменные ответы',state.dialogue]];
     groups.forEach(function(g){var q=skillSummary(g[1]);h+='<div class="list-item"><div class="line"><b>'+esc(g[0])+'</b><span class="chip">'+(q.accuracy===null?'нет данных':q.accuracy+'%')+'</span></div><div class="small muted">'+q.solved+' разных заданий с верным ответом · '+q.attempts+' попыток</div></div>';});
@@ -1202,6 +1315,32 @@
     return h+'</div><button class="btn ghost" data-act="plan">К плану дня</button>';
   }
 
+
+  function motivationText(a){
+    if(a.todayMs>=STUDY_GOAL_MS)return 'Сегодня ты уже выделил 15 минут на английский. Отличная работа!';
+    if(a.todayMs>=60000)return 'Даже несколько минут сегодня — шаг к свободному разговору.';
+    if(a.totalMs>=60000)return 'Продолжай в своём темпе. Регулярность важнее скорости.';
+    return 'Начни с нескольких минут. Главное — возвращаться к английскому.';
+  }
+  function timeStatsHTML(detail){
+    var a=engagementSummary(state.engagement,today()),pct=Math.min(100,Math.round(a.todayMs/STUDY_GOAL_MS*100)),h='<section class="panel study-time"><div class="section-heading"><h2>Мой ритм обучения</h2>'+(detail?'':'<button class="text-link" data-act="skills">Подробнее '+uiIcon('arrow')+'</button>')+'</div>';
+    h+='<div class="time-stat-grid"><div><span>Сегодня</span><strong>'+timeLabel(a.todayMs)+'</strong></div><div><span>Всего занятий</span><strong>'+timeLabel(a.totalMs)+'</strong></div><div><span>Посещений сегодня / всего</span><strong>'+a.todayVisits+' / '+a.totalVisits+'</strong></div></div>';
+    h+='<div class="time-goal"><div class="line"><span>Ориентир · 15 минут в день</span><b>'+Math.min(15,Math.floor(a.todayMs/60000))+' / 15</b></div><div class="hero-progress" role="progressbar" aria-label="Минуты занятий" aria-valuemin="0" aria-valuemax="15" aria-valuenow="'+Math.min(15,Math.floor(a.todayMs/60000))+'"><i style="width:'+pct+'%"></i></div><p>'+esc(motivationText(a))+'</p></div>';
+    var awards=studyMilestones(a),earned=awards.filter(function(x){return x.done;}),next=awards.find(function(x){return !x.done;});
+    if(!detail){
+      if(earned.length)h+='<div class="study-achievement">'+uiIcon('spark')+'<span><b>'+esc(earned[earned.length-1].title)+'</b><small>'+earned.length+' из '+awards.length+' достижений</small></span></div>';
+      return h+'</section>';
+    }
+    var max=Math.max(STUDY_GOAL_MS,Math.max.apply(null,a.week.map(function(x){return x.ms;})));
+    h+='<div class="time-week"><div class="line"><b>Последние 7 дней</b><span class="muted small">'+timeLabel(a.weekMs)+'</span></div><div class="time-bars">';
+    a.week.forEach(function(r){var mm=Math.floor(r.ms/60000),label=r.day.slice(8)+'.'+r.day.slice(5,7);h+='<div class="time-bar-col"><span class="small">'+mm+'</span><div class="time-bar-track" role="img" aria-label="'+esc(label+': '+timeLabel(r.ms))+'"><i style="height:'+Math.round(r.ms/max*100)+'%"></i></div><span class="small muted">'+label+'</span></div>';});
+    h+='</div><p class="small muted">Дней с занятиями от 1 минуты: '+a.studyDays+'. Серия выполненных учебных дней: '+streak(state.days,today())+'.</p></div>';
+    h+='<div class="time-awards"><h3>Мои достижения · '+earned.length+'/'+awards.length+'</h3>';
+    awards.forEach(function(x){h+='<div class="study-achievement'+(x.done?' earned':' locked')+'">'+uiIcon(x.done?'check':'spark')+'<span><b>'+esc(x.title)+'</b><small>'+esc(x.hint)+'</small></span><span class="small muted">'+(x.done?'Получено':'Впереди')+'</span></div>';});
+    h+='</div><p class="small muted">Время — оценка активных занятий в открытом приложении: упражнения, словарь, личная лексика. Пауза после 90 секунд без действий; свёрнутые вкладки и долгие остановки таймера не учитываются. Новое посещение — после перерыва не менее 30 минут. Статистика начинается с версии 17; прежнее время неизвестно.</p>';
+    return h+'</section>';
+  }
+
   function homeHTML() {
     var day=today(), limit=settings.newPerDay+(state.extra[day]||0), queue=buildQueue(cards,state,day,limit,isOn);
     var counts=ladderCounts(cards,state,settings.packs), familiar=counts.slice(2).reduce(function(a,b){return a+b;},0);
@@ -1215,6 +1354,7 @@
     h+='<div class="section-heading"><h2>Твой прогресс</h2><button data-act="skills" class="text-link">Подробнее '+uiIcon('arrow')+'</button></div><div class="mini-stats">'+[
       ['book',familiar,'Знакомых слов и фраз'],['repeat',queue.due.length,'К повторению'],['spark',queue.fresh.length,'Новых сегодня']
     ].map(function(x){return '<div class="mini-stat">'+uiIcon(x[0])+'<strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>';}).join('')+'</div>';
+    h+=timeStatsHTML(false);
     h+='<div class="section-heading"><h2>Быстрая практика</h2></div><div class="shortcut-grid">'+
       shortcut('puzzle','Предложения','Собирай и пиши','sentences')+
       shortcut('chat','Диалоги','Реальные ситуации','dialogues')+
@@ -1588,6 +1728,7 @@
 
   /* ---------- отрисовка ---------- */
   function render() {
+    updateTrackedView();
     if (view === 'home') root.innerHTML = homeHTML();
     else if (view === 'session') { root.innerHTML = sessionHTML(); afterSessionRender(); }
     else if(view==='coach')root.innerHTML=coachPageHTML();
@@ -2335,7 +2476,7 @@
       case 'reset':
         if (window.confirm('Сбросить весь прогресс? Это нельзя отменить.')) {
           var kept=state.personal, pending=state.pending, seq=state.personalSeq;
-          state = normalizeState(null);state.personal=kept;state.pending=pending;state.personalSeq=seq;refreshStudyCards();
+          state = normalizeState(null);state.personal=kept;state.pending=pending;state.personalSeq=seq;resetTracking();refreshStudyCards();
           saveJSON(LS.progress, state);
           toast('Прогресс сброшен');
           render();
@@ -2413,6 +2554,7 @@
 
   /* ---------- экспорт / импорт ---------- */
   function exportProgress() {
+    flushEngagement(Date.now(),false);
     var blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2431,9 +2573,9 @@
       try {
         var data = JSON.parse(reader.result);
         if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used','personal','focus','pending'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
+        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used','personal','focus','pending','engagement'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
         state = normalizeState(data);
-        refreshStudyCards();
+        resetTracking();refreshStudyCards();
         saveJSON(LS.progress, state);
         toast('Прогресс загружен');
         view = 'home';
@@ -2444,6 +2586,7 @@
   }
 
   /* ---------- запуск ---------- */
+  initTracking();
   loadDrills().then(function (d) { drillData = d; if (view === 'train') render(); });
   loadCards()
     .then(function (data) { baseCards=data.cards; refreshStudyCards(); meta = data; render(); return loadLexicon(); })

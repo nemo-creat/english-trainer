@@ -237,3 +237,26 @@ assert.equal(p.checkText(p.silentAnswer(silent),['What do you do when sales go d
 assert.equal(p.silentTiles('apple',()=>0).byLetters,true);
 assert.equal(p.silentTiles('I',()=>0).byLetters,false);
 console.log('Quiet recall tiles and duplicate tokens passed');
+
+const e0=p.normalizeEngagement(null),t0=new Date(2026,11,3,12,0,0).getTime();
+assert.equal(p.visitTouch(e0,t0),true);
+assert.equal(p.visitTouch(e0,t0+10000),false);
+assert.equal(p.visitTouch(e0,t0+30*60000+10000),true);
+assert.equal(p.engagementSummary(e0,'2026-12-03').totalVisits,2);
+assert.equal(p.recordStudyTime(e0,t0,t0+5000,t0,true),5000);
+assert.equal(p.recordStudyTime(e0,t0+85000,t0+95000,t0,true),5000);
+assert.equal(p.recordStudyTime(e0,t0+95000,t0+100000,t0,true),0);
+assert.equal(p.recordStudyTime(e0,t0,t0+5000,t0,false),0);
+assert.equal(p.recordStudyTime(e0,t0,t0+60000,t0,true),0);
+assert.equal(p.engagementSummary(e0,'2026-12-03').todayMs,10000);
+const midnight=new Date(2026,11,4,0,0,0).getTime();
+assert.equal(p.recordStudyTime(e0,midnight-3000,midnight+2000,midnight-3000,true),5000);
+assert.equal(e0.days['2026-12-03'].ms,13000);
+assert.equal(e0.days['2026-12-04'].ms,2000);
+assert.equal(p.engagementSummary(e0,'2026-12-04').weekMs,15000);
+assert.equal(p.timeLabel(61*60000),'1 ч 1 мин');
+assert.equal(p.studyMilestones(p.engagementSummary(e0,'2026-12-04'))[0].done,true);
+assert.equal(p.studyMilestones(p.engagementSummary(e0,'2026-12-04'))[1].done,false);
+assert.deepEqual(p.normalizeState(JSON.parse(JSON.stringify({engagement:e0}))).engagement,e0);
+assert.equal(p.engagementSummary(p.normalizeState({days:{'2026-12-01':50}}).engagement,'2026-12-03').totalMs,0);
+console.log('Active study time, visits, idle cutoff, midnight and backup tests passed');
