@@ -43,7 +43,7 @@
     "be"
    ],
    "answer": "am",
-   "why": "С I всегда am (в речи I'm).",
+   "why": "С I в настоящем времени глагол be имеет форму am: I am / I'm.",
    "mine": false,
    "cat": "rule"
   },
@@ -104,7 +104,7 @@
     "checks",
     "am"
    ],
-   "why": "Порядок: кто → что делает → что. Глагол один.",
+   "why": "В обычном утверждении: подлежащее + сказуемое + дополнение. I check sales.",
    "mine": false,
    "cat": "rule"
   },
@@ -136,7 +136,7 @@
     "I am work now is software."
    ],
    "answer": "I'm working on software right now.",
-   "why": "Один глагол в нужной форме: am + working. Лишнее is убираем.",
+   "why": "Для действия сейчас: I am + working. Здесь нужен am, а дополнительный is не нужен.",
    "mine": true,
    "cat": "rule"
   },
@@ -390,7 +390,7 @@
     "runs"
    ],
    "answer": "running",
-   "why": "Короткое слово с одной гласной и согласной: согласную удваиваем.",
+   "why": "В run ударный слог заканчивается на одну гласную и одну согласную: run → running.",
    "mine": false,
    "cat": "rule"
   },
@@ -535,7 +535,7 @@
     "My day was normally."
    ],
    "answer": "My day was normal.",
-   "why": "День уже прошёл → was. Ошибка из занятия: «My day is normal».",
+   "why": "Здесь описываем прошедший день: My day was normal. В настоящем My day is normal тоже возможно.",
    "mine": true,
    "cat": "rule"
   },
@@ -971,7 +971,7 @@
    "id": "d08-05",
    "ch": 8,
    "type": "choice",
-   "q": "I check all ___ statistics.",
+   "q": "I check all ___ statistics. (конкретные данные)",
    "options": [
     "the",
     "a",
@@ -1035,7 +1035,7 @@
    "id": "d09-01",
    "ch": 9,
    "type": "choice",
-   "q": "The app is ___ than before. (cool)",
+   "q": "The app is ___ than before. (cool; форма -er)",
    "options": [
     "cooler",
     "more cool",
@@ -1043,7 +1043,7 @@
     "most cool"
    ],
    "answer": "cooler",
-   "why": "Короткое слово: добавляем -er. Ошибка из занятия: «more cool».",
+   "why": "В этом упражнении тренируем обычную сравнительную форму cool → cooler.",
    "mine": true,
    "cat": "rule"
   },
@@ -1115,7 +1115,7 @@
    "id": "d10-01",
    "ch": 10,
    "type": "choice",
-   "q": "I like ___ software.",
+   "q": "I like ___ software. (форма -ing)",
    "options": [
     "making",
     "make",
@@ -1123,7 +1123,7 @@
     "makes"
    ],
    "answer": "making",
-   "why": "like + глагол-ing.",
+   "why": "Здесь тренируем like + -ing: making. Like to make тоже грамматически допустимо.",
    "mine": false,
    "cat": "rule"
   },
@@ -1266,7 +1266,7 @@
     "at"
    ],
    "answer": "as",
-   "why": "as = в роли, кем-то. in a taxi = внутри такси как пассажир. Ошибка из занятия: «work in taxi».",
+   "why": "As a taxi driver — в качестве водителя такси. In a taxi — находиться в такси; это не название профессии.",
    "mine": true,
    "cat": "rule"
   },
@@ -1315,7 +1315,7 @@
     "program of phone"
    ],
    "answer": "app",
-   "why": "app = приложение на телефоне. software = программа вообще (Imabu software).",
+   "why": "App — отдельное приложение на телефоне или компьютере. Software — программное обеспечение в более широком смысле.",
    "mine": false,
    "cat": "word"
   },

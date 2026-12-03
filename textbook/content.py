@@ -32,7 +32,7 @@ CHAPTERS = [
                          ("My software helps sellers.", "Моя программа помогает продавцам.")]),
              ]),
              dict(h="В каждом предложении есть глагол", blocks=[
-                 ("rule", "В английском предложении всегда должен быть глагол. Два обычных глагола подряд ставить нельзя."),
+                 ("rule", "В полном обычном предложении есть сказуемое. Несколько глаголов могут образовывать конструкцию (I want to work, I can swim) или соединяться союзом (I cook and eat)."),
                  ("warn", [("I make now is Imabu software", "I'm working on Imabu software right now.",
                             "здесь подряд идут make и is; нужен один глагол в нужной форме (см. главу 3)")]),
              ]),
@@ -60,7 +60,7 @@ CHAPTERS = [
                          ("I check sales, stock, logistics, and ad spend.", "Я проверяю продажи, остатки, логистику и расходы на рекламу.")]),
              ]),
              dict(h="Формы глагола", blocks=[
-                 ("rule", "С <b>I / you / we / they</b> глагол без изменений. С <b>he / she / it</b> (и с одним предметом, например software) к глаголу добавляем <b>-s</b>."),
+                 ("rule", "В утвердительном Present Simple с <b>I / you / we / they</b> обычно используется основная форма смыслового глагола. С <b>he / she / it</b> добавляем <b>-s/-es</b>. Be и have имеют особые формы."),
                  ("table", ["Кто", "Форма", "Пример"], [
                      ["I / you / we / they", "глагол", "[[I use it.]]  [[Sellers check sales.]]"],
                      ["he / she / it / software", "глагол + s", "[[She uses it.]]  [[My software shows sales.]]"],
@@ -76,7 +76,7 @@ CHAPTERS = [
              ]),
              dict(h="Твоя типичная ошибка", blocks=[
                  ("warn", [("My software help seller its work", "My software helps sellers work.",
-                            "helps (с -s), sellers (много продавцов), после help второй глагол без to и без its")]),
+                            "helps (с -s), sellers (много продавцов); после help + дополнение возможен глагол с to или без него")]),
              ]),
          ]),
 
@@ -100,7 +100,7 @@ CHAPTERS = [
                  ("table", ["Что делаем", "Примеры"], [
                      ["обычно + ing", "work → [[working]], check → [[checking]]"],
                      ["на -e убираем e", "make → [[making]], use → [[using]]"],
-                     ["короткий глагол: удваиваем согласную", "run → [[running]], stop → [[stopping]]"],
+                     ["удваиваем конечную согласную в run/stop перед -ing", "run → [[running]], stop → [[stopping]]"],
                  ], [0.45, 0.55]),
              ]),
              dict(h="I или I'm?", blocks=[
@@ -110,7 +110,7 @@ CHAPTERS = [
                      ["Происходит сейчас", "I'm + глагол-ing", "[[I'm using it now.]]"],
                      ["Кто я / какой я", "I'm + слово", "[[I'm a seller.]]  [[I'm tired.]]"],
                  ], [0.32, 0.26, 0.42]),
-                 ("tip", "Быстрый тест: у слова после I есть -ing? Тогда I'm. Простой глагол? Тогда просто I. «I'm» + простой глагол всегда ошибка."),
+                 ("tip", "Для действия сейчас: I am + глагол-ing. Для обычной привычки: I + основная форма смыслового глагола. I am work неверно; I am working и I work верны в своих ситуациях."),
                  ("warn", [("I'm use this every day", "I use it every day.", "это привычка (every day), -ing не нужен"),
                            ("I working today", "I'm working today.  /  I worked today.", "перед -ing нужен am; для завершённого дня подойдёт и прошедшее")]),
              ]),
@@ -250,7 +250,7 @@ CHAPTERS = [
     dict(n=10, title="Полезные конструкции", status="done",
          intro="Готовые шаблоны, которые помогают строить длинные предложения.",
          sections=[
-             dict(h="like + глагол-ing", blocks=[
+             dict(h="like + глагол-ing (также возможно like + to + глагол)", blocks=[
                  ("ex", [("I like making software better.", "Мне нравится делать программу лучше.")]),
              ]),
              dict(h="want + to + глагол", blocks=[

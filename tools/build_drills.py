@@ -29,7 +29,7 @@ def T(ch, ru, answer, alts, why, mine=False, prompt=None):
 # ---------------- 1. Предложение и глагол ----------------
 C(1, "My program ___ beautiful.", ["is", "are", "am", "be"], "is",
   "Один предмет (program): is. Глагол «быть» в английском обязателен, даже когда по-русски его нет.")
-C(1, "I ___ a seller.", ["am", "is", "are", "be"], "am", "С I всегда am (в речи I'm).")
+C(1, "I ___ a seller.", ["am", "is", "are", "be"], "am", "С I в настоящем времени глагол be имеет форму am: I am / I'm.")
 C(1, "Sellers ___ busy.", ["are", "is", "am", "be"], "are", "Много предметов или людей (sellers): are.")
 C(1, "Выбери верное предложение.",
   ["The software is beautiful.", "The software beautiful.", "The software be beautiful.", "The software are beautiful."],
@@ -37,12 +37,12 @@ C(1, "Выбери верное предложение.",
 T(1, "Я готовлю и ем.", "I cook and eat", ["I cook and eat."],
   "Два глагола подряд соединяем словом and: I cook and eat. Ошибка из занятия: «I cook eat».", mine=True,
   prompt="Исправь ошибку в «I cook eat»")
-B(1, "Я проверяю продажи.", "I check sales", ["checks", "am"], "Порядок: кто → что делает → что. Глагол один.")
+B(1, "Я проверяю продажи.", "I check sales", ["checks", "am"], "В обычном утверждении: подлежащее + сказуемое + дополнение. I check sales.")
 C(1, "My software ___ all sales. (показывает)", ["shows", "makes", "does", "is"], "shows",
   "«Показывает» = shows. Делать (make) здесь не подходит по смыслу. Ошибка из занятия: «My software make it all».", mine=True)
 C(1, "Какое предложение верное?",
   ["I'm working on software right now.", "I make now is software.", "I working now software.", "I am work now is software."],
-  "I'm working on software right now.", "Один глагол в нужной форме: am + working. Лишнее is убираем.", mine=True)
+  "I'm working on software right now.", "Для действия сейчас: I am + working. Здесь нужен am, а дополнительный is не нужен.", mine=True)
 
 # ---------------- 2. Present Simple ----------------
 C(2, "She ___ the app every day.", ["uses", "use", "using", "is use"], "uses", "she + привычка: к глаголу добавляем -s.")
@@ -69,7 +69,7 @@ C(3, "Как сказать о постоянной привычке?", ["I use 
 C(3, "Какое предложение верное?", ["I'm working today.", "I working today.", "I am work today.", "I'm work today."],
   "I'm working today.", "Перед -ing нужен am / I'm. Ошибка из занятия: «I working today».", mine=True)
 C(3, "make → ___ (добавь -ing)", ["making", "makeing", "makking", "maks"], "making", "Немое e на конце убираем: make → making.")
-C(3, "run → ___", ["running", "runing", "runeing", "runs"], "running", "Короткое слово с одной гласной и согласной: согласную удваиваем.")
+C(3, "run → ___", ["running", "runing", "runeing", "runs"], "running", "В run ударный слог заканчивается на одну гласную и одну согласную: run → running.")
 C(3, "I ___ this app. (нравится)", ["like", "am liking", "'m like", "likeing"], "like",
   "like, want, need, know обычно без -ing.")
 B(3, "Сейчас я работаю над словарём.", "Right now I'm working on a dictionary", ["work", "am"],
@@ -86,7 +86,7 @@ C(4, "Today I ___ small bugs. (уже сделано)", ["fixed", "fix", "fixing
 C(4, "The sellers ___ busy yesterday.", ["were", "was", "are", "is"], "were", "Много людей, прошлое: were.")
 C(4, "I ___ it last week. (use)", ["used", "useed", "uses", "using"], "used", "Глагол на -e: добавляем только -d.")
 C(4, "Какое предложение верное?", ["My day was normal.", "My day is normal yesterday.", "My day were normal.", "My day was normally."],
-  "My day was normal.", "День уже прошёл → was. Ошибка из занятия: «My day is normal».", mine=True)
+  "My day was normal.", "Здесь описываем прошедший день: My day was normal. В настоящем My day is normal тоже возможно.", mine=True)
 T(4, "Сегодня я исправил небольшие баги.", "Today I fixed small bugs",
   ["I fixed small bugs today", "Today I fixed small mistakes and bugs", "Today I fixed small bugs and mistakes", "I fixed small mistakes and bugs today",
    "Today I fixed some small bugs", "I fixed some small bugs today", "Today I fixed the small bugs", "I fixed the small bugs today"],
@@ -134,15 +134,15 @@ C(8, "It is ___ app.", ["an", "a", "the", "—"], "an", "app начинаетс�
 C(8, "I found a bug. ___ bug is small.", ["The", "A", "An", "—"], "The", "Баг уже упоминали, он известен обоим: the.")
 C(8, "I need ___ money.", ["—", "a", "an", "the"], "—",
   "money неисчисляемое слово: артикль не нужен. Ошибка из занятия: «I need a money».", mine=True)
-C(8, "I check all ___ statistics.", ["the", "a", "an", "—"], "the",
+C(8, "I check all ___ statistics. (конкретные данные)", ["the", "a", "an", "—"], "the",
   "Речь о конкретных данных: the. Ошибка из занятия: «I check all statistics sheets».", mine=True)
 C(8, "I like ___ statistics. (вообще)", ["—", "the", "a", "an"], "—", "Говорим вообще: артикль не нужен.")
 C(8, "He is ___ seller.", ["a", "an", "the", "—"], "a", "seller начинается с согласного звука: a.")
 C(8, "She works as ___ taxi driver.", ["a", "an", "the", "—"], "a", "Профессия: as + a + слово. taxi: согласный звук, значит a.", mine=True)
 
 # ---------------- 9. Сравнение ----------------
-C(9, "The app is ___ than before. (cool)", ["cooler", "more cool", "coolest", "most cool"], "cooler",
-  "Короткое слово: добавляем -er. Ошибка из занятия: «more cool».", mine=True)
+C(9, "The app is ___ than before. (cool; форма -er)", ["cooler", "more cool", "coolest", "most cool"], "cooler",
+  "В этом упражнении тренируем обычную сравнительную форму cool → cooler.", mine=True)
 C(9, "This chart is ___ than that one. (big)", ["bigger", "more big", "biggest", "bigger than"], "bigger", "big → bigger (согласную удваиваем).")
 C(9, "This program is ___ than that one. (beautiful)", ["more beautiful", "beautifuler", "most beautiful", "beautifuller"],
   "more beautiful", "Длинное слово: more + слово.")
@@ -150,7 +150,7 @@ C(9, "good → ___", ["better", "gooder", "more good", "best"], "better", "Ос�
 C(9, "I like making software ___.", ["better", "good", "more good", "best"], "better", "Сделать лучше = better.")
 
 # ---------------- 10. Полезные конструкции ----------------
-C(10, "I like ___ software.", ["making", "make", "to making", "makes"], "making", "like + глагол-ing.")
+C(10, "I like ___ software. (форма -ing)", ["making", "make", "to making", "makes"], "making", "Здесь тренируем like + -ing: making. Like to make тоже грамматически допустимо.")
 C(10, "I want ___ add a new chart.", ["to", "—", "for", "-ing"], "to", "want + to + глагол.")
 C(10, "I like it ___ it is convenient.", ["because", "because of", "why", "so"], "because", "because + целое предложение: потому что.")
 C(10, "___ sales go down, I check all the statistics.", ["When", "Then", "What", "While of"], "When", "When = когда.")
@@ -168,12 +168,12 @@ T(10, "Я готовлю сэндвичи на завтрак.", "I make sandwic
 
 # ---------------- 11. Предлоги и слова-ловушки ----------------
 C(11, "Today I will work ___ a taxi driver.", ["as", "in", "on", "at"], "as",
-  "as = в роли, кем-то. in a taxi = внутри такси как пассажир. Ошибка из занятия: «work in taxi».", mine=True)
+  "As a taxi driver — в качестве водителя такси. In a taxi — находиться в такси; это не название профессии.", mine=True)
 C(11, "I cook sandwiches ___ breakfast.", ["for", "on", "in", "at"], "for", "На завтрак / обед / ужин: for breakfast / lunch / dinner.", mine=True)
 C(11, "Maybe at ___.", ["1 p.m.", "13 o'clock", "one hour", "on 13"], "1 p.m.",
   "o'clock говорим с 1–12. Для 13:00 естественнее 1 p.m. или 13:00.", mine=True, prompt="Как сказать «в час дня»?")
 C(11, "I like the ___. (приложение на телефоне)", ["app", "software", "soft", "program of phone"], "app",
-  "app = приложение на телефоне. software = программа вообще (Imabu software).", cat="word")
+  "App — отдельное приложение на телефоне или компьютере. Software — программное обеспечение в более широком смысле.", cat="word")
 C(11, "Imabu ___ shows sales.", ["software", "app", "softwares", "a software"], "software",
   "software неисчисляемое: без a и без -s.", cat="word")
 C(11, "Как пишется «программа» (software)?", ["software", "softweare", "sowtware", "softwere"], "software", "soft + ware. Ошибка из занятия: «softweare».", mine=True, cat="spell")

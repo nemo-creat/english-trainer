@@ -184,7 +184,8 @@
       generatedType: (s && s.generatedType) || {},
       activity: (s && s.activity) || {},
       dialogue: (s && s.dialogue) || {},
-      journal: (s && s.journal) || {}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
+      journal: (s && s.journal) || {},
+      reinforce:(s && s.reinforce)||{},coachStats:(s && s.coachStats)||{}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
       weak: (s && s.weak) || {},       // слабые места: 'r:<глава>' или 'w:<слово>' -> {k, ch, w, bad, ok, last, ex}
       used: (s && s.used) || {}        // сколько раз слово использовано в собранных предложениях: id -> n
     };
@@ -399,6 +400,55 @@
     availability=availability || {};
     return rows.find(function(r){return !r.complete && availability[r.kind]!==false;}) || null;
   }
+
+  var COACH_TOPICS={"agreement":{"ch":2,"title":"Окончание глагола","rule":"В утвердительном Present Simple с he, she, it (3-е лицо единственного числа) обычный смысловой глагол получает -s/-es. С I, you, we, they — основная форма.","examples":["I show — я показываю.","She shows — она показывает.","They show — они показывают."],"tasks":[["She ___ sales every day.","Она проверяет продажи каждый день.",["check","checks"],"checks"],["They ___ coffee every morning.","Они пьют кофе каждое утро.",["drinks","drink"],"drink"],["He ___ the app every day.","Он использует приложение каждый день.",["use","uses"],"uses"],["My phone ___ notifications.","Мой телефон показывает уведомления.",["shows","show"],"shows"]]},"be":{"ch":1,"title":"Глагол be","rule":"В настоящем времени: I am; he/she/it is; you/we/they are. Be нужен, например, чтобы описать состояние или профессию.","examples":["I am ready.","She is busy.","They are here."],"tasks":[["She ___ busy.","Она занята.",["is","are"],"is"],["I ___ ready.","Я готов.",["is","am"],"am"],["They ___ here.","Они здесь.",["is","are"],"are"]]},"order":{"ch":1,"title":"Порядок слов","rule":"В обычном утверждении: сначала кто/что, затем действие, затем объект.","examples":["I drink tea.","She checks sales."],"tasks":[["Я пью чай.","",["I drink tea.","Drink I tea."],"I drink tea."],["Они проверяют продажи.","",["They sales check.","They check sales."],"They check sales."],["Она любит кофе.","",["She likes coffee.","Likes she coffee."],"She likes coffee."]]},"continuous":{"ch":3,"title":"Действие прямо сейчас","rule":"Present Continuous: am/is/are + форма -ing. I am; he/she/it is; you/we/they are.","examples":["I am working now.","She is reading now."],"tasks":[["She ___ cooking now.","Она сейчас готовит.",["is","are"],"is"],["I am ___ now.","Я сейчас работаю.",["work","working"],"working"],["They ___ eating now.","Они сейчас едят.",["is","are"],"are"]]},"past":{"ch":4,"title":"Действие в прошлом","rule":"В Past Simple для завершённого действия употребляем прошедшую форму. Правильные глаголы получают -ed/-d; неправильные запоминаем отдельно.","examples":["I work every day.","I worked yesterday."],"tasks":[["Yesterday I ___ sales.","Вчера я проверил продажи.",["check","checked"],"checked"],["She ___ the app last week.","Она использовала приложение на прошлой неделе.",["used","use"],"used"],["He ___ bugs yesterday.","Он исправил баги вчера.",["fixes","fixed"],"fixed"]]},"future":{"ch":5,"title":"Будущее с will","rule":"После will ставим основную форму глагола, без -s/-ed. Will одинаков для всех лиц.","examples":["I will work.","She will work."],"tasks":[["She will ___ tomorrow.","Она будет работать завтра.",["work","works"],"work"],["I will ___ sales tomorrow.","Я проверю продажи завтра.",["checked","check"],"check"],["He will ___ the app.","Он будет использовать приложение.",["use","uses"],"use"]]},"question":{"ch":6,"title":"Вопросы с do/does","rule":"В Present Simple: Do + I/you/we/they; Does + he/she/it. После do/does — основная форма.","examples":["Do you work?","Does she work?"],"tasks":[["___ she drink coffee?","Она пьёт кофе?",["Do","Does"],"Does"],["Does he ___ English?","Он говорит по-английски?",["speak","speaks"],"speak"],["___ they work here?","Они здесь работают?",["Does","Do"],"Do"]]},"did":{"ch":6,"title":"Вопросы о прошлом","rule":"Did + подлежащее + основная форма смыслового глагола.","examples":["Did you work yesterday?","Did she check sales?"],"tasks":[["Did she ___ sales yesterday?","Она проверяла продажи вчера?",["check","checked"],"check"],["___ you work yesterday?","Ты работал вчера?",["Does","Did"],"Did"],["Did he ___ the app?","Он использовал приложение?",["used","use"],"use"]]},"negative":{"ch":7,"title":"Отрицание с do/does not","rule":"I/you/we/they do not (don't); he/she/it does not (doesn't). Далее основная форма глагола.","examples":["I don't work.","She doesn't work."],"tasks":[["She ___ drink coffee.","Она не пьёт кофе.",["don't","doesn't"],"doesn't"],["He doesn't ___ the app.","Он не использует приложение.",["use","uses"],"use"],["They ___ work here.","Они здесь не работают.",["doesn't","don't"],"don't"]]},"pastnegative":{"ch":7,"title":"Отрицание в прошлом","rule":"Did not (didn't) + основная форма смыслового глагола.","examples":["I didn't work yesterday."],"tasks":[["She didn't ___ yesterday.","Она не работала вчера.",["work","worked"],"work"],["I ___ check sales yesterday.","Я не проверял продажи вчера.",["don't","didn't"],"didn't"],["They didn't ___ the app.","Они не использовали приложение.",["used","use"],"use"]]},"article":{"ch":8,"title":"Артикли a/an/the","rule":"A/an — один неконкретный исчисляемый предмет. An перед гласным звуком, a перед согласным. The — конкретный или известный предмет.","examples":["a phone / an app","I found a bug. The bug is small."],"tasks":[["It is ___ app.","Это одно из приложений.",["a","an"],"an"],["I need ___ phone.","Мне нужен телефон (любой).",["an","a"],"a"],["I found a bug. ___ bug is small.","Я нашёл баг. Этот баг небольшой.",["A","The"],"The"]]},"compare":{"ch":9,"title":"Сравнительная форма","rule":"Многие короткие прилагательные получают -er; с beautiful используем more. Good → better.","examples":["small → smaller","good → better","beautiful → more beautiful"],"tasks":[["good → ___","Сравнительная форма.",["gooder","better"],"better"],["This phone is ___ than that one.","Этот телефон меньше.",["smaller","small"],"smaller"],["This app is ___ than that one. (beautiful)","Это приложение красивее.",["beautifuler","more beautiful"],"more beautiful"]]},"like":{"ch":10,"title":"Глагол после like","rule":"После like возможны like doing и like to do. Здесь тренируем форму -ing.","examples":["I like reading.","I like to read."],"tasks":[["I like ___ English. (форма -ing)","Мне нравится изучать английский.",["learn","learning"],"learning"],["She likes ___ tea. (форма -ing)","Ей нравится пить чай.",["drinking","drink"],"drinking"],["I like ___ food. (форма -ing)","Мне нравится готовить еду.",["cooking","cook"],"cooking"]]},"infinitive":{"ch":10,"title":"Want/need + to","rule":"Когда после want/need идёт действие, часто употребляем to + основная форма глагола.","examples":["I want to drink.","I need to work."],"tasks":[["I want ___ drink water.","Я хочу пить воду.",["to","—"],"to"],["She needs to ___ sales.","Ей нужно проверить продажи.",["check","checks"],"check"],["They want ___ learn English.","Они хотят учить английский.",["—","to"],"to"]]},"breakfast":{"ch":11,"title":"For breakfast","rule":"For breakfast — на завтрак; for lunch — на обед; for dinner — на ужин.","examples":["I drink tea for breakfast."],"tasks":[["I eat eggs ___ breakfast.","Я ем яйца на завтрак.",["for","on"],"for"],["She drinks tea ___ breakfast.","Она пьёт чай на завтрак.",["on","for"],"for"],["We eat fish ___ dinner.","Мы едим рыбу на ужин.",["for","on"],"for"]]}};
+  var COACH_DRILLS={"d01-01":"be","d01-02":"be","d01-03":"be","d01-04":"be","d01-06":"order","d01-07":"agreement","d02-01":"agreement","d02-02":"agreement","d02-03":"agreement","d02-04":"agreement","d02-05":"agreement","d02-06":"agreement","d02-08":"agreement","d02-09":"agreement","d01-08":"continuous","d03-01":"continuous","d03-02":"continuous","d03-04":"continuous","d03-08":"continuous","d03-09":"continuous","d04-01":"past","d04-03":"past","d04-05":"past","d04-07":"past","d05-01":"future","d05-02":"future","d05-03":"future","d05-05":"future","d05-06":"future","d02-10":"question","d06-01":"question","d06-02":"question","d06-03":"question","d06-07":"question","d06-08":"question","d06-09":"question","d06-04":"did","d06-05":"did","d07-01":"negative","d07-02":"negative","d07-06":"negative","d07-03":"pastnegative","d08-01":"article","d08-02":"article","d08-03":"article","d08-05":"article","d08-07":"article","d08-08":"article","d09-01":"compare","d09-02":"compare","d09-03":"compare","d09-04":"compare","d09-05":"compare","d10-01":"like","d10-02":"infinitive","d10-08":"infinitive","d10-09":"breakfast","d11-02":"breakfast"};
+  var COACH_CARDS={"c-shows":"agreement","c-helps":"agreement","c-uses":"agreement","c-working":"continuous","c-fixed":"past","c-worked":"past","c-does":"question","c-thestats":"article","c-making":"like","c-cooler":"compare","c-better":"compare"};
+  function coachTopic(item,issues){
+    if(item.card&&COACH_CARDS[item.card.id])return COACH_CARDS[item.card.id];
+    if(item.d&&COACH_DRILLS[item.d.id])return COACH_DRILLS[item.d.id];
+    if(item.task&&(issues||[]).some(function(i){return i.t==='rule'||(i.got&&i.want&&sameStem(i.got,i.want));})){
+      return item.task.form==='question'?'question':item.task.form==='negative'?'negative':'agreement';
+    }
+    var r=(issues||[]).find(function(i){return i.t==='rule';});
+    if(!r)return null;
+    if(r.ch===1&&/порядок/.test(r.note||''))return 'order';
+    if(r.ch===1&&/am \/ is \/ are/.test(r.note||''))return 'be';
+    if(r.ch===3)return 'continuous';
+    if(r.ch===5)return 'future';
+    if(r.ch===8)return 'article';
+    if(r.ch===9)return 'compare';
+    return null;
+  }
+  function coachExercise(topic,avoid,offset){
+    var def=COACH_TOPICS[topic];if(!def)return null;
+    var candidates=def.tasks.map(function(t,i){return {id:topic+':'+i,topic:topic,q:t[0],ru:t[1],options:t[2].slice(),answer:t[3]};}).filter(function(t){return (avoid||[]).indexOf(t.id)<0;});
+    if(!candidates.length)return coachExercise(topic,[],offset);
+    return candidates[Math.abs(Number(offset)||0)%candidates.length];
+  }
+  function scheduleCoach(state,topic,day,source){
+    var ex=coachExercise(topic,[],(state.coachStats[topic]||{}).tries||0);
+    if(!ex)return null;
+    var old=state.reinforce[topic];
+    if(!old)state.reinforce[topic]={topic:topic,source:source,created:day,dueDay:day,dueAt:(state.days[day]||0)+4,stage:0,used:[ex.id]};
+    else {old.source=source;old.used=Array.from(new Set((old.used||[]).concat(ex.id)));}
+    return {exercise:ex,selected:null};
+  }
+  function dueCoach(state,day){
+    return Object.values(state.reinforce||{}).filter(function(r){return r&&COACH_TOPICS[r.topic]&&(day>r.dueDay||(day===r.dueDay&&(r.stage===1||(state.days[day]||0)>=r.dueAt)));}).sort(function(a,b){return a.dueDay.localeCompare(b.dueDay)||a.dueAt-b.dueAt;})[0]||null;
+  }
+  function markCoach(state,topic,correct,day,delayed,exerciseId){
+    var r=state.coachStats[topic]||(state.coachStats[topic]={tries:0,ok:0,delayed:0});
+    r.tries++;if(correct)r.ok++;if(delayed)r.delayed++;
+    var q=state.reinforce[topic];
+    if(delayed&&q){
+      q.used=Array.from(new Set((q.used||[]).concat(exerciseId)));
+      if(q.stage===1&&correct)delete state.reinforce[topic];
+      else {q.stage=1;q.dueDay=addDays(day,1);q.dueAt=0;}
+      if(correct)noteOkTo(state.weak,'r:'+COACH_TOPICS[topic].ch);
+    }
+  }
+
   function chapterStats(drills, prog) {
     var res = {};
     drills.forEach(function (d) {
@@ -446,22 +496,23 @@
   function sameStem(a, b) { return a !== b && a.length >= 3 && b.length >= 3 && stem(a) === stem(b); }
 
   var INFL = {
-    s: [2, 'окончание -s: нужно с he / she / it и для нескольких предметов'],
-    ed: [4, 'прошедшее время: глагол + -ed'],
-    ing: [3, 'форма -ing: am / is / are + глагол-ing'],
+    s: [2, 'У смысловых глаголов и существительных окончание -s выполняет разные функции.'],
+    ed: [4, 'У правильных глаголов прошедшая форма обычно -ed/-d; у неправильных — особая форма.'],
+    ing: [3, 'Для действия сейчас: am/is/are + глагол-ing. Форма -ing встречается и в других конструкциях.'],
     er: [9, 'сравнение: короткое слово + -er, длинное: more + слово']
   };
   var CTX_AFTER = { do: [6, 'после do / does глагол без окончаний'], does: [6, 'после do / does глагол без окончаний'],
     did: [6, 'после did глагол в обычной форме'], will: [5, 'после will глагол без окончаний'],
-    to: [10, 'после to глагол без окончаний'] };
+    to: [10, 'В конструкции to + инфинитив используется основная форма глагола'] };
 
   function pairIssue(g, w, prevW, known, auxCtx) {
+    if((w===g+'s'||g===w+'s'||w===g+'es'||g===w+'es') && Math.min(g.length,w.length)>=3 && !auxCtx)return {t:'word',got:g,want:w,note:'Нужна форма «'+w+'», а не «'+g+'». У существительных и глаголов окончание -s выполняет разные функции.'};
     if (sameStem(g, w)) {
       var kw = suffixKind(w), kg = suffixKind(g);
       var ctxw = prevW === 'to' ? 'to' : auxCtx;
       if (!kw && ctxw && CTX_AFTER[ctxw]) return { t: 'rule', ch: CTX_AFTER[ctxw][0], note: CTX_AFTER[ctxw][1], got: g, want: w };
       var k = kw || kg;
-      if (k && INFL[k]) return { t: 'rule', ch: INFL[k][0], note: INFL[k][1], got: g, want: w };
+      if (k && INFL[k] && k !== 's') return { t: 'rule', ch: INFL[k][0], note: INFL[k][1], got: g, want: w };
     }
     var sg = setOf(g), sw = setOf(w);
     if (sg && sw && (sg === sw || (sg === 'conj' || sw === 'conj'))) return fnIssue(sw, w, g);
@@ -478,7 +529,7 @@
     var x = w || g;
     if (set === 'be') {
       if (/^(was|were)$/.test(x) || /^(was|were)$/.test(g || '')) return { t: 'rule', ch: 4, note: 'прошедшее время от «быть»: was / were', got: g || '', want: w || '' };
-      if (ctx === 'ing') return { t: 'rule', ch: 3, note: 'перед -ing нужен am / is / are; с простым глаголом он не нужен', got: g || '', want: w || '' };
+      if (ctx === 'ing') return { t: 'rule', ch: 3, note: 'В Present Continuous: am/is/are + форма -ing. В утвердительном Present Simple смысловой глагол обычно без am/is/are.', got: g || '', want: w || '' };
       return { t: 'rule', ch: 1, note: 'глагол «быть»: am / is / are', got: g || '', want: w || '' };
     }
     if (set === 'aux') return { t: 'rule', ch: 6, note: 'do / does / did в вопросах и отрицании', got: g || '', want: w || '' };
@@ -502,14 +553,14 @@
     var auxCtx = best.w.filter(function (x) { return x === 'do' || x === 'does' || x === 'did' || x === 'will'; })[0] || '';
     var sortedEq = g.slice().sort().join(' ') === best.w.slice().sort().join(' ');
     if (sortedEq && g.join(' ') !== best.w.join(' ')) {
-      return { issues: [{ t: 'rule', ch: 1, note: 'порядок слов: кто → что делает → что', got: g.join(' '), want: best.w.join(' ') }], target: best.target };
+      return { issues: [{ t: 'rule', ch: 1, note: 'Проверь порядок слов в образце: в утверждении обычно подлежащее + сказуемое; в вопросе порядок может отличаться.', got: g.join(' '), want: best.w.join(' ') }], target: best.target };
     }
     best.ops.forEach(function (o) {
       if (o.op === 's') issues.push(pairIssue(o.g, o.w, o.pw, known, auxCtx));
       else if (o.op === 'i') { // лишнее слово в ответе
         var s = setOf(o.g);
         if (s === 'be' && o.g === 'am') issues.push({ t: 'rule', ch: 3, note: 'I\'m + простой глагол — ошибка: для привычки просто I + глагол', got: o.g, want: '' });
-        else if (s === 'be' && !/^(was|were)$/.test(o.g)) issues.push({ t: 'rule', ch: 1, note: 'лишний is / are: два глагола подряд ставить нельзя', got: o.g, want: '' });
+        else if (s === 'be' && !/^(was|were)$/.test(o.g)) issues.push({ t: 'rule', ch: 1, note: 'В данном образце is/are лишнее. Несколько глаголов возможны, если образуют подходящую конструкцию.', got: o.g, want: '' });
         else if (s) issues.push(fnIssue(s, '', o.g, ''));
         else issues.push({ t: 'word', got: o.g, want: '', note: 'лишнее слово «' + o.g + '»' });
       } else if (o.op === 'd') { // слово пропущено
@@ -604,6 +655,9 @@
     var wds = wl.filter(function (x) { return x.e.k === 'w'; }).slice(0, 8);
     L.push('');
     ['generatedBuild','generatedType'].forEach(function(k){var recs=Object.values(st[k] || {}), ok=0,bad=0;recs.forEach(function(r){ok+=r.ok;bad+=r.bad;});L.push((k==='generatedBuild'?'Сборка новых предложений':'Самостоятельный ввод')+': '+ok+' верно / '+bad+' ошибок.');});
+    var coachRows=Object.keys(st.coachStats||{}).map(function(k){var v=st.coachStats[k];return (COACH_TOPICS[k]?COACH_TOPICS[k].title:k)+': '+v.ok+'/'+v.tries;});
+    if(coachRows.length)L.push('Мини-закрепления: '+coachRows.join('; ')+'.');
+    L.push('Отложенных правил: '+Object.keys(st.reinforce||{}).length+'.');
     L.push('Слабые правила (по главам учебника):');
     if (!rules.length) L.push('  — пока нет данных.');
     rules.forEach(function (x) {
@@ -639,7 +693,7 @@
   var pure = {
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
     sentenceTasks: sentenceTasks, selectSentenceTasks: selectSentenceTasks,
-    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,
+    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,COACH_TOPICS:COACH_TOPICS,coachTopic:coachTopic,coachExercise:coachExercise,scheduleCoach:scheduleCoach,dueCoach:dueCoach,markCoach:markCoach,
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
@@ -851,6 +905,7 @@
   }
   function recommendation() { return nextLessonStep(routeRows(),lessonAvailability()); }
   function continueLesson() {
+    if(openDueCoach())return;
     var r=recommendation();
     if(!r){view='plan';session=null;ts=null;render();return;}
     if(r.action==='daily-review')startSession('review');
@@ -888,7 +943,7 @@
       h+='<button class="btn small '+(r.complete?'ghost':'')+'" data-act="'+r.action+'"'+(r.train?' data-kind="'+esc(r.train)+'"':'')+(r.ch?' data-ch="'+r.ch+'"':'')+(disabled||(!r.target&&(r.kind==='review'||r.kind==='fresh'))?' disabled':'')+'>'+ (r.complete?'✓ Повторить':'Начать')+'</button></div>';
     });
     var queue=buildQueue(cards,state,today(),settings.newPerDay+(state.extra[today()]||0),isOn);
-    h+='</div><div class="panel"><h2>Дополнительная практика</h2><p class="muted small">Все карточки на сегодня: '+(queue.due.length+queue.fresh.length)+'.</p><div class="stack"><button class="btn" data-act="start"'+(!queue.due.length&&!queue.fresh.length?' disabled':'')+'>Все карточки на сегодня</button>'+(queue.newLeft>queue.fresh.length?'<button class="btn ghost small" data-act="extra">+ Ещё 10 новых ('+(queue.newLeft-queue.fresh.length)+' осталось)</button>':'')+'</div></div><div class="panel"><h2>Живой разговор с бади</h2><p class="muted small">Перенеси отчёт в чат с преподавателем. Поговорите 10 минут; после урока отметь его и запиши, что разобрали. Приложение не оценивает живую речь автоматически.</p><div class="stack"><button class="btn" data-act="report">Скопировать отчёт для урока</button><button class="btn" data-act="journal">'+(j.live?'Запись разговора':'Записать урок')+'</button></div></div>';
+    h+='</div>'+(dueCoach(state,today())?'<div class="panel"><h2>Пора закрепить правило</h2><button class="btn primary" data-act="continue">Повторить слабую конструкцию</button></div>':'')+'<div class="panel"><h2>Дополнительная практика</h2><p class="muted small">Все карточки на сегодня: '+(queue.due.length+queue.fresh.length)+'.</p><div class="stack"><button class="btn" data-act="start"'+(!queue.due.length&&!queue.fresh.length?' disabled':'')+'>Все карточки на сегодня</button>'+(queue.newLeft>queue.fresh.length?'<button class="btn ghost small" data-act="extra">+ Ещё 10 новых ('+(queue.newLeft-queue.fresh.length)+' осталось)</button>':'')+'</div></div><div class="panel"><h2>Живой разговор с бади</h2><p class="muted small">Перенеси отчёт в чат с преподавателем. Поговорите 10 минут; после урока отметь его и запиши, что разобрали. Приложение не оценивает живую речь автоматически.</p><div class="stack"><button class="btn" data-act="report">Скопировать отчёт для урока</button><button class="btn" data-act="journal">'+(j.live?'Запись разговора':'Записать урок')+'</button></div></div>';
     h+='<div class="panel"><h2>Закрепление ошибок</h2><p class="muted small">Разобрано сегодня: '+countActivity(state,today(),'errors')+' разных заданий. '+visibleWeak().length+' слабых мест с материалом для повторения.</p><button class="btn" data-act="tstart" data-kind="weak"'+(!visibleWeak().length?' disabled':'')+'>Отработать слабые места</button></div><button class="btn" data-act="skills">Мои навыки и учебный маршрут</button>';
     return h;
   }
@@ -933,6 +988,56 @@
       shortcut('target','Мои ошибки',weak?weak+' слабых мест':'Пока нет слабых мест','tstart','weak',!weak)+'</div>';
     h+='<div class="home-links"><button class="btn ghost small" data-act="journal">'+uiIcon('journal')+' Журнал занятий</button><button class="btn ghost small" data-act="report">Отчёт для бади</button></div></main>';
     return h;
+  }
+
+
+  var coachView=null,coachBack='home';
+  function prepareCoach(result,item,issues){
+    var topic=coachTopic(item,issues);
+    if(topic){result.coach=scheduleCoach(state,topic,today(),item.card?item.card.id:item.id);saveState();}
+  }
+  function activeCoach(){
+    if(view==='coach')return coachView;
+    if(view==='session'&&session&&session.result)return session.result.coach;
+    if(view==='tsession'&&ts&&ts.items[0]&&ts.items[0].result)return ts.items[0].result.coach;
+    return null;
+  }
+  function openDueCoach(){
+    var q=dueCoach(state,today());if(!q||view==='coach')return false;
+    var ex=coachExercise(q.topic,q.used,(state.coachStats[q.topic]||{}).tries||0);if(!ex)return false;
+    coachBack=view;coachView={exercise:ex,selected:null,delayed:true,topic:q.topic};view='coach';render();return true;
+  }
+  function coachPick(i){
+    var c=activeCoach();if(!c||c.selected!==null||!Number.isInteger(i)||i<0||i>=c.exercise.options.length)return;
+    c.selected=i;markCoach(state,c.exercise.topic,c.exercise.options[i]===c.exercise.answer,today(),!!c.delayed,c.exercise.id);saveState();render();
+  }
+  function coachFinish(){if(view!=='coach')return;view=coachBack;coachView=null;render();}
+  function coachPracticeHTML(c){
+    if(!c)return '';
+    var ex=c.exercise,selected=c.selected!==null,ok=selected&&ex.options[c.selected]===ex.answer;
+    var h='<section class="coach-practice"><div class="coach-kicker">'+(c.delayed?'ВОЗВРАЩАЕМСЯ К ПРАВИЛУ':'ЗАКРЕПИМ ПРАВИЛО')+'</div><p class="coach-question">'+esc(ex.q)+'</p>'+(ex.ru?'<p class="coach-translation">'+esc(ex.ru)+'</p>':'')+'<div class="coach-options">';
+    ex.options.forEach(function(o,i){h+='<button class="btn coach-option'+(selected&&o===ex.answer?' correct':selected&&i===c.selected?' incorrect':'')+'" data-act="coach-pick" data-i="'+i+'"'+(selected?' disabled':'')+'>'+esc(o)+'</button>';});
+    h+='</div>';
+    if(selected)h+='<div class="coach-response '+(ok?'positive':'')+'">'+(ok?'Верно!':'Правильно: '+esc(ex.answer))+(!c.delayed?' Вернёмся к правилу через несколько заданий.':'')+'</div>';
+    return h+'</section>';
+  }
+  function explanationHTML(issues,why,c){
+    var def=c&&COACH_TOPICS[c.exercise.topic],h='';
+    if(def){
+      h+='<section class="coach-explain"><h3>Почему?</h3><p>'+esc(def.rule)+'</p>';
+      if(why&&why!==def.rule)h+='<p class="coach-context">'+escBr(why)+'</p>';
+      h+='<div class="coach-examples"><div class="coach-kicker">СРАВНИ</div>'+def.examples.map(function(e){return '<div>'+esc(e)+'</div>';}).join('')+'</div></section>';
+    }else if(why||(issues&&issues.length)){
+      h+='<section class="coach-explain"><h3>Разбор ответа</h3>'+(why?'<p>'+escBr(why)+'</p>':'')+((issues||[]).map(function(i){return '<div class="coach-detail">'+esc(i.note||((i.got||'—')+' → '+(i.want||'—')))+'</div>';}).join(''))+'</section>';
+    }return h;
+  }
+  function feedbackHTML(status,given,answer){
+    var good=status==='ok',close=status==='close';
+    return '<div class="coach-feedback '+(good?'positive':close?'near':'learn')+'"><div class="feedback-heading">'+uiIcon(good?'check':close?'spark':'book')+'<strong>'+(good?'Отлично!':close?'Почти верно':'Разберём вместе')+'</strong></div>'+(!good&&given?'<div class="feedback-row"><span>Твой ответ</span><span class="given-answer">'+esc(given)+'</span></div>':'')+(!good?'<div class="feedback-row"><span>Правильный вариант</span><b>'+esc(answer)+'</b></div>':'')+'</div>';
+  }
+  function coachPageHTML(){
+    var c=coachView,def=COACH_TOPICS[c.exercise.topic];
+    return '<div class="topbar"><div><div class="eyebrow">ПОВТОРЕНИЕ</div><h2>'+esc(def.title)+'</h2></div></div><div class="panel exercise-card">'+coachPracticeHTML(c)+(c.selected!==null?explanationHTML([],null,c):'')+'</div><button class="btn primary" data-act="coach-finish">'+(c.selected===null?'Пропустить пока':'Продолжить')+'</button>';
   }
 
   function sessionHTML() {
@@ -999,22 +1104,15 @@
         '<button class="btn primary" type="submit" style="margin-top:10px">Проверить</button></form>' +
         '<button class="btn ghost small" data-act="idk" style="margin-top:8px">Не знаю</button></div>';
     } else {
-      var r = session.result;
-      var msg = r.status === 'ok' ? '✅ Верно!' :
-        r.status === 'close' ? '🟡 Почти — следи за написанием: <b>' + esc(mode === 'cloze' ? card.answer : card.en) + '</b>' :
-        r.status === 'skip' ? 'Правильный ответ:' :
-        '❌ Нужно: <b>' + esc(mode === 'cloze' ? card.answer : card.en) + '</b>';
-      h += '<div class="res ' + (r.status === 'close' ? 'close' : r.status === 'ok' ? 'ok' : 'bad') + '" style="margin-top:14px">' + msg +
-        (r.given ? '<div class="small muted" style="font-weight:400">Ты написал: ' + esc(r.given) + '</div>' : '') + '</div>';
-      h += diagHTML(r.diag && r.diag.issues);
-      h += answerBlock(card) + '</div>';
-      if (r.status === 'ok' || r.status === 'close') {
-        h += '<div class="row"><button class="btn good" data-act="rate" data-rating="good">Дальше</button>' +
-          '<button class="btn" data-act="rate" data-rating="easy">Было легко</button></div>';
-      } else {
-        h += '<div class="stack"><button class="btn bad" data-act="rate" data-rating="again">Дальше (повторим)</button>' +
-          (r.status === 'bad' ? '<button class="btn ghost small" data-act="rate" data-rating="good">Я был прав (синоним)</button>' : '') + '</div>';
-      }
+      var r=session.result,ans=mode==='cloze'?card.answer:card.en,full=mode==='cloze'?card.text.replace('___',card.answer):card.en;
+      h='<div class="topbar exercise-top"><button class="icon-btn" data-act="home" aria-label="Выйти">✕</button><div class="progress"><i style="width:'+pct+'%"></i></div><div class="badge">'+session.done+'/'+session.total+'</div></div><div class="panel exercise-card"><div class="tag">'+(mode==='cloze'?'Вставь слово':mode==='listen'?'Аудирование':'Перевод')+'</div>'+
+      '<div class="line"><div class="exercise-answer">'+(mode==='cloze'?esc(card.text.split('___')[0])+'<mark>'+esc(card.answer)+'</mark>'+esc(card.text.split('___').slice(1).join('___')):esc(full))+'</div>'+speakBtn(full)+'</div>'+
+      (card.ru?'<p class="coach-translation">'+esc(card.ru)+'</p>':'')+feedbackHTML(r.status,r.given,ans);
+      if(r.status==='ok'){if(card.note)h+='<p class="coach-context">'+escBr(card.note)+'</p>';if(card.ex)h+='<div class="ex"><div class="line">'+esc(card.ex)+speakBtn(card.ex)+'</div><div class="coach-translation">'+esc(card.exRu||'')+'</div></div>';}
+      else h+=explanationHTML(r.diag&&r.diag.issues,card.note,r.coach);
+      h+=coachPracticeHTML(r.coach)+'</div>';
+      if(r.status==='ok'||r.status==='close')h+='<div class="row"><button class="btn primary" data-act="rate" data-rating="good">Продолжить</button><button class="btn ghost" data-act="rate" data-rating="easy">Было легко</button></div>';
+      else h+='<div class="stack"><button class="btn primary" data-act="rate" data-rating="again">Продолжить · повторим</button>'+((r.status==='bad'&&mode==='type'&&!r.coach&&!(r.diag&&r.diag.issues.some(function(x){return x.t==='rule';})))?'<button class="btn ghost small" data-act="rate" data-rating="good">Другой допустимый перевод (самооценка)</button>':'')+'</div>';
     }
     return h;
   }
@@ -1118,6 +1216,7 @@
   function render() {
     if (view === 'home') root.innerHTML = homeHTML();
     else if (view === 'session') { root.innerHTML = sessionHTML(); afterSessionRender(); }
+    else if(view==='coach')root.innerHTML=coachPageHTML();
     else if (view === 'plan') root.innerHTML = dailyPlanHTML();
     else if (view === 'skills') root.innerHTML = skillsHTML();
     else if (view === 'phone') root.innerHTML = headerPage('Samsung / Android')+phonePanelHTML();
@@ -1163,6 +1262,7 @@
     var item = session.queue.shift();
     var day = today();
     var res = session.result;
+    if(res&&(res.status==='bad'||res.status==='skip')&&(item.mode==='cloze'||res.coach||(res.diag&&res.diag.issues.some(function(i){return i.t==='rule';}))))rating='again';
     var isWord = item.card.type === 'word' || item.card.type === 'phrase';
     if (res && res.diag && (rating === 'again' || res.status === 'close')) noteIssues(res.diag.issues);
     else if (rating === 'again' && isWord) noteIssues([wordIssue(item.card)]);
@@ -1181,7 +1281,7 @@
     }
     session.step = 'ask';
     session.result = null;
-    render();
+    if(!openDueCoach())render();
   }
 
   function submitAnswer(text) {
@@ -1194,10 +1294,13 @@
     var diag = null;
     if (status !== 'ok') {
       diag = diagnose(text, targets, known());
+      var topic=COACH_CARDS[card.id];
+      if(item.mode==='cloze'&&topic&&status==='bad')diag.issues=[{t:'rule',ch:COACH_TOPICS[topic].ch,note:COACH_TOPICS[topic].rule,got:text.trim(),want:card.answer}];
       if (!diag.issues.length) diag.issues = [wordIssue(card)];
     }
     session.step = 'result';
     session.result = { status: status, given: text.trim(), diag: diag };
+    if(status==='bad')prepareCoach(session.result,item,diag&&diag.issues);
     render();
   }
 
@@ -1490,6 +1593,7 @@
           : 'w:' + it.card.en.toLowerCase());
       }
     }
+    if(!ok&&!it.counted)prepareCoach(it.result,it,it.diag);
     if (ok && !close && (it.origKind === 'sentence' || it.task) && !it.counted) { state.used[it.card.id] = (state.used[it.card.id] || 0) + 1; saveState(); }
     record(it, ok);
     ts.step = 'result';
@@ -1540,7 +1644,7 @@
     ts.items.shift();
     ts.done++;
     ts.step = 'ask';
-    render();
+    if(!openDueCoach())render();
   }
   function tRetry() {
     if (!ts || !ts.wrong.length) return;
@@ -1652,17 +1756,13 @@
     return h;
   }
 
-  function resultBlock(it) {
-    var r = it.result, h = '';
-    h += '<div class="res ' + (r.close ? 'close' : r.ok ? 'ok' : 'bad') + '" style="margin-top:14px">' +
-      (r.close ? '🟡 Засчитано, но есть опечатка. Пишется: <b>' + esc(it.answer || (it.card && it.card.en) || '') + '</b>'
-        : r.ok ? '✅ Верно!' : '❌ Верный ответ: <b>' + esc(it.answer) + '</b>') +
-      (!r.ok && r.given ? '<div class="small muted" style="font-weight:400">Ты ответил: ' + esc(r.given) + '</div>' : '') + '</div>';
-    if (!r.ok || r.close) h += diagHTML(it.diag);
-    if (it.why) h += '<div class="note" style="margin-top:0">' + esc(it.why) + '</div>';
-    if (it.task || it.dialogue) h += '<div class="line"><div class="big">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>'; 
-    else if (it.card) h += answerBlock(it.card);
-    return h;
+  function resultBlock(it){
+    var r=it.result,h=feedbackHTML(r.close?'close':r.ok?'ok':'bad',r.given,it.answer);
+    if(it.kind==='type'||it.kind==='build')h+='<div class="line"><div class="exercise-answer">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>';
+    if(!r.ok||r.close)h+=explanationHTML(it.diag,it.why||(it.card&&it.card.note),r.coach);
+    else if(it.why)h+='<p class="coach-context">'+esc(it.why)+'</p>';
+    if(it.card&&!it.task&&!it.dialogue&&it.card.ex)h+='<div class="ex"><div class="line">'+esc(it.card.ex)+speakBtn(it.card.ex)+'</div><div class="coach-translation">'+esc(it.card.exRu||'')+'</div></div>';
+    return h+coachPracticeHTML(r.coach);
   }
 
   function tsessionHTML() {
@@ -1750,7 +1850,7 @@
       }
     }
 
-    if (!asking) h += '<button class="btn primary" data-act="tnext">Дальше</button>';
+    if (!asking) h += '<button class="btn primary" data-act="tnext">Продолжить</button>';
     return h;
   }
 
@@ -1791,6 +1891,8 @@
     switch (act) {
       case 'start': startSession(); break;
       case 'continue': continueLesson(); break;
+      case 'coach-pick': coachPick(parseInt(el.getAttribute('data-i'),10)); break;
+      case 'coach-finish': coachFinish(); break;
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
       case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
@@ -1817,7 +1919,7 @@
       case 'settings': view = 'settings'; render(); break;
       case 'reveal': session.step = 'result'; render(); break;
       case 'rate': rate(el.getAttribute('data-rating')); break;
-      case 'idk': session.step = 'result'; session.result = { status: 'skip', given: '', diag: { issues: [wordIssue(session.queue[0].card)] } }; render(); break;
+      case 'idk': session.step = 'result'; var skipped=session.queue[0]; session.result = { status: 'skip', given: '', diag: { issues: [wordIssue(skipped.card)] } }; prepareCoach(session.result,skipped,session.result.diag.issues); render(); break;
       case 'speak': speak(el.getAttribute('data-text')); break;
       case 'slow': speak(el.getAttribute('data-text'), 0.6); break;
       case 'say': startListening(el.getAttribute('data-text')); break;
@@ -1924,7 +2026,7 @@
       try {
         var data = JSON.parse(reader.result);
         if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
+        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
         state = normalizeState(data);
         saveJSON(LS.progress, state);
         toast('Прогресс загружен');

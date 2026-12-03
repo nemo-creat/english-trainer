@@ -48,7 +48,7 @@
    "answer": "shows",
    "hint": "(show)",
    "ru": "Моя программа показывает продажи.",
-   "note": "software = it, поэтому глагол с -s."
+   "note": "My software = it. В утвердительном Present Simple: he/she/it shows; I/you/we/they show."
   },
   {
    "id": "r-ing",
@@ -108,15 +108,16 @@
    "text": "My software ___ sellers.",
    "answer": "helps",
    "hint": "(help)",
-   "ru": "Моя программа помогает продавцам."
+   "ru": "Моя программа помогает продавцам.",
+   "note": "My software = it. В утверждении Present Simple: helps; с I/you/we/they — help."
   },
   {
    "id": "r-s",
    "type": "rule",
    "lesson": "2026-11-12",
-   "front": "he / she / it / software + глагол: что добавляем?",
-   "back": "-s на конце глагола",
-   "note": "My software shows. It helps. She works.\nС I / you / we / they без -s: I use, they use."
+   "front": "Present Simple: как меняется глагол в утверждении с he/she/it?",
+   "back": "Обычно -s или -es (study → studies; have → has).",
+   "note": "I show — я показываю.\nShe shows — она показывает.\nThey show — они показывают.\nПосле does/doesn't: show, без -s."
   },
   {
    "id": "w-sales",
@@ -166,14 +167,14 @@
    "answer": "uses",
    "hint": "(use)",
    "ru": "Она пользуется этим каждый день.",
-   "note": "he / she / it + глагол-s. С I / you / we / they без -s."
+   "note": "She uses; I/you/we/they use. В вопросе: Does she use?"
   },
   {
    "id": "r-the",
    "type": "rule",
    "lesson": "2026-11-12",
    "front": "Когда нужен the?",
-   "back": "Когда речь о конкретных данных, которые мы оба знаем",
+   "back": "The часто указывает на конкретный, уже известный или однозначно определяемый предмет/данные.",
    "note": "I check all the statistics. (конкретные)\nI like statistics. (вообще)"
   },
   {
@@ -225,7 +226,7 @@
    "answer": "working",
    "hint": "(work)",
    "ru": "Я сейчас работаю над Imabu.",
-   "note": "I'm + глагол-ing."
+   "note": "Действие сейчас: I am (I'm) + working."
   },
   {
    "id": "r-seeyou",
@@ -285,7 +286,7 @@
    "lesson": "2026-11-12",
    "text": "When sales go down, I check all ___ statistics.",
    "answer": "the",
-   "hint": "",
+   "hint": "(конкретная статистика; определённый артикль)",
    "ru": "Когда продажи падают, я проверяю всю статистику."
   },
   {
@@ -342,7 +343,7 @@
    "ru": "показывать",
    "ex": "My software shows all of this.",
    "exRu": "Моя программа показывает всё это.",
-   "note": "software / it / he / she + глагол-s: shows.",
+   "note": "В утвердительном Present Simple: software/it/he/she shows; I/you/we/they show.",
    "alts": [
     "show"
    ],
@@ -391,7 +392,7 @@
    "ru": "помогать",
    "ex": "My software helps sellers.",
    "exRu": "Моя программа помогает продавцам.",
-   "note": "После help второй глагол без изменений: helps sellers work.",
+   "note": "После help + дополнение возможны обе формы: helps sellers work / helps sellers to work.",
    "alts": [
     "help"
    ],
@@ -782,7 +783,7 @@
    "type": "rule",
    "lesson": "2026-11-13",
    "front": "Как сказать «делал, уже сделал»?",
-   "back": "глагол + -ed",
+   "back": "У правильных глаголов -ed/-d; неправильные имеют особую форму.",
    "note": "work → worked, fix → fixed, check → checked, add → added.\nЕсть и особые глаголы (go → went), их разберём позже."
   },
   {
@@ -957,9 +958,9 @@
    "id": "r-likeing",
    "type": "rule",
    "lesson": "2026-11-13",
-   "front": "Какая форма глагола после like?",
-   "back": "глагол + -ing",
-   "note": "I like fishing. I like coding. I like making software."
+   "front": "Какие формы возможны после like, когда говорим о занятии?",
+   "back": "like + глагол-ing или like + to + глагол",
+   "note": "I like fishing. I like to fish. Оба варианта возможны."
   },
   {
    "id": "w-intheend",
@@ -1060,9 +1061,9 @@
    "lesson": "2026-11-13",
    "text": "I like ___ software.",
    "answer": "making",
-   "hint": "(make)",
+   "hint": "(make; форма -ing)",
    "ru": "Мне нравится создавать программы.",
-   "note": "После like: глагол + ing."
+   "note": "Здесь тренируем like + -ing. Форма like to make тоже допустима."
   },
   {
    "id": "w-better",
@@ -1080,7 +1081,7 @@
    "lesson": "2026-11-13",
    "en": "I like making software better.",
    "ru": "Мне нравится делать программу лучше.",
-   "note": "После like глагол с -ing: I like making.",
+   "note": "После like допустимы -ing и to + глагол: I like making / I like to make.",
    "alts": [
     "I like to make software better."
    ]
@@ -1293,8 +1294,8 @@
    "type": "rule",
    "lesson": "2026-11-14",
    "front": "app или software?",
-   "back": "app — приложение на телефоне; software — программное обеспечение вообще",
-   "note": "I like the app. (маленькое приложение)\nImabu software. (программа / ПО)"
+   "back": "app — приложение на телефоне, компьютере и других устройствах; software — программное обеспечение.",
+   "note": "I like the app. (конкретное приложение)\nImabu software. (программное обеспечение)"
   },
   {
    "id": "k-need",
@@ -1542,7 +1543,7 @@
    "ru": "Я собираюсь обновить приложение.",
    "ex": "I'm going to check the stock tomorrow.",
    "exRu": "Завтра я собираюсь проверить остатки.",
-   "note": "Планы: I'm going to + глагол. Рядом с will (гл. 5): going to = уже решил, will = решил сейчас.",
+   "note": "Going to часто выражает заранее намеченный план; will — решение в момент речи или прогноз. Употребление зависит от контекста.",
    "alts": [
     "I am going to update the app."
    ]
@@ -1751,7 +1752,7 @@
    "ru": "Открой настройки.",
    "ex": "Open the settings and choose a language.",
    "exRu": "Открой настройки и выбери язык.",
-   "note": "the settings: настройки конкретного приложения, всегда the (гл. 8). open ≠ opened (команда).",
+   "note": "Open Settings — название раздела меню; open the settings — настройки конкретного приложения.",
    "alts": [
     "Open settings.",
     "Open the settings."
@@ -1794,7 +1795,7 @@
    "ru": "Сохрани изменения.",
    "ex": "Don't forget to save the changes.",
    "exRu": "Не забудь сохранить изменения.",
-   "note": "the changes: именно твои изменения (the, гл. 8). Changes всегда во множественном числе.",
+   "note": "The changes — конкретные изменения. Одно изменение — a change.",
    "alts": [
     "Save your changes."
    ]
@@ -1808,7 +1809,7 @@
    "ru": "Скопируй и вставь текст.",
    "ex": "Copy the link and paste it here.",
    "exRu": "Скопируй ссылку и вставь её сюда.",
-   "note": "Два глагола соединяет and (гл. 1: «cook and eat»).",
+   "note": "Однородные действия можно соединить and: copy and paste.",
    "alts": [
     "Copy and paste."
    ]

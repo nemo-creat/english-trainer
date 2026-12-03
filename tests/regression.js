@@ -91,3 +91,27 @@ assert.equal(p.nextLessonStep(uiRows,{listen:false,dialogue:false}),null);
 assert.equal(p.nextLessonStep(uiRows,{}).kind,'listen');
 assert.equal(p.nextLessonStep([],{}),null);
 console.log('Next lesson navigation tests passed');
+
+const cs=p.normalizeState({cards:{old:{stage:2}},days:{'2026-12-03':4}});
+assert.equal(cs.cards.old.stage,2);
+assert.ok(p.COACH_TOPICS.agreement.rule.includes('единственного числа'));
+assert.equal(p.coachTopic({card:{id:'c-shows'}},[]),'agreement');
+assert.equal(p.coachTopic({d:{id:'d06-03'}},[]),'question');
+assert.equal(p.coachTopic({card:{id:'unrelated'}},[{t:'word',got:'seller',want:'sellers'}]),null);
+assert.equal(p.diagnose('seller',['sellers'],{}).issues[0].t,'word');
+const immediate=p.scheduleCoach(cs,'agreement','2026-12-03','c-shows');
+assert.ok(immediate.exercise);
+assert.equal(p.dueCoach(cs,'2026-12-03'),null);
+cs.days['2026-12-03']=8;
+const due=p.dueCoach(cs,'2026-12-03');
+assert.equal(due.topic,'agreement');
+const transfer=p.coachExercise('agreement',due.used,0);
+assert.ok(transfer.id!==immediate.exercise.id);
+p.markCoach(cs,'agreement',true,'2026-12-03',true,transfer.id);
+assert.equal(p.dueCoach(cs,'2026-12-03'),null);
+assert.equal(p.dueCoach(cs,'2026-12-04').topic,'agreement');
+p.markCoach(cs,'agreement',true,'2026-12-04',true,'agreement:2');
+assert.equal(p.dueCoach(cs,'2026-12-04'),null);
+assert.equal(cs.coachStats.agreement.ok,2);
+for(const t of Object.values(p.COACH_TOPICS)){assert.ok(t.tasks.length>=3);for(const q of t.tasks)assert.ok(q[2].includes(q[3]));}
+console.log('Coach transfer and delayed review tests passed');

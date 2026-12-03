@@ -228,3 +228,35 @@ textarea, input[type="number"] { width:100%;padding:10px 12px;border:1px solid v
   .hero-cta { font-size:14px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important;scroll-behavior:auto!important; } }
+
+/* Shared answer feedback */
+.exercise-card{padding:17px}
+.exercise-answer{font-size:clamp(23px,6.5vw,30px);font-weight:730;line-height:1.25;letter-spacing:-.35px;overflow-wrap:anywhere;min-width:0}
+.exercise-answer mark{color:#6acff8;background:transparent}
+.coach-translation{color:var(--muted);font-size:14px;line-height:1.5;margin:7px 0 10px}
+.coach-feedback{border:1px solid #37475c;background:#202c3d;border-radius:15px;padding:12px;margin:14px 0;color:var(--text)}
+.coach-feedback.positive{border-color:#35765d;background:#1a342f}
+.coach-feedback.near{border-color:#826b42;background:#312d29}
+.feedback-heading{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:16px}
+.feedback-heading .ui-icon{color:#78c8f1;width:19px;height:19px}
+.coach-feedback.positive .ui-icon{color:#78d7ad}
+.feedback-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.3fr);gap:10px;font-size:14px;padding:6px 0;align-items:baseline}
+.feedback-row span:first-child{color:#adbbce}
+.feedback-row b,.given-answer{overflow-wrap:anywhere;min-width:0}
+.given-answer{color:#f0bd9d}
+.coach-explain{border:1px solid #354257;background:#1c2839;padding:14px;border-radius:15px;margin:12px 0}
+.coach-explain h3{font-size:17px;margin:0 0 8px}
+.coach-explain p,.coach-detail{font-size:15px;line-height:1.5;margin:0 0 8px}
+.coach-context{font-size:14px;color:#b7c9dd;line-height:1.5;margin:10px 0}
+.coach-examples{border-top:1px solid #3a475a;margin-top:10px;padding-top:10px;display:grid;gap:5px;font-size:14px}
+.coach-kicker{font-size:11px;letter-spacing:1.1px;font-weight:750;color:#9bb9d1}
+.coach-practice{margin-top:13px;padding:13px;border:1px solid #3b5267;border-radius:15px;background:#1a2b3d}
+.coach-question{font-size:19px;font-weight:650;line-height:1.35;margin:9px 0 5px}
+.coach-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.btn.coach-option{font-size:16px;min-height:48px;padding:9px;overflow-wrap:anywhere;white-space:normal}
+.btn.coach-option.correct{background:#21483c;border-color:#5eb890;color:#d8f7e8;opacity:1}
+.btn.coach-option.incorrect{background:#40362d;border-color:#b69b79;color:#f3d5bc;opacity:1}
+.coach-response{font-size:14px;margin-top:10px;color:#e7c3a6}
+.coach-response.positive{color:#91e1be}
+.btn.opt.bad{background:#40362d;border-color:#a68b6b;color:#f3d5bc}
+.btn.opt.ok{background:#21483c;border-color:#5eb890}
