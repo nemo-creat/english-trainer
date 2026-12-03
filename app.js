@@ -2423,8 +2423,8 @@
     return h+'</article>';
   }
   function tdoneHTML() {
-    var a=trainingTotals(ts.stats),review=ts.wrong.concat(ts.near||[]),pairs=ts.kind==='pairs',unit=pairs?'пар':'заданий';
-    var h=summaryHero('Выполнено '+a.total+' '+unit,review.length?'Ошибки — часть обучения. Закрепим то, что пока трудно.':'Хорошая работа! Продолжай в своём темпе.',[[a.correct,'Верно'],[a.close,'Почти верно'],[a.wrong,'На повторение']]);
+    var a=trainingTotals(ts.stats),review=ts.wrong.concat(ts.near||[]),pairs=ts.kind==='pairs';
+    var h=summaryHero((pairs?'Найдено пар: ':'Выполнено заданий: ')+a.total,review.length?'Ошибки — часть обучения. Закрепим то, что пока трудно.':'Хорошая работа! Продолжай в своём темпе.',[[a.correct,'Верно'],[a.close,'Почти верно'],[a.wrong,'На повторение']]);
     h+='<div class="stack finish-actions">'+(review.length?'<button class="btn primary" data-act="tretry">Закрепить ошибки · '+review.length+'</button><button class="btn" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>':'<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>')+'</div>';
     if(review.length){h+='<div class="section-heading"><h2>Над чем поработать</h2></div>';review.forEach(function(it){h+=summaryError(it);});}
     h+='<div class="stack"><button class="btn ghost" data-act="tstart" data-kind="'+esc(ts.kind)+'" data-ch="'+esc(ts.ch||'')+'">Новая тренировка этого типа</button><button class="btn ghost" data-act="train">В меню тренажёров</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
