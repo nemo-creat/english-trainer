@@ -188,3 +188,15 @@ assert.ok(advanced.some(t=>t.answer==='Did she drink tea yesterday?'));
 assert.ok(advanced.some(t=>t.answer==='I will work at home tomorrow.'));
 for(const t of advanced){assert.ok(t.ru&&t.coach&&t.wordIds.length>=2);assert.ok(!/\b(undefined|null)\b/.test(t.answer));}
 console.log('Lexicon, morphology, controlled grammar progression passed');
+
+assert.ok(lexData.entries.length>=1400);
+assert.ok(lexData.phrases.length>=400);
+assert.equal(new Set(lexData.entries.map(e=>e.lemma.toLowerCase())).size,lexData.entries.length);
+assert.equal(new Set(lexData.phrases.map(e=>e.id)).size,lexData.phrases.length);
+for(const e of lexData.entries){assert.ok(e.senses.length&&e.senses.every(z=>z.ru&&z.pos));assert.ok(Number.isInteger(e.tier));if(e.forms.past){assert.ok(e.forms.third&&e.forms.participle&&e.forms.ing);}}
+for(const word of ['receipt','scooter','rash','earbud','marketplace','headache','boarding','permission','refund'])assert.ok(p.vocabSearch(ref,word).some(x=>x.score===0));
+assert.ok(p.vocabSearch(ref,'withdrew').some(x=>x.card.en==='withdraw'));
+assert.ok(p.vocabSearch(ref,'shelves').some(x=>x.card.en==='shelf'));
+assert.ok(p.vocabSearch(ref,'Could you say that again?').some(x=>x.score===0));
+const advancedWord=ref.find(c=>c.en==='marketplace');assert.ok(advancedWord);assert.ok(!study.some(c=>c.id===advancedWord.id));p.focusWord(ls,advancedWord.id,'2026-12-03');assert.ok(p.lexStudyCards(ref,ls,12).some(c=>c.id===advancedWord.id));
+console.log('Situation vocabulary and tier checks passed');

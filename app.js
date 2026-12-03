@@ -201,9 +201,9 @@
     data.entries.forEach(function(x){
       if(!x||!/^lex-/.test(x.id)||ids.has(x.id)||typeof x.lemma!=='string'||!Array.isArray(x.senses)||!x.senses.length)return;
       var meanings=x.senses.filter(function(z){return z&&typeof z.ru==='string'&&typeof z.pos==='string';});if(!meanings.length)return;
-      ids.add(x.id);result.push({id:x.id,type:'word',en:x.lemma,ru:meanings.map(function(z){return z.ru;}).join('; '),senses:meanings,forms:x.forms||{},lexicon:true,lexOrder:x.order||99999,tier:x.tier||1});
+      ids.add(x.id);result.push({id:x.id,type:'word',en:x.lemma,ru:meanings.map(function(z){return z.ru;}).join('; '),senses:meanings,forms:x.forms||{},lexicon:true,lexOrder:x.order||99999,tier:x.tier||1,topics:x.topics||[],priority:x.priority||3,ex:x.example&&x.example.en,exRu:x.example&&x.example.ru});
     });
-    data.phrases.forEach(function(x){if(x&&/^lexp-/.test(x.id)&&!ids.has(x.id)&&typeof x.en==='string'&&typeof x.ru==='string'){ids.add(x.id);result.push({id:x.id,type:'phrase',en:x.en,ru:x.ru,lexicon:true,lexOrder:100000,tier:1});}});
+    data.phrases.forEach(function(x){if(x&&/^lexp-/.test(x.id)&&!ids.has(x.id)&&typeof x.en==='string'&&typeof x.ru==='string'){ids.add(x.id);result.push({id:x.id,type:'phrase',en:x.en,ru:x.ru,lexicon:true,lexOrder:100000,tier:x.tier||1,topics:x.topic?[x.topic]:[],priority:x.priority||3});}});
     return result;
   }
   function lexReference(base,st,lex){
@@ -214,7 +214,7 @@
       var k=vocabKey(c.en),old=byKey.get(k);
       if(old&&!(st.cards[c.id]||st.focus[c.id])){
         // Keep the existing card ID/translation; enrich dictionary lookup with separate senses.
-        var i=current.indexOf(old);var merged=Object.assign({},old,{forms:c.forms||{},senses:c.senses||[],lexRef:c.id});current[i]=merged;byKey.set(k,merged);return;
+        var i=current.indexOf(old);var merged=Object.assign({},old,{forms:c.forms||{},senses:c.senses||[],lexRef:c.id,topics:c.topics||[]});current[i]=merged;byKey.set(k,merged);return;
       }
       if(!ids.has(c.id)){extra.push(c);ids.add(c.id);}
     });
@@ -228,7 +228,22 @@
     // Rotate in small groups without admitting the entire reference dictionary to the exercises.
     var n=Math.max(0,Math.min(30,limit||12)),words=fresh.filter(function(c){return c.type==='word';}),phrases=fresh.filter(function(c){return c.type==='phrase';});
     var p=Math.min(3,Math.floor(n/4),phrases.length);
-    return base.concat(words.slice(0,n-p),phrases.slice(0,p));
+    function balanced(items,count){
+      var picked=[],used=new Set(),topicCounts=Object.create(null);
+      var ranked=items.slice().sort(function(a,b){
+        var ap=a.lexOrder<=75?0:a.priority||3,bp=b.lexOrder<=75?0:b.priority||3;
+        return ap-bp||a.lexOrder-b.lexOrder;
+      });
+      for(var i=0;i<ranked.length&&picked.length<count;i++){
+        var c=ranked[i],t=(c.topics||[])[0]||'base';
+        // Core functional vocabulary remains first; later groups are mixed.
+        if(c.lexOrder>75&&topicCounts[t]>=3)continue;
+        picked.push(c);used.add(c.id);topicCounts[t]=(topicCounts[t]||0)+1;
+      }
+      for(var j=0;j<ranked.length&&picked.length<count;j++)if(!used.has(ranked[j].id))picked.push(ranked[j]);
+      return picked;
+    }
+    return base.concat(balanced(words,n-p),balanced(phrases,p));
   }
   function interleaveFresh(pool,st){
     var first=pool.filter(function(c){return personalPriority(st,c)<2;});
@@ -595,7 +610,7 @@
     if(!key||key.indexOf(' ')!==-1)return [];
     function add(base,ru,detail){if(!ru||seen[ru])return;seen[ru]=true;out.push({base:base,ru:ru,detail:detail});}
     all.forEach(function(c){if(c.type==='word'&&c.en&&norm(c.en).replace(/^to /,'')===key)add(c.en,c.ru,'Из словаря');});
-    all.forEach(function(c){if(c.type!=='word'||!c.en)return;var base=norm(c.en).replace(/^to /,'');if(key===base||lexForms(c).includes(key)){(c.senses||[]).forEach(function(z){add(c.en,z.ru,key===base?'Общий словарь · '+z.pos:'Словоформа · '+z.pos);});}});
+    all.forEach(function(c){if(c.type!=='word'||!c.en)return;var base=norm(c.en).replace(/^to /,'');if(key===base||lexForms(c).includes(key)){(c.senses||[]).forEach(function(z){var pos=({"verb":"глагол","noun":"существительное","adj":"прилагательное","adv":"наречие","pron":"местоимение","det":"определитель","prep":"предлог","conj":"союз","modal":"модальный глагол","article":"артикль","interj":"междометие","num":"числительное"})[z.pos]||z.pos;add(c.en,z.ru,key===base?'Общий словарь · '+pos:'Словоформа · '+pos);});}});
     if(Object.prototype.hasOwnProperty.call(BASIC_GLOSS,key))add(key,BASIC_GLOSS[key],'Базовое значение');
     // Only known lexical frames, not fuzzy matches, supply definitions of inflected verbs.
     all.forEach(function(c){(c.sentenceFrames||[]).forEach(function(fr){
