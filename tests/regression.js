@@ -268,3 +268,13 @@ assert.equal(p.generatedSpeechTip({form:'negative',answer:'You do not buy food e
 assert.equal(p.generatedSpeechTip({form:'negative',tense:'past',answer:'She did not work yesterday.'}).en,"She didn't work yesterday.");
 assert.equal(p.generatedSpeechTip({form:'positive',answer:'I work.'}),null);
 console.log('Completion totals, duplicate feedback and conversational contractions passed');
+
+
+ // Natural alternatives in free-form travel dialogues; keep meaning and grammar strict.
+const coffee = cards.find(c=>c.id==='tr-p-coffee');
+for(const phrase of ['Can I have a cold coffee without sugar','Can I have an iced coffee without sugar, please?','Could I have a cold coffee without sugar?','I would like a cold coffee without sugar.'])
+ assert.equal(p.checkText(phrase,[coffee.en].concat(coffee.alts),false),'ok',phrase);
+for(const phrase of ['Can I have a cold coffee with sugar?','Can I have a hot coffee without sugar?','Can I has a cold coffee without sugar?','Can I have a cold coffee?'])
+ assert.equal(p.checkText(phrase,[coffee.en].concat(coffee.alts),false),'bad',phrase);
+assert.equal(p.checkText('Can I pay by card please',['Can I pay by card?'],false),'ok');
+assert.equal(p.checkText('Can I pay by cash please',['Can I pay by card?'],false),'bad');
