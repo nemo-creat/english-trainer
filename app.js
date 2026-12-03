@@ -937,13 +937,12 @@
   /* ---------- слабые места: учёт и показ ---------- */
   var knownCache = null;
   function known() {
-    var n = cards.length + (drillData.drills || []).length;
-    if (knownCache && knownCache.n === n) { setKnown(knownCache.map); return knownCache.map; }
+    if (knownCache && knownCache.cards === cards && knownCache.drills === drillData.drills) { setKnown(knownCache.map); return knownCache.map; }
     var map = {};
     function add(s) { expand(String(s || '')).forEach(function (w) { map[w] = 1; }); }
     cards.forEach(function (c) { add(c.en); add(c.ex); add(c.text); add(c.answer); });
     (drillData.drills || []).forEach(function (d) { add(d.q); add(d.answer); (d.options || []).forEach(add); });
-    knownCache = { n: n, map: map };
+    knownCache = { cards: cards, drills: drillData.drills, map: map };
     setKnown(map);
     return map;
   }
