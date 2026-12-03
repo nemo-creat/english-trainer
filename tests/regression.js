@@ -84,3 +84,10 @@ assert.ok(p.sentenceTasks(cards,{cards:{}},{samsung1:false}).every(t=>t.card.pac
 assert.equal(phoneTasks.find(t=>t.id==='gen:sam-w-turn-on:wifi:he:positive').answer,'He turns on Wi-Fi every morning.');
 assert.equal(phoneTasks.find(t=>t.id==='gen:sam-w-turn-on:wifi:he:question').answer,'Does he turn on Wi-Fi every morning?');
 console.log('Samsung interface vocabulary tests passed');
+
+const uiRows=[{kind:'review',complete:true},{kind:'listen',complete:false},{kind:'dialogue',complete:false}];
+assert.equal(p.nextLessonStep(uiRows,{listen:false}).kind,'dialogue');
+assert.equal(p.nextLessonStep(uiRows,{listen:false,dialogue:false}),null);
+assert.equal(p.nextLessonStep(uiRows,{}).kind,'listen');
+assert.equal(p.nextLessonStep([],{}),null);
+console.log('Next lesson navigation tests passed');

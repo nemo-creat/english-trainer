@@ -386,7 +386,7 @@
       return Object.assign({kind:kind,title:title,target:target,done:done,complete:done>=target,action:action},extra||{});
     };
     return [
-      row('review','Повтори знакомое',Math.min(DAILY_GOALS.review,reviewed+queue.due.length),'daily-review'),
+      row('review','Повтори знакомое',Math.min(DAILY_GOALS.review,reviewed+queue.due.filter(function(c){return !(activityDay(state,day).review||{})[c.id];}).length),'daily-review'),
       row('fresh','Познакомься с новыми словами',Math.min(DAILY_GOALS.fresh,fresh+queue.fresh.length),'daily-fresh'),
       row('grammar','Пойми грамматику',DAILY_GOALS.grammar,'tstart',{train:'chapter',ch:focus}),
       row('sentences','Применяй: предложения',DAILY_GOALS.sentences,'tstart',{train:mode}),
@@ -395,6 +395,10 @@
     ];
   }
 
+  function nextLessonStep(rows, availability) {
+    availability=availability || {};
+    return rows.find(function(r){return !r.complete && availability[r.kind]!==false;}) || null;
+  }
   function chapterStats(drills, prog) {
     var res = {};
     drills.forEach(function (d) {
@@ -635,7 +639,7 @@
   var pure = {
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
     sentenceTasks: sentenceTasks, selectSentenceTasks: selectSentenceTasks,
-    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,DIALOGUES:DIALOGUES,
+    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,nextLessonStep:nextLessonStep,DIALOGUES:DIALOGUES,
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
@@ -812,6 +816,64 @@
   }
 
 
+
+  var UI_ICONS = {
+    home:'<path d="m3 10 9-7 9 7v10H5V10"/><path d="M9 20v-6h6v6"/>',
+    practice:'<path d="M6 8v8m-3-6v4m15-6v8m3-6v4M6 12h12"/><path d="M6 7h3v10H6zm9 0h3v10h-3z"/>',
+    book:'<path d="M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2zm0 0v15"/>',
+    chart:'<path d="M3 3v18h18M8 16v-5m5 5V7m5 9v-3"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="8"/>',
+    flame:'<path d="M12 22c-5 0-8-4-7-8 1-3 3-4 3-7 2 1 3 3 3 4 2-3 3-6 2-9 5 4 7 8 7 12 0 5-3 8-8 8Z"/><path d="M12 22c-3-2-3-5 0-8 0 2 4 4 2 7"/>',
+    arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    repeat:'<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/>',
+    spark:'<path d="m12 2 2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2ZM20 15v6m-3-3h6"/>',
+    puzzle:'<path d="M3 3h7v4a2 2 0 1 0 4 0V3h7v7h-4a2 2 0 1 0 0 4h4v7h-7v-4a2 2 0 1 0-4 0v4H3v-7h4a2 2 0 1 0 0-4H3Z"/>',
+    chat:'<path d="M21 4H3v13h5l-2 4 6-4h9V4Z"/><path d="M7 9h10m-10 4h6"/>',
+    phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    journal:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M2 7h5M2 12h5M2 17h5m3-9h6m-6 4h6m-6 4h4"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    keyboard:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>'
+  };
+  function uiIcon(name) {
+    return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(UI_ICONS[name]||'')+'</svg>';
+  }
+  function bottomNavHTML() {
+    var group=({home:'home',plan:'home',train:'train',dialogues:'train',phone:'train',sentences:'train',library:'library',skills:'skills',journal:'skills',report:'skills',settings:'home'})[view];
+    if(!group)return '';
+    return '<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-inner">'+[
+      ['home','home','Урок'],['train','practice','Практика'],['library','book','Словарь'],['skills','chart','Прогресс']
+    ].map(function(item){return '<button type="button" data-act="'+item[0]+'" class="nav-tab'+(group===item[0]?' active':'')+'"'+(group===item[0]?' aria-current="page"':'')+'>'+uiIcon(item[1])+'<span>'+item[2]+'</span></button>';}).join('')+'</div></nav>';
+  }
+  function lessonAvailability() {
+    var pool=wordPool();
+    return {grammar:!!(drillData.drills||[]).length,sentences:sentenceTasks(pool,state,settings.packs).length>0,listen:ttsOk&&pool.length>0,dialogue:DIALOGUES.some(function(d){return dialogueItems(cards,state,settings.packs,d.id).length>0;})};
+  }
+  function recommendation() { return nextLessonStep(routeRows(),lessonAvailability()); }
+  function continueLesson() {
+    var r=recommendation();
+    if(!r){view='plan';session=null;ts=null;render();return;}
+    if(r.action==='daily-review')startSession('review');
+    else if(r.action==='daily-fresh')startSession('fresh');
+    else if(r.kind==='dialogue'){
+      var done=activityDay(state,today()).dialogue||{};
+      var topics=DIALOGUES.map(function(d){return {id:d.id,n:dialogueItems(cards,state,settings.packs,d.id).filter(function(it){return !done[it.id];}).length};}).filter(function(t){return t.n>0;}).sort(function(a,b){return b.n-a.n;});
+      if(topics.length)startTraining('dialogue',topics[0].id,r.target-r.done);
+      else {view='dialogues';render();}
+    } else if(r.train)startTraining(r.train,r.ch,r.target-r.done);
+    else {view='plan';render();}
+  }
+  function shortcut(icon,title,sub,action,kind,disabled) {
+    return '<button type="button" class="shortcut shortcut-'+icon+'" data-act="'+action+'"'+(kind?' data-kind="'+kind+'"':'')+(disabled?' disabled':'')+'><span class="shortcut-icon">'+uiIcon(icon)+'</span><span class="shortcut-title">'+esc(title)+'</span><span class="shortcut-sub">'+esc(sub)+'</span></button>';
+  }
+  function phonePanelHTML() {
+    var phone=wordPool().filter(function(c){return c.pack==='samsung1';});
+    return '<div class="panel"><h2>Samsung / Android</h2><p class="muted small">Английский интерфейс телефона · '+phone.length+' доступных карточек. Изучение учитывает дневной лимит новых слов.</p><div class="stack"><button class="btn primary" data-act="pack-learn" data-packid="samsung1"'+(settings.packs.samsung1===false?' disabled':'')+'>Изучить и повторить · до 5</button><button class="btn" data-act="tstart" data-kind="packReview" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Узнай перевод · 10</button><button class="btn" data-act="tstart" data-kind="packType" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Напиши по-английски · 10</button><button class="btn" data-act="tstart" data-kind="packSentence" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Собери фразы · 10</button></div></div>';
+  }
+  function sentencesPageHTML() {
+    return headerPage('Предложения')+'<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря: утверждения, отрицания, вопросы в Present Simple.</p><div class="stack"><button class="btn primary" data-act="tstart" data-kind="generatedBuild">'+uiIcon('puzzle')+' Собрать из слов</button><button class="btn" data-act="tstart" data-kind="generatedType">'+uiIcon('keyboard')+' Написать самостоятельно</button><button class="btn" data-act="tstart" data-kind="sentence">Собрать готовые фразы</button></div></div>';
+  }
+
   function headerPage(title) {return '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">'+esc(title)+'</h2><span></span></div>';}
   function routeRows() {
     return dailyRoute(state,today(),cards,drillData.drills,settings.packs,settings.newPerDay+(state.extra[today()]||0));
@@ -825,19 +887,21 @@
       h+='<div class="list-item"><div class="line"><b>'+esc(r.title)+'</b><span class="chip">'+r.done+'/'+r.target+'</span></div><div class="small muted">'+esc(details.replace(/^ · /,''))+'</div>';
       h+='<button class="btn small '+(r.complete?'ghost':'')+'" data-act="'+r.action+'"'+(r.train?' data-kind="'+esc(r.train)+'"':'')+(r.ch?' data-ch="'+r.ch+'"':'')+(disabled||(!r.target&&(r.kind==='review'||r.kind==='fresh'))?' disabled':'')+'>'+ (r.complete?'✓ Повторить':'Начать')+'</button></div>';
     });
-    h+='</div><div class="panel"><h2>Живой разговор с бади</h2><p class="muted small">Перенеси отчёт в чат с преподавателем. Поговорите 10 минут; после урока отметь его и запиши, что разобрали. Приложение не оценивает живую речь автоматически.</p><div class="stack"><button class="btn" data-act="report">Скопировать отчёт для урока</button><button class="btn" data-act="journal">'+(j.live?'Запись разговора':'Записать урок')+'</button></div></div>';
+    var queue=buildQueue(cards,state,today(),settings.newPerDay+(state.extra[today()]||0),isOn);
+    h+='</div><div class="panel"><h2>Дополнительная практика</h2><p class="muted small">Все карточки на сегодня: '+(queue.due.length+queue.fresh.length)+'.</p><div class="stack"><button class="btn" data-act="start"'+(!queue.due.length&&!queue.fresh.length?' disabled':'')+'>Все карточки на сегодня</button>'+(queue.newLeft>queue.fresh.length?'<button class="btn ghost small" data-act="extra">+ Ещё 10 новых ('+(queue.newLeft-queue.fresh.length)+' осталось)</button>':'')+'</div></div><div class="panel"><h2>Живой разговор с бади</h2><p class="muted small">Перенеси отчёт в чат с преподавателем. Поговорите 10 минут; после урока отметь его и запиши, что разобрали. Приложение не оценивает живую речь автоматически.</p><div class="stack"><button class="btn" data-act="report">Скопировать отчёт для урока</button><button class="btn" data-act="journal">'+(j.live?'Запись разговора':'Записать урок')+'</button></div></div>';
     h+='<div class="panel"><h2>Закрепление ошибок</h2><p class="muted small">Разобрано сегодня: '+countActivity(state,today(),'errors')+' разных заданий. '+visibleWeak().length+' слабых мест с материалом для повторения.</p><button class="btn" data-act="tstart" data-kind="weak"'+(!visibleWeak().length?' disabled':'')+'>Отработать слабые места</button></div><button class="btn" data-act="skills">Мои навыки и учебный маршрут</button>';
     return h;
   }
   function skillsHTML() {
     var h=headerPage('Мои навыки')+'<div class="panel"><h2>Что получается</h2><p class="muted small">Точность — доля правильных попыток; это не оценка CEFR и не доказательство владения словом в речи.</p>';
+    h+='<div class="list-item"><b>Словарь по ступеням</b>'+ladderHTML()+'</div>';
     var groups=[['Грамматика',state.drills],['Сборка готовых фраз',state.sentence],['Новые предложения: сборка',state.generatedBuild],['Новые предложения: самостоятельный ввод',state.generatedType],['Ситуационные диалоги: письменные ответы',state.dialogue]];
     groups.forEach(function(g){var q=skillSummary(g[1]);h+='<div class="list-item"><div class="line"><b>'+esc(g[0])+'</b><span class="chip">'+(q.accuracy===null?'нет данных':q.accuracy+'%')+'</span></div><div class="small muted">'+q.solved+' разных заданий с верным ответом · '+q.attempts+' попыток</div></div>';});
     var liveDays=Object.values(state.journal).filter(function(j){return j&&j.live;}).length;
     h+='<div class="list-item"><b>Живое общение</b><div class="small muted">'+liveDays+' дней с самостоятельно отмеченным разговором. Качество речи оцениваем на уроке, не по кнопке.</div></div></div>';
     h+='<div class="panel"><h2>Маршрут грамматики</h2><p class="muted small">Готовность к следующему шагу: не менее 5 разных решённых задач (или все, если их меньше), точность от 80% и нет накопленных слабых мест по главе. Это ориентир, а не экзамен.</p>';
     grammarRoute(drillData.drills,state).forEach(function(g){h+='<div class="list-item"><div class="line"><b>'+esc(chName(g.ch))+'</b><span class="chip">'+(g.ready?'готов к следующему шагу':g.accuracy===null?'новое':g.accuracy+'%')+'</span></div><div class="small muted">'+g.correct+'/'+g.total+' разных заданий решено</div><button class="btn small ghost" data-act="tstart" data-kind="chapter" data-ch="'+g.ch+'">Практика</button></div>';});
-    return h+'</div><button class="btn primary" data-act="plan">К плану дня</button>';
+    return h+'</div><div class="home-links"><button class="btn" data-act="journal">Журнал занятий</button><button class="btn" data-act="report">Отчёт для бади</button></div><button class="btn primary" data-act="plan">К плану дня</button>';
   }
   function dialoguesHTML() {
     var h=headerPage('Диалоги')+'<div class="panel"><h2>Практика ситуаций</h2><p class="muted small">Читай или слушай реплику, затем напиши ответ по заданному смыслу. Это сценарии с подготовленными вариантами, не свободный разговор с ИИ. Возможны другие правильные ответы — обсудим их с бади.</p>';
@@ -852,45 +916,22 @@
   }
 
   function homeHTML() {
-    var day = today();
-    var limit = settings.newPerDay + (state.extra[day] || 0);
-    var plan = buildQueue(cards, state, day, limit, isOn);
-    var total = plan.due.length + plan.fresh.length;
-    var active = cards.filter(isOn);
-    var learned = active.filter(function (c) { return state.cards[c.id] && state.cards[c.id].stage >= 3; }).length;
-    var st = streak(state.days, day);
-    var h = '<div class="topbar"><div><h1>English Trainer</h1><div class="muted small">Слова и фразы из наших занятий</div></div>' +
-      '<div class="badge">🔥 ' + st + '</div></div>';
-
-    var route=routeRows(), routeDone=route.filter(function(r){return r.complete;}).length;
-    h+='<div class="panel"><h2>Персональный урок</h2><p class="muted small">'+routeDone+' из '+route.length+' блоков сегодня · учимся понимать, применять и говорить.</p><button class="btn primary" data-act="plan">Открыть план дня</button><div class="row" style="margin-top:8px"><button class="btn small" data-act="skills">Навыки</button><button class="btn small" data-act="journal">Журнал</button><button class="btn small" data-act="dialogues">Диалоги</button></div></div>';
-    h += '<div class="panel"><div class="stats">' +
-      '<div class="stat"><b>' + plan.due.length + '</b><span>повторить</span></div>' +
-      '<div class="stat"><b>' + plan.fresh.length + '</b><span>новых сегодня</span></div>' +
-      '<div class="stat"><b>' + learned + '/' + active.length + '</b><span>выучено</span></div></div>' + ladderHTML() + '</div>';
-
-    if (total > 0) {
-      h += '<button class="btn primary" data-act="start">Начать · ' + total + ' карточек</button>';
-    } else {
-      var nextDue = '';
-      Object.keys(state.cards).forEach(function (id) {
-        var d = state.cards[id].due;
-        if (d > day && (!nextDue || d < nextDue)) nextDue = d;
-      });
-      h += '<div class="panel center"><h2>На сегодня всё ✅</h2><p class="muted">' +
-        (nextDue ? 'Следующее повторение: ' + dueLabel({ due: nextDue }, day) + '.' : 'Новых карточек пока нет — продолжим на занятии.') +
-        '</p></div>';
-    }
-    h += '<div class="stack" style="margin-top:12px">';
-    if (plan.newLeft - plan.fresh.length > 0) {
-      h += '<button class="btn ghost" data-act="extra">+ Ещё 10 новых (' + (plan.newLeft - plan.fresh.length) + ' осталось)</button>';
-    }
-    var weakN = visibleWeak().length;
-    if (weakN) h += '<button class="btn" data-act="tstart" data-kind="weak">🎯 Слабые места: ' + weakN + ' — отработать</button>';
-    h += '<button class="btn" data-act="train">🏋️ Тренажёры: правила и слова</button>';
-    h += '<div class="row"><button class="btn" data-act="library">Все карточки</button>' +
-      '<button class="btn" data-act="settings">Настройки</button></div></div>';
-    h += '<p class="muted small center" style="margin-top:18px">Карточки обновлены: ' + esc(meta.updated || '—') + '</p>';
+    var day=today(), limit=settings.newPerDay+(state.extra[day]||0), queue=buildQueue(cards,state,day,limit,isOn);
+    var counts=ladderCounts(cards,state,settings.packs), familiar=counts.slice(2).reduce(function(a,b){return a+b;},0);
+    var rows=routeRows(), done=rows.filter(function(r){return r.complete;}).length, next=recommendation();
+    var weak=visibleWeak().length, live=(state.journal[day]||{}).live;
+    var h='<main class="home-screen"><header class="home-head"><div><div class="eyebrow">ENGLISH TRAINER</div><h1>Let’s learn!</h1><p class="muted small">Твой английский · каждый день</p></div><div class="head-actions"><span class="streak-pill" aria-label="Дней подряд: '+streak(state.days,day)+'">'+uiIcon('flame')+streak(state.days,day)+'</span><button class="head-settings" data-act="settings" aria-label="Настройки">'+uiIcon('gear')+'</button></div></header>';
+    var headline=next?'Шаг за шагом к разговорному английскому':done===rows.length?'План практики выполнен!':'Продолжим в удобном темпе';
+    h+='<section class="lesson-hero"><div class="hero-top"><span class="eyebrow">УРОК НА СЕГОДНЯ</span><span class="hero-pill">'+done+'/'+rows.length+' блоков</span></div><h2>'+headline+'</h2><div class="hero-progress" role="progressbar" aria-label="Блоки урока" aria-valuemin="0" aria-valuemax="'+rows.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/rows.length*100)+'%"></i></div><div class="hero-next">'+(next?'Следующий шаг: '+esc(next.title):!live?'Живой разговор и журнал доступны в плане.':'Можно разобрать ошибки или повторить материал.')+'</div><button class="btn primary hero-cta" data-act="continue">'+(next?'Продолжить обучение':'Открыть план дня')+uiIcon('arrow')+'</button>'+(next?'<button class="hero-link" data-act="plan">Весь план дня</button>':'')+'</section>';
+    h+='<div class="section-heading"><h2>Твой прогресс</h2><button data-act="skills" class="text-link">Подробнее '+uiIcon('arrow')+'</button></div><div class="mini-stats">'+[
+      ['book',familiar,'Знакомых слов и фраз'],['repeat',queue.due.length,'К повторению'],['spark',queue.fresh.length,'Новых сегодня']
+    ].map(function(x){return '<div class="mini-stat">'+uiIcon(x[0])+'<strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>';}).join('')+'</div>';
+    h+='<div class="section-heading"><h2>Быстрая практика</h2></div><div class="shortcut-grid">'+
+      shortcut('puzzle','Предложения','Собирай и пиши','sentences')+
+      shortcut('chat','Диалоги','Реальные ситуации','dialogues')+
+      (meta.packs&&meta.packs.samsung1?shortcut('phone','Samsung / Android','Интерфейс телефона','phone'):'')+
+      shortcut('target','Мои ошибки',weak?weak+' слабых мест':'Пока нет слабых мест','tstart','weak',!weak)+'</div>';
+    h+='<div class="home-links"><button class="btn ghost small" data-act="journal">'+uiIcon('journal')+' Журнал занятий</button><button class="btn ghost small" data-act="report">Отчёт для бади</button></div></main>';
     return h;
   }
 
@@ -986,7 +1027,7 @@
     return '<div class="panel center" style="margin-top:30px"><div style="font-size:54px">🎉</div><h2>Сессия закончена</h2>' +
       '<p class="muted">Верно: ' + (s.good + s.easy) + ' · Ошибок: ' + s.again + '</p>' +
       '<p class="muted">Завтра к повторению: ' + tomorrowCount + '</p></div>' +
-      '<button class="btn primary" data-act="plan">К плану дня</button><button class="btn ghost" data-act="home">На главную</button>'; 
+      '<div class="stack"><button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>'; 
   }
 
   function libraryHTML() {
@@ -1079,6 +1120,8 @@
     else if (view === 'session') { root.innerHTML = sessionHTML(); afterSessionRender(); }
     else if (view === 'plan') root.innerHTML = dailyPlanHTML();
     else if (view === 'skills') root.innerHTML = skillsHTML();
+    else if (view === 'phone') root.innerHTML = headerPage('Samsung / Android')+phonePanelHTML();
+    else if (view === 'sentences') root.innerHTML = sentencesPageHTML();
     else if (view === 'dialogues') root.innerHTML = dialoguesHTML();
     else if (view === 'journal') root.innerHTML = journalHTML();
     else if (view === 'library') root.innerHTML = libraryHTML();
@@ -1086,6 +1129,8 @@
     else if (view === 'report') root.innerHTML = reportHTML();
     else if (view === 'train') root.innerHTML = trainHTML();
     else if (view === 'tsession') { root.innerHTML = tsessionHTML(); afterTsessionRender(); }
+    var nav=bottomNavHTML(); if(nav)root.innerHTML+=nav;
+    if(root.classList)root.classList.toggle('has-nav',!!nav);
     try { window.scrollTo(0, 0); } catch (e) { /* не критично */ }
   }
 
@@ -1103,7 +1148,8 @@
     var day = today();
     var limit = settings.newPerDay + (state.extra[day] || 0);
     var plan = buildQueue(cards, state, day, limit, function(c){return isOn(c) && (!packId || c.pack===packId);});
-    var chosen = packId ? plan.due.filter(function(c){return c.pack===packId;}).concat(plan.fresh).slice(0,5) : part==='review' ? plan.due.slice(0,5) : part==='fresh' ? plan.fresh.slice(0,5) : plan.due.concat(plan.fresh);
+    var a=activityDay(state,day), reviewed=a.review||{}, fresh=a.fresh||{};
+    var chosen = packId ? plan.due.filter(function(c){return c.pack===packId;}).concat(plan.fresh).slice(0,5) : part==='review' ? plan.due.filter(function(c){return !reviewed[c.id];}).slice(0,Math.max(1,5-Object.keys(reviewed).length)) : part==='fresh' ? plan.fresh.slice(0,Math.max(1,5-Object.keys(fresh).length)) : plan.due.concat(plan.fresh);
     var items = chosen.map(function (c) {
       return { card: c, mode: modeFor(c, state.cards[c.id], day, ttsOk), tries: 0, activityKind:state.cards[c.id]?'review':'fresh' };
     });
@@ -1327,8 +1373,11 @@
     return it;
   }
 
-  function startTraining(kind, ch) {
-    var items = [], list;
+  function startTraining(kind, ch, remaining) {
+    var items = [], list, daily=Number.isFinite(remaining)&&remaining>0, goal=daily?Math.min(10,Math.ceil(remaining)):10;
+    var group=kind==='chapter'?'grammar':kind==='generatedBuild'||kind==='generatedType'?'sentences':kind==='listen'?'listen':kind==='dialogue'?'dialogue':null;
+    var doneToday=group&&daily?(activityDay(state,today())[group]||{}):{};
+    function untried(list){return list.filter(function(it){return !doneToday[it.id];});}
     if (kind==='listen' && !ttsOk){toast('Озвучка в этом браузере недоступна');return;}
     if (kind === 'packReview' || kind === 'packType' || kind === 'packSentence') {
       var packPool=wordPool().filter(function(c){return c.pack===ch;});
@@ -1337,9 +1386,9 @@
       var history=mode==='sentence'?state.sentence:state.train, unique=Object.create(null);
       items=pickWeighted(source,history,source.length).filter(function(c){var key=canon(mode==='sentence'?(c.ex||c.en):c.en);if(unique[key])return false;unique[key]=true;return true;}).slice(0,10).map(function(c){return wordItem(mode,c,packPool);});
     } else if (kind === 'dialogue') {
-      items=dialogueItems(cards,state,settings.packs,ch);
+      items=untried(dialogueItems(cards,state,settings.packs,ch));if(daily)items=items.slice(0,goal);
     } else if (kind === 'generatedBuild' || kind === 'generatedType') {
-      items = selectSentenceTasks(sentenceTasks(wordPool(),state,settings.packs),state,10).map(function(t){return generatedItem(t,kind);});
+      items = selectSentenceTasks(untried(sentenceTasks(wordPool(),state,settings.packs)),state,goal).map(function(t){return generatedItem(t,kind);});
     } else if (kind === 'weak') {
       items = buildWeakItems();
       if (!items.length) { toast(visibleWeak().length ? 'Для этих слабых мест пока нет упражнений' : 'Слабых мест пока нет 👍'); return; }
@@ -1347,7 +1396,7 @@
       list = drillData.drills;
       if (kind === 'mistakes') list = list.filter(function (d) { return d.mine; });
       if (kind === 'chapter') list = list.filter(function (d) { return String(d.ch) === String(ch); });
-      items = pickWeighted(list, state.drills, 10).map(drillItem);
+      var eligible=untried(list);if(daily&&!eligible.length&&kind==='chapter')eligible=untried(drillData.drills);items = pickWeighted(eligible, state.drills, goal).map(drillItem);
     } else {
       var src = wordSource(), pool = wordPool();
       if (kind === 'assemble') src = src.filter(assembleOk);
@@ -1370,10 +1419,10 @@
         var pk = pickWeighted(src, state.train, 12);
         for (var i = 0; i < pk.length; i += 6) if (pk.length - i >= 3) items.push(pairsItem(pk.slice(i, i + 6)));
       } else {
-        items = pickWeighted(src, state.train, 10).map(function (c) { return wordItem(kind, c, pool); });
+        var eligible=untried(src);if(daily&&kind==='listen'&&eligible.length<goal)eligible=untried(pool);items = pickWeighted(eligible, state.train, goal).map(function (c) { return wordItem(kind, c, pool); });
       }
     }
-    if (!items.length) { toast('Пока нет материала для этого тренажёра'); return; }
+    if (!items.length) { toast('Пока нет материала для этого тренажёра'); if(daily){view='plan';render();}return; }
     ts = { kind: kind, ch: ch, items: items, total: items.length, done: 0, step: 'ask', stats: { ok: 0, bad: 0 }, wrong: [] };
     view = 'tsession';
     render();
@@ -1590,7 +1639,7 @@
     h += '<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря. Present Simple: утверждения, отрицания, вопросы. Приоритет знакомым словам и ошибкам; добавляем новую лексику.</p><div class="stack">' +
       '<button class="btn primary" data-act="tstart" data-kind="generatedBuild">🧩 Собрать из слов</button>' +
       '<button class="btn" data-act="tstart" data-kind="generatedType">⌨️ Написать самостоятельно</button></div></div>';
-    if(meta.packs && meta.packs.samsung1){var phone=wordPool().filter(function(c){return c.pack==='samsung1';});h+='<div class="panel"><h2>Samsung / Android</h2><p class="muted small">Тренируй английский интерфейс отдельно: '+phone.length+' доступных карточек. Изучение учитывает дневной лимит новых слов.</p><div class="stack"><button class="btn" data-act="pack-learn" data-packid="samsung1"'+(settings.packs.samsung1===false?' disabled':'')+'>Изучить и повторить карточки · до 5</button><button class="btn" data-act="tstart" data-kind="packReview" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Узнай перевод · 10</button><button class="btn" data-act="tstart" data-kind="packType" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Напиши по-английски · 10</button><button class="btn" data-act="tstart" data-kind="packSentence" data-ch="samsung1"'+(!phone.length?' disabled':'')+'>Собери фразы · 10</button></div></div>';}
+    if(meta.packs && meta.packs.samsung1)h+=phonePanelHTML();
     var src = wordSource(), all = wordPool();
     h += '<div class="panel"><h2>Слова</h2><p class="muted small">Берём слова, которые ты уже видел в приложении (' +
       src.length + ' из ' + all.length + '). Чаще попадаются те, где были ошибки.</p><div class="stack">';
@@ -1721,7 +1770,7 @@
       h += '</div>';
     }
     h += '<div class="stack">' + (ts.wrong.length ? '<button class="btn good" data-act="tretry">Повторить ошибки · ' + ts.wrong.length + '</button>' : '') +
-      '<button class="btn primary" data-act="tstart" data-kind="' + esc(ts.kind) + '" data-ch="' + esc(ts.ch || '') + '">Ещё раз</button>' +
+      '<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn" data-act="tstart" data-kind="' + esc(ts.kind) + '" data-ch="' + esc(ts.ch || '') + '">Ещё раз</button>' +
       '<button class="btn" data-act="train">В меню тренажёров</button><button class="btn ghost" data-act="plan">К плану дня</button></div>'; 
     return h;
   }
@@ -1741,10 +1790,11 @@
     var act = el.getAttribute('data-act');
     switch (act) {
       case 'start': startSession(); break;
+      case 'continue': continueLesson(); break;
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
       case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
-      case 'plan': case 'skills': case 'dialogues': case 'journal': view=act; session=null; ts=null; render(); break;
+      case 'plan': case 'skills': case 'dialogues': case 'journal': case 'phone': case 'sentences': view=act; session=null; ts=null; render(); break;
       case 'extra':
         state.extra[today()] = (state.extra[today()] || 0) + 10;
         saveJSON(LS.progress, state);
