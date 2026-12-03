@@ -43,3 +43,33 @@ assert.deepEqual(old.generated,{});
 assert.deepEqual(old.generatedBuild,{});
 assert.deepEqual(old.generatedType,{});
 console.log('Generated sentence tests passed');
+
+const st=p.normalizeState({cards:{old:{stage:2}},train:{old:{ok:1,bad:0}}});
+assert.equal(st.cards.old.stage,2);
+assert.equal(st.train.old.ok,1);
+assert.deepEqual(st.activity,{});
+assert.deepEqual(st.journal,{});
+p.markActivity(st,'2026-12-03','grammar','d01-01',false);
+p.markActivity(st,'2026-12-03','grammar','d01-01',true);
+assert.equal(p.countActivity(st,'2026-12-03','grammar'),1);
+assert.equal(st.activity['2026-12-03'].grammar['d01-01'].tries,2);
+assert.equal(p.countActivity(st,'2026-12-04','grammar'),0);
+assert.equal(p.lessonFocus(drills,st),1);
+st.weak['r:7']={bad:3,ok:0};
+assert.equal(p.lessonFocus(drills,st),7);
+assert.equal(p.recommendedSentenceMode(st),'generatedBuild');
+for(let i=0;i<8;i++)st.generatedBuild['x'+i]={ok:1,bad:0};
+assert.equal(p.recommendedSentenceMode(st),'generatedType');
+assert.equal(p.skillSummary({}).accuracy,null);
+assert.equal(p.skillSummary({x:{ok:2,bad:1}}).accuracy,67);
+for(const scene of p.DIALOGUES){
+ const items=p.dialogueItems(cards,st,{},scene.id);
+ assert.equal(items.length,scene.turns.length);
+ for(const it of items)assert.equal(p.checkText(it.answer,[it.answer].concat(it.alts),false),'ok');
+}
+assert.equal(p.dialogueItems(cards,st,{travel1:false},'cafe').length,0);
+const route=p.dailyRoute(st,'2026-12-03',cards,drills,{},10);
+assert.equal(route.length,6);
+assert.equal(route.find(r=>r.kind==='grammar').done,1);
+assert.equal(route.find(r=>r.kind==='sentences').train,'generatedType');
+console.log('Daily lesson and dialogue tests passed');

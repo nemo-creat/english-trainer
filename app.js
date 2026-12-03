@@ -181,7 +181,10 @@
       sentence: (s && s.sentence) || {},
       generated: (s && s.generated) || {},
       generatedBuild: (s && s.generatedBuild) || {},
-      generatedType: (s && s.generatedType) || {}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
+      generatedType: (s && s.generatedType) || {},
+      activity: (s && s.activity) || {},
+      dialogue: (s && s.dialogue) || {},
+      journal: (s && s.journal) || {}, // отдельный прогресс сборки предложений     // прогресс тренажёров слов: id -> {ok, bad, last}
       weak: (s && s.weak) || {},       // слабые места: 'r:<глава>' или 'w:<слово>' -> {k, ch, w, bad, ok, last, ex}
       used: (s && s.used) || {}        // сколько раз слово использовано в собранных предложениях: id -> n
     };
@@ -293,6 +296,103 @@
     for(var j=selected.length;j<n;j++) if(!take(true,forms[j%3],true) && !take(true,null,true) && !take(true,forms[j%3],false) && !take(true,null,false)) break;
     while(selected.length<n && (take(false,null,true)||take(false,null,false)||take(true,null,true)||take(true,null,false))) {}
     return shuffle(selected,rng);
+  }
+
+
+  /* Учебный маршрут: фактические попытки и самоотчёт живого общения не смешиваются. */
+  var LESSON_ORDER = [1,2,6,7,3,4,5,8,10,11,9];
+  var DAILY_GOALS = {review:5,fresh:5,grammar:5,sentences:5,listen:3,dialogue:3};
+  function activityDay(state, day) { return (state.activity || {})[day] || {}; }
+  function markActivity(state,day,kind,id,ok) {
+    if (!Object.prototype.hasOwnProperty.call(DAILY_GOALS,kind) && kind!=='errors') return;
+    var activity=state.activity || (state.activity={}), d=activity[day] || (activity[day]={});
+    var group=d[kind] || (d[kind]={});
+    var item=group[id] || (group[id]={tries:0,ok:0});
+    item.tries++; if(ok) item.ok++;
+  }
+  function countActivity(state,day,kind) { return Object.keys(activityDay(state,day)[kind] || {}).length; }
+  function skillSummary(records) {
+    var result={attempts:0,correct:0,distinct:0,solved:0,accuracy:null};
+    Object.values(records || {}).forEach(function(r){
+      if(!r || typeof r!=='object')return;
+      var ok=Number(r.ok)||0,bad=Number(r.bad)||0;
+      if(ok+bad<=0)return;
+      result.attempts+=ok+bad;result.correct+=ok;result.distinct++;if(ok>0)result.solved++;
+    });
+    if(result.attempts)result.accuracy=Math.round(100*result.correct/result.attempts);
+    return result;
+  }
+  function grammarRoute(drills,state) {
+    var stats=chapterStats(drills,state.drills || {}), weak=state.weak || {};
+    return LESSON_ORDER.filter(function(ch){return stats[ch];}).map(function(ch){
+      var st=stats[ch], rows=drills.filter(function(d){return d.ch===ch;});
+      var correct=rows.filter(function(d){var r=(state.drills||{})[d.id];return r&&r.ok>0;}).length;
+      var acc=st.ok+st.bad?Math.round(100*st.ok/(st.ok+st.bad)):null;
+      var w=weak['r:'+ch], outstanding=w?Math.max(0,weakScore(w)):0;
+      var ready=correct>=Math.min(5,st.total)&&acc!==null&&acc>=80&&outstanding===0;
+      return {ch:ch,total:st.total,seen:st.seen,correct:correct,accuracy:acc,weak:outstanding,ready:ready};
+    });
+  }
+  function lessonFocus(drills,state) {
+    var route=grammarRoute(drills,state);
+    var weak=route.filter(function(r){return r.weak>0;}).sort(function(a,b){return b.weak-a.weak;});
+    return (weak[0] || route.find(function(r){return !r.ready;}) || route[0] || {}).ch || 1;
+  }
+  function recommendedSentenceMode(state) {
+    var build=skillSummary(state.generatedBuild);
+    return build.solved>=8 && build.accuracy>=80?'generatedType':'generatedBuild';
+  }
+  var DIALOGUES = [
+    {id:'cafe',title:'В кафе',turns:[
+      ['order','Good morning! What would you like?','Закажи холодный кофе без сахара.','tr-p-coffee'],
+      ['milk','Would you like milk with that?','Попроси без молока.','tr-p-milk'],
+      ['ice','Would you like ice?','Попроси со льдом.','tr-p-ice'],
+      ['finish','Anything else?','Скажи, что это всё, и поблагодари.','tr-p-thatsall'],
+      ['pay','How would you like to pay?','Спроси, можно ли оплатить картой.','tr-p-pay']
+    ]},
+    {id:'shop',title:'В магазине',turns:[
+      ['bananas','Hello! Can I help you?','Попроси бананов.','tr-p-bananas'],
+      ['finish','Anything else?','Скажи, что это всё, и поблагодари.','tr-p-thatsall'],
+      ['pay','Will that be cash or card?','Спроси, можно ли оплатить картой.','tr-p-pay']
+    ]},
+    {id:'directions',title:'Ориентируемся в городе',turns:[
+      ['atm','Hello! How can I help you?','Уточни, есть ли поблизости банкомат.','tr-p-atm'],
+      ['pharmacy','Is there anything else you need?','Спроси, где ближайшая аптека.','tr-p-pharmacy'],
+      ['supermarket','What else are you looking for?','Спроси, где ближайший супермаркет.','tr-p-supermarket'],
+      ['restaurant','Are you looking for somewhere to eat?','Уточни, есть ли поблизости хороший ресторан.','tr-p-restaurant']
+    ]},
+    {id:'help',title:'Когда не понимаешь собеседника',turns:[
+      ['slow','Hello, could you tell me where you are staying and how long you will be here?','Попроси говорить медленнее.','tr-p-slowly'],
+      ['repeat','Sure. Are you staying here for a week?','Попроси повторить.','tr-p-repeat'],
+      ['understand','I mean, how many days are you staying?','Скажи, что не понимаешь.','tr-p-dontunderstand']
+    ]}
+  ];
+  function dialogueItems(cards, state, packs, topic) {
+    var byId=Object.create(null);cards.forEach(function(c){byId[c.id]=c;});
+    var scene=DIALOGUES.find(function(d){return d.id===topic;});
+    if(!scene)return [];
+    return scene.turns.filter(function(t){var c=byId[t[3]];return c&&(packOn(c,packs)||(state.cards||{})[c.id]);}).map(function(t){
+      var c=byId[t[3]];
+      return {id:'dlg:'+scene.id+':'+t[0],store:'dialogue',origKind:'dialogue',kind:'type',card:c,
+        dialogue:true,tag:'Диалог · '+scene.title,prompt:'Ответь собеседнику',partner:t[1],ru:t[2],answer:c.en,alts:c.alts||[],why:c.note||''};
+    });
+  }
+  function dailyRoute(state,day,cards,drills,packs,newLimit) {
+    var queue=buildQueue(cards,state,day,newLimit,function(c){return packOn(c,packs);});
+    var reviewed=countActivity(state,day,'review'), fresh=countActivity(state,day,'fresh');
+    var focus=lessonFocus(drills,state), mode=recommendedSentenceMode(state);
+    var row=function(kind,title,target,action,extra){
+      var done=countActivity(state,day,kind);
+      return Object.assign({kind:kind,title:title,target:target,done:done,complete:done>=target,action:action},extra||{});
+    };
+    return [
+      row('review','Повтори знакомое',Math.min(DAILY_GOALS.review,reviewed+queue.due.length),'daily-review'),
+      row('fresh','Познакомься с новыми словами',Math.min(DAILY_GOALS.fresh,fresh+queue.fresh.length),'daily-fresh'),
+      row('grammar','Пойми грамматику',DAILY_GOALS.grammar,'tstart',{train:'chapter',ch:focus}),
+      row('sentences','Применяй: предложения',DAILY_GOALS.sentences,'tstart',{train:mode}),
+      row('listen','Послушай и распознай',DAILY_GOALS.listen,'tstart',{train:'listen'}),
+      row('dialogue','Ответь в ситуации',DAILY_GOALS.dialogue,'dialogues')
+    ];
   }
 
   function chapterStats(drills, prog) {
@@ -478,7 +578,7 @@
       .sort(function (a, b) { return b.score - a.score || b.e.last.localeCompare(a.e.last); });
   }
 
-  // Текст «Отчёт для Claude»: его вставляют в чат в начале урока
+  // Текст «Отчёт для бади»: его вставляют в чат в начале урока
   function buildReport(o) {
     var st = o.state, day = o.day, cards = o.cards, L = [];
     var words = cards.filter(function (c) { return (c.type === 'word' || c.type === 'phrase') && packOn(c, o.packs); });
@@ -523,13 +623,19 @@
     });
     if (pk.length) L.push('Пакеты: ' + pk.join('; ') + '.');
     L.push('');
-    L.push('Прошу: проведи урок с упором на слабые места и активные слова; ошибки разбирай как раньше.');
+    var focus=lessonFocus(o.drills||[],st), entry=(st.journal||{})[day]||{};
+    L.push('План грамматики: глава '+focus+' '+((o.chapters||{})[focus]||'')+'.');
+    L.push('Сегодня выполнено разных заданий: '+Object.keys(DAILY_GOALS).map(function(k){return k+' '+countActivity(st,day,k);}).join('; ')+'.');
+    L.push('Диалоги (письменные): '+skillSummary(st.dialogue).solved+' разных реплик решено. Живой разговор сегодня: '+(entry.live?'отмечен, '+(entry.minutes||0)+' мин':'не отмечен')+'.');
+    var latest=Object.keys(st.journal||{}).sort().reverse().slice(0,3);latest.forEach(function(d){var j=st.journal[d];if(j.note)L.push('Заметка '+d+': '+j.note);});
+    L.push('Прошу: будь моим преподавателем и разговорным бади. Сначала короткое повторение, 3–5 новых слов в контексте, одно правило, затем живой диалог. Исправляй важные ошибки по ходу, остальные после. В конце дай краткую запись урока для журнала и материал для повторения. Не считай проценты тестов доказательством свободной речи.');
     return L.join('\n');
   }
 
   var pure = {
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,
     sentenceTasks: sentenceTasks, selectSentenceTasks: selectSentenceTasks,
+    markActivity:markActivity,countActivity:countActivity,skillSummary:skillSummary,grammarRoute:grammarRoute,lessonFocus:lessonFocus,recommendedSentenceMode:recommendedSentenceMode,dialogueItems:dialogueItems,dailyRoute:dailyRoute,DIALOGUES:DIALOGUES,
     checkBuild: checkBuild, chapterStats: chapterStats,
     packOn: packOn, ladder: ladder, ladderCounts: ladderCounts, LADDER: LADDER, buildReport: buildReport,
     diagnose: diagnose, setKnown: setKnown, canon: canon, noteIssuesTo: noteIssuesTo, noteOkTo: noteOkTo, weakList: weakList, issueKey: issueKey, expand: expand, stem: stem,
@@ -705,6 +811,46 @@
     return h + '</div></div>';
   }
 
+
+  function headerPage(title) {return '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">'+esc(title)+'</h2><span></span></div>';}
+  function routeRows() {
+    return dailyRoute(state,today(),cards,drillData.drills,settings.packs,settings.newPerDay+(state.extra[today()]||0));
+  }
+  function dailyPlanHTML() {
+    var rows=routeRows(), done=rows.filter(function(r){return r.complete;}).length, j=state.journal[today()]||{};
+    var h=headerPage('Мой урок')+'<div class="panel"><h2>Сегодня · '+esc(today())+'</h2><p class="muted small">Ориентир: 30 минут вместе с живым разговором. Счётчики показывают выполненные разные задания, а не время и не уровень владения.</p><div class="progress"><i style="width:'+Math.round(done/rows.length*100)+'%"></i></div><p class="small muted">'+done+' из '+rows.length+' блоков · '+(j.live?'разговор отмечен':'живой разговор ещё не отмечен')+'</p>';
+    rows.forEach(function(r){
+      var details=r.kind==='grammar'?' · '+chName(r.ch):r.kind==='sentences'?' · '+(r.train==='generatedType'?'самостоятельный ввод':'сборка из слов'):r.kind==='listen'&&!ttsOk?' · озвучка недоступна':'';
+      var disabled=r.kind==='listen'&&!ttsOk;
+      h+='<div class="list-item"><div class="line"><b>'+esc(r.title)+'</b><span class="chip">'+r.done+'/'+r.target+'</span></div><div class="small muted">'+esc(details.replace(/^ · /,''))+'</div>';
+      h+='<button class="btn small '+(r.complete?'ghost':'')+'" data-act="'+r.action+'"'+(r.train?' data-kind="'+esc(r.train)+'"':'')+(r.ch?' data-ch="'+r.ch+'"':'')+(disabled||(!r.target&&(r.kind==='review'||r.kind==='fresh'))?' disabled':'')+'>'+ (r.complete?'✓ Повторить':'Начать')+'</button></div>';
+    });
+    h+='</div><div class="panel"><h2>Живой разговор с бади</h2><p class="muted small">Перенеси отчёт в чат с преподавателем. Поговорите 10 минут; после урока отметь его и запиши, что разобрали. Приложение не оценивает живую речь автоматически.</p><div class="stack"><button class="btn" data-act="report">Скопировать отчёт для урока</button><button class="btn" data-act="journal">'+(j.live?'Запись разговора':'Записать урок')+'</button></div></div>';
+    h+='<div class="panel"><h2>Закрепление ошибок</h2><p class="muted small">Разобрано сегодня: '+countActivity(state,today(),'errors')+' разных заданий. '+visibleWeak().length+' слабых мест с материалом для повторения.</p><button class="btn" data-act="tstart" data-kind="weak"'+(!visibleWeak().length?' disabled':'')+'>Отработать слабые места</button></div><button class="btn" data-act="skills">Мои навыки и учебный маршрут</button>';
+    return h;
+  }
+  function skillsHTML() {
+    var h=headerPage('Мои навыки')+'<div class="panel"><h2>Что получается</h2><p class="muted small">Точность — доля правильных попыток; это не оценка CEFR и не доказательство владения словом в речи.</p>';
+    var groups=[['Грамматика',state.drills],['Сборка готовых фраз',state.sentence],['Новые предложения: сборка',state.generatedBuild],['Новые предложения: самостоятельный ввод',state.generatedType],['Ситуационные диалоги: письменные ответы',state.dialogue]];
+    groups.forEach(function(g){var q=skillSummary(g[1]);h+='<div class="list-item"><div class="line"><b>'+esc(g[0])+'</b><span class="chip">'+(q.accuracy===null?'нет данных':q.accuracy+'%')+'</span></div><div class="small muted">'+q.solved+' разных заданий с верным ответом · '+q.attempts+' попыток</div></div>';});
+    var liveDays=Object.values(state.journal).filter(function(j){return j&&j.live;}).length;
+    h+='<div class="list-item"><b>Живое общение</b><div class="small muted">'+liveDays+' дней с самостоятельно отмеченным разговором. Качество речи оцениваем на уроке, не по кнопке.</div></div></div>';
+    h+='<div class="panel"><h2>Маршрут грамматики</h2><p class="muted small">Готовность к следующему шагу: не менее 5 разных решённых задач (или все, если их меньше), точность от 80% и нет накопленных слабых мест по главе. Это ориентир, а не экзамен.</p>';
+    grammarRoute(drillData.drills,state).forEach(function(g){h+='<div class="list-item"><div class="line"><b>'+esc(chName(g.ch))+'</b><span class="chip">'+(g.ready?'готов к следующему шагу':g.accuracy===null?'новое':g.accuracy+'%')+'</span></div><div class="small muted">'+g.correct+'/'+g.total+' разных заданий решено</div><button class="btn small ghost" data-act="tstart" data-kind="chapter" data-ch="'+g.ch+'">Практика</button></div>';});
+    return h+'</div><button class="btn primary" data-act="plan">К плану дня</button>';
+  }
+  function dialoguesHTML() {
+    var h=headerPage('Диалоги')+'<div class="panel"><h2>Практика ситуаций</h2><p class="muted small">Читай или слушай реплику, затем напиши ответ по заданному смыслу. Это сценарии с подготовленными вариантами, не свободный разговор с ИИ. Возможны другие правильные ответы — обсудим их с бади.</p>';
+    DIALOGUES.forEach(function(d){var items=dialogueItems(cards,state,settings.packs,d.id);h+='<div class="list-item"><div class="line"><b>'+esc(d.title)+'</b><span class="chip">'+items.length+' реплик</span></div><button class="btn small" data-act="tstart" data-kind="dialogue" data-ch="'+d.id+'"'+(!items.length?' disabled':'')+'>Начать</button></div>';});
+    return h+'</div><button class="btn ghost" data-act="plan">К плану дня</button>';
+  }
+  function journalHTML() {
+    var day=today(), j=state.journal[day]||{}, h=headerPage('Журнал занятий')+'<div class="panel"><h2>'+esc(day)+'</h2><form data-form="journal"><label class="pack"><input id="journal-live" type="checkbox"'+(j.live?' checked':'')+'><span>Сегодня был живой разговор с бади</span></label><label class="field" for="journal-min">Минут разговора (самооценка)</label><input id="journal-min" type="number" min="0" max="180" value="'+esc(j.minutes||0)+'"><label class="field" for="journal-note">Что прошли, что было трудно, что повторить</label><textarea id="journal-note" rows="5" maxlength="1500" placeholder="Например: вопросы с do/does; в кафе...">'+esc(j.note||'')+'</textarea><button class="btn primary" type="submit" style="margin-top:10px">Сохранить запись</button></form></div><div class="panel"><h2>Последние занятия</h2>';
+    var dates=Object.keys(state.journal).concat(Object.keys(state.activity)).filter(function(d,i,a){return a.indexOf(d)===i;}).sort().reverse().slice(0,14);
+    dates.forEach(function(d){var rec=state.journal[d]||{}, a=activityDay(state,d);var n=Object.keys(a).reduce(function(sum,k){return sum+Object.keys(a[k]||{}).length;},0);h+='<div class="list-item"><b>'+esc(d)+'</b><div class="small muted">'+n+' выполненных заданий по блокам'+(rec.live?' · разговор '+(rec.minutes||0)+' мин':'')+'</div>'+(rec.note?'<div>'+escBr(rec.note)+'</div>':'')+'</div>';});
+    return h+'</div><button class="btn ghost" data-act="plan">К плану дня</button>';
+  }
+
   function homeHTML() {
     var day = today();
     var limit = settings.newPerDay + (state.extra[day] || 0);
@@ -716,6 +862,8 @@
     var h = '<div class="topbar"><div><h1>English Trainer</h1><div class="muted small">Слова и фразы из наших занятий</div></div>' +
       '<div class="badge">🔥 ' + st + '</div></div>';
 
+    var route=routeRows(), routeDone=route.filter(function(r){return r.complete;}).length;
+    h+='<div class="panel"><h2>Персональный урок</h2><p class="muted small">'+routeDone+' из '+route.length+' блоков сегодня · учимся понимать, применять и говорить.</p><button class="btn primary" data-act="plan">Открыть план дня</button><div class="row" style="margin-top:8px"><button class="btn small" data-act="skills">Навыки</button><button class="btn small" data-act="journal">Журнал</button><button class="btn small" data-act="dialogues">Диалоги</button></div></div>';
     h += '<div class="panel"><div class="stats">' +
       '<div class="stat"><b>' + plan.due.length + '</b><span>повторить</span></div>' +
       '<div class="stat"><b>' + plan.fresh.length + '</b><span>новых сегодня</span></div>' +
@@ -838,7 +986,7 @@
     return '<div class="panel center" style="margin-top:30px"><div style="font-size:54px">🎉</div><h2>Сессия закончена</h2>' +
       '<p class="muted">Верно: ' + (s.good + s.easy) + ' · Ошибок: ' + s.again + '</p>' +
       '<p class="muted">Завтра к повторению: ' + tomorrowCount + '</p></div>' +
-      '<button class="btn primary" data-act="home">На главную</button>';
+      '<button class="btn primary" data-act="plan">К плану дня</button><button class="btn ghost" data-act="home">На главную</button>'; 
   }
 
   function libraryHTML() {
@@ -879,11 +1027,11 @@
   }
 
   function reportText() {
-    return buildReport({ state: state, day: today(), cards: cards, packs: settings.packs, packMeta: meta.packs || {}, chapters: drillData.chapters || {} });
+    return buildReport({ state: state, day: today(), cards: cards, packs: settings.packs, packMeta: meta.packs || {}, chapters: drillData.chapters || {}, drills:drillData.drills });
   }
   function reportHTML() {
-    return '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">Отчёт для Claude</h2><span></span></div>' +
-      '<div class="panel"><p class="muted small">Нажми «Скопировать» и вставь в чат с Claude в начале урока. Так он увидит твои слабые места и слова.</p>' +
+    return '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">Отчёт для бади</h2><span></span></div>' +
+      '<div class="panel"><p class="muted small">Нажми «Скопировать» и вставь в чат с ChatGPT или Claude в начале урока. Так преподаватель увидит твои слабые места, прогресс и записи.</p>' +
       '<textarea id="report" readonly rows="16" style="width:100%">' + esc(reportText()) + '</textarea>' +
       '<button class="btn primary" data-act="copyreport" style="margin-top:10px">Скопировать</button></div>';
   }
@@ -917,7 +1065,7 @@
     h += '</div>';
     h += packsPanelHTML();
     h += '<div class="panel"><h2>Прогресс</h2><p class="muted small">Прогресс хранится в браузере телефона. Если очистить данные Chrome, он пропадёт — сохраняй копию.</p>' +
-      '<div class="stack"><button class="btn" data-act="report">📋 Отчёт для Claude</button><button class="btn" data-act="export">Сохранить копию прогресса</button>' +
+      '<div class="stack"><button class="btn" data-act="report">📋 Отчёт для бади</button><button class="btn" data-act="export">Сохранить копию прогресса</button>' +
       '<label class="btn" style="cursor:pointer">Загрузить копию<input type="file" id="imp" accept="application/json,.json" hidden></label>' +
       '<button class="btn ghost" data-act="reload">Проверить новые карточки</button>' +
       '<button class="btn bad small" data-act="reset">Сбросить весь прогресс</button></div></div>';
@@ -929,6 +1077,10 @@
   function render() {
     if (view === 'home') root.innerHTML = homeHTML();
     else if (view === 'session') { root.innerHTML = sessionHTML(); afterSessionRender(); }
+    else if (view === 'plan') root.innerHTML = dailyPlanHTML();
+    else if (view === 'skills') root.innerHTML = skillsHTML();
+    else if (view === 'dialogues') root.innerHTML = dialoguesHTML();
+    else if (view === 'journal') root.innerHTML = journalHTML();
     else if (view === 'library') root.innerHTML = libraryHTML();
     else if (view === 'settings') root.innerHTML = settingsHTML();
     else if (view === 'report') root.innerHTML = reportHTML();
@@ -947,14 +1099,15 @@
   }
 
   /* ---------- сессия ---------- */
-  function startSession() {
+  function startSession(part) {
     var day = today();
     var limit = settings.newPerDay + (state.extra[day] || 0);
     var plan = buildQueue(cards, state, day, limit, isOn);
-    var items = plan.due.concat(plan.fresh).map(function (c) {
-      return { card: c, mode: modeFor(c, state.cards[c.id], day, ttsOk), tries: 0 };
+    var chosen = part==='review' ? plan.due.slice(0,5) : part==='fresh' ? plan.fresh.slice(0,5) : plan.due.concat(plan.fresh);
+    var items = chosen.map(function (c) {
+      return { card: c, mode: modeFor(c, state.cards[c.id], day, ttsOk), tries: 0, activityKind:state.cards[c.id]?'review':'fresh' };
     });
-    if (!items.length) return;
+    if (!items.length) {toast('На сегодня здесь всё выполнено');return;}
     session = { queue: items, total: items.length, done: 0, step: 'ask', result: null, stats: { good: 0, easy: 0, again: 0 } };
     view = 'session';
     render();
@@ -969,6 +1122,8 @@
     else if (rating === 'again' && isWord) noteIssues([wordIssue(item.card)]);
     else if (isWord && rating !== 'again') noteOk('w:' + item.card.en.toLowerCase());
     state.cards[item.card.id] = applyRating(state.cards[item.card.id], rating, day);
+    markActivity(state,day,item.activityKind || 'review',item.card.id,rating!=='again');
+    if(item.mode==='listen')markActivity(state,day,'listen',item.card.id,rating!=='again');
     state.days[day] = (state.days[day] || 0) + 1;
     saveJSON(LS.progress, state);
     session.stats[rating]++;
@@ -1174,7 +1329,10 @@
 
   function startTraining(kind, ch) {
     var items = [], list;
-    if (kind === 'generatedBuild' || kind === 'generatedType') {
+    if (kind==='listen' && !ttsOk){toast('Озвучка в этом браузере недоступна');return;}
+    if (kind === 'dialogue') {
+      items=dialogueItems(cards,state,settings.packs,ch);
+    } else if (kind === 'generatedBuild' || kind === 'generatedType') {
       items = selectSentenceTasks(sentenceTasks(wordPool(),state,settings.packs),state,10).map(function(t){return generatedItem(t,kind);});
     } else if (kind === 'weak') {
       items = buildWeakItems();
@@ -1223,6 +1381,9 @@
     var r = store[it.id] || (store[it.id] = { ok: 0, bad: 0, last: day });
     if (ok) r.ok++; else r.bad++;
     r.last = day;
+    var activityKind=it.dialogue?'dialogue':it.task||it.origKind==='sentence'?'sentences':it.store==='drills'?'grammar':it.origKind==='listen'?'listen':null;
+    if(activityKind)markActivity(state,day,activityKind,it.id,ok&&!it.result?.close);
+    if(ts.kind==='weak' || ts.kind==='mistakes' || ts.retry)markActivity(state,day,'errors',it.id,ok);
     if (it.task) {
       var skills = state[it.origKind], skill = skills[it.id] || (skills[it.id] = {ok:0,bad:0,last:day});
       if (ok) skill.ok++; else skill.bad++;
@@ -1332,9 +1493,10 @@
     var items = ts.wrong.map(function (it) {
       if (it.store === 'drills') return drillItem(it.d);
       if (it.task) return generatedItem(it.task,it.origKind);
+      if (it.dialogue) {var clean=Object.assign({},it);delete clean.counted;delete clean.result;delete clean.diag;return clean;}
       return wordItem(it.origKind === 'assemble' && !assembleOk(it.card) ? 'en2ru' : (it.origKind || 'en2ru'), it.card, pool);
     });
-    ts = { kind: ts.kind, ch: ts.ch, items: items, total: items.length, done: 0, step: 'ask', stats: { ok: 0, bad: 0 }, wrong: [] };
+    ts = { kind: ts.kind, ch: ts.ch, items: items, total: items.length, done: 0, step: 'ask', stats: { ok: 0, bad: 0 }, wrong: [], retry:true };
     render();
   }
 
@@ -1397,7 +1559,7 @@
       '<div style="flex:1"><h1>Тренажёры</h1><div class="muted small">Отдельно от карточек: прогресс карточек не меняется</div></div></div>';
 
     h += weakPanelHTML();
-    h += '<button class="btn" data-act="report" style="margin-bottom:12px">📋 Отчёт для Claude</button>';
+    h += '<button class="btn" data-act="report" style="margin-bottom:12px">📋 Отчёт для бади</button>';
     var drills = drillData.drills || [];
     var cs = chapterStats(drills, state.drills);
     var mineCount = drills.filter(function (d) { return d.mine; }).length;
@@ -1441,7 +1603,7 @@
       (!r.ok && r.given ? '<div class="small muted" style="font-weight:400">Ты ответил: ' + esc(r.given) + '</div>' : '') + '</div>';
     if (!r.ok || r.close) h += diagHTML(it.diag);
     if (it.why) h += '<div class="note" style="margin-top:0">' + esc(it.why) + '</div>';
-    if (it.task) h += '<div class="line"><div class="big">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>';
+    if (it.task || it.dialogue) h += '<div class="line"><div class="big">'+esc(it.answer)+'</div>'+speakBtn(it.answer)+'</div>'; 
     else if (it.card) h += answerBlock(it.card);
     return h;
   }
@@ -1499,6 +1661,7 @@
       if (!asking) h += resultBlock(it);
       h += '</div>';
     } else if (it.kind === 'type') {
+      if(it.dialogue) h+='<div class="ex"><div class="muted small">Собеседник</div><div class="line"><b>'+esc(it.partner)+'</b>'+speakBtn(it.partner)+speakBtn(it.partner,true)+'</div></div>';
       h += '<div class="muted" style="margin-top:4px">' + esc(it.prompt || 'Переведи на английский') + '</div>' +
         '<div class="ru" style="margin-top:6px">' + esc(it.ru) + '</div>';
       if (asking) {
@@ -1542,7 +1705,7 @@
     if (ts.wrong.length) {
       h += '<div class="panel"><h2>Над чем поработать</h2>';
       ts.wrong.forEach(function (it) {
-        var left = it.store === 'drills' ? (it.q || it.ru || '') : (it.card ? it.card.en + ' — ' + it.card.ru : '');
+        var left = it.task || it.dialogue ? it.ru : it.store === 'drills' ? (it.q || it.ru || '') : (it.card ? it.card.en + ' — ' + it.card.ru : '');
         h += '<div class="list-item"><div class="small muted">' + esc(left) + '</div><div class="en">' + esc(it.answer || (it.card && it.card.en) || '') + '</div>' +
           (it.diag ? it.diag.map(function (i) { return '<div class="small diag-i">' + esc(issueText(i)) + '</div>'; }).join('') : '') +
           (it.why ? '<div class="small muted">' + esc(it.why) + '</div>' : '') + '</div>';
@@ -1551,7 +1714,7 @@
     }
     h += '<div class="stack">' + (ts.wrong.length ? '<button class="btn good" data-act="tretry">Повторить ошибки · ' + ts.wrong.length + '</button>' : '') +
       '<button class="btn primary" data-act="tstart" data-kind="' + esc(ts.kind) + '" data-ch="' + esc(ts.ch || '') + '">Ещё раз</button>' +
-      '<button class="btn" data-act="train">В меню тренажёров</button></div>';
+      '<button class="btn" data-act="train">В меню тренажёров</button><button class="btn ghost" data-act="plan">К плану дня</button></div>'; 
     return h;
   }
 
@@ -1570,6 +1733,9 @@
     var act = el.getAttribute('data-act');
     switch (act) {
       case 'start': startSession(); break;
+      case 'daily-review': startSession('review'); break;
+      case 'daily-fresh': startSession('fresh'); break;
+      case 'plan': case 'skills': case 'dialogues': case 'journal': view=act; session=null; ts=null; render(); break;
       case 'extra':
         state.extra[today()] = (state.extra[today()] || 0) + 10;
         saveJSON(LS.progress, state);
@@ -1615,6 +1781,7 @@
   });
 
   root.addEventListener('submit', function (e) {
+    if(e.target.closest('[data-form="journal"]')){e.preventDefault();var live=document.getElementById('journal-live').checked;var mins=Math.max(0,Math.min(180,Math.round(Number(document.getElementById('journal-min').value)||0)));state.journal[today()]={live:live,minutes:live?mins:0,note:document.getElementById('journal-note').value.slice(0,1500)};saveState();toast('Запись сохранена');render();return;}
     var tform = e.target.closest('[data-form="tanswer"]');
     if (tform) { e.preventDefault(); tTypeSubmit(document.getElementById('tans').value); return; }
     var form = e.target.closest('[data-form="answer"]');
@@ -1698,7 +1865,7 @@
       try {
         var data = JSON.parse(reader.result);
         if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
+        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','weak','used'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
         state = normalizeState(data);
         saveJSON(LS.progress, state);
         toast('Прогресс загружен');
