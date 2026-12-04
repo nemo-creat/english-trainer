@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "cards": [
     {
       "id": "w-software",
@@ -4670,6 +4670,427 @@
       "ru": "отклонить звонок",
       "ex": "Decline the call.",
       "exRu": "Отклони звонок."
+    },
+    {
+      "id": "lex-floor",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "floor",
+      "ru": "пол, этаж",
+      "ex": "The floor is wet.",
+      "exRu": "Пол мокрый."
+    },
+    {
+      "id": "hotel-w-slippery",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "slippery",
+      "ru": "скользкий",
+      "ex": "Be careful. The floor is slippery.",
+      "exRu": "Осторожно. Пол скользкий."
+    },
+    {
+      "id": "lex-wet",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "wet",
+      "ru": "мокрый, влажный",
+      "ex": "My towel is wet.",
+      "exRu": "Моё полотенце мокрое."
+    },
+    {
+      "id": "hotel-w-corn",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "corn",
+      "ru": "кукуруза",
+      "ex": "This bag is made from corn starch.",
+      "exRu": "Этот пакет сделан из кукурузного крахмала."
+    },
+    {
+      "id": "hotel-w-sanitary",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "sanitary",
+      "ru": "гигиенический, санитарный",
+      "ex": "There is a sanitary bag in the bathroom.",
+      "exRu": "В ванной есть гигиенический пакет."
+    },
+    {
+      "id": "lex-bag",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "bag",
+      "ru": "сумка, пакет",
+      "ex": "Put it in the bag.",
+      "exRu": "Положи это в пакет."
+    },
+    {
+      "id": "hotel-w-feminine",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "feminine",
+      "ru": "женский, женственный",
+      "ex": "This is a feminine care product.",
+      "exRu": "Это средство женской гигиены."
+    },
+    {
+      "id": "lex-care",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "care",
+      "ru": "забота, уход; заботиться",
+      "ex": "Skin care is important.",
+      "exRu": "Уход за кожей важен."
+    },
+    {
+      "id": "lex-save",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "save",
+      "ru": "спасать, сохранять, экономить",
+      "ex": "We can save water.",
+      "exRu": "Мы можем экономить воду."
+    },
+    {
+      "id": "lex-world",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "world",
+      "ru": "мир",
+      "ex": "We can help protect the world.",
+      "exRu": "Мы можем помочь защитить мир."
+    },
+    {
+      "id": "lex-together",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "together",
+      "ru": "вместе",
+      "ex": "Let's do it together.",
+      "exRu": "Давай сделаем это вместе."
+    },
+    {
+      "id": "lex-towel",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "towel",
+      "ru": "полотенце",
+      "ex": "I need a clean towel.",
+      "exRu": "Мне нужно чистое полотенце."
+    },
+    {
+      "id": "hotel-w-rack",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "rack",
+      "ru": "стойка, держатель",
+      "ex": "The towel is on the rack.",
+      "exRu": "Полотенце на держателе."
+    },
+    {
+      "id": "lex-mean",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "mean",
+      "ru": "означать",
+      "ex": "What does this sign mean?",
+      "exRu": "Что означает эта табличка?"
+    },
+    {
+      "id": "lex-again",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "again",
+      "ru": "снова, ещё раз",
+      "ex": "I will use it again.",
+      "exRu": "Я воспользуюсь этим снова."
+    },
+    {
+      "id": "lex-leave",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "leave",
+      "ru": "оставлять, уходить",
+      "ex": "Please leave the towel on the rack.",
+      "exRu": "Пожалуйста, оставьте полотенце на держателе."
+    },
+    {
+      "id": "lex-change",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "change",
+      "ru": "менять; изменение, сдача",
+      "ex": "Can you change the towels, please?",
+      "exRu": "Можете заменить полотенца, пожалуйста?"
+    },
+    {
+      "id": "lex-enjoy",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "enjoy",
+      "ru": "наслаждаться, получать удовольствие",
+      "ex": "Enjoy your stay!",
+      "exRu": "Приятного пребывания!"
+    },
+    {
+      "id": "lex-stay",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "stay",
+      "ru": "оставаться, проживать; пребывание",
+      "ex": "We will stay here for three days.",
+      "exRu": "Мы останемся здесь на три дня."
+    },
+    {
+      "id": "hotel-w-environmental",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "environmental",
+      "ru": "экологический, относящийся к окружающей среде",
+      "ex": "We want to reduce our environmental impact.",
+      "exRu": "Мы хотим уменьшить наше воздействие на окружающую среду."
+    },
+    {
+      "id": "hotel-w-footprint",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "footprint",
+      "ru": "след, отпечаток",
+      "ex": "We want to reduce our environmental footprint.",
+      "exRu": "Мы хотим уменьшить наш экологический след."
+    },
+    {
+      "id": "lex-easy",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "easy",
+      "ru": "лёгкий, простой",
+      "ex": "This is easy to use.",
+      "exRu": "Этим легко пользоваться."
+    },
+    {
+      "id": "lex-think",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "think",
+      "ru": "думать",
+      "ex": "Think before you act.",
+      "exRu": "Подумай, прежде чем действовать."
+    },
+    {
+      "id": "lex-first",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "first",
+      "ru": "первый; сначала",
+      "ex": "Wash your hands first.",
+      "exRu": "Сначала вымой руки."
+    },
+    {
+      "id": "lex-reduce",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "reduce",
+      "ru": "сокращать, уменьшать",
+      "ex": "We can reduce waste.",
+      "exRu": "Мы можем сократить количество отходов."
+    },
+    {
+      "id": "lex-use",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "use",
+      "ru": "использовать",
+      "ex": "Can I use this towel?",
+      "exRu": "Могу я воспользоваться этим полотенцем?"
+    },
+    {
+      "id": "lex-when",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "when",
+      "ru": "когда",
+      "ex": "The floor is slippery when it is wet.",
+      "exRu": "Пол скользкий, когда он мокрый."
+    },
+    {
+      "id": "lex-make",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "make",
+      "ru": "делать, создавать",
+      "ex": "They make bags from corn starch.",
+      "exRu": "Они делают пакеты из кукурузного крахмала."
+    },
+    {
+      "id": "hotel-p-slippery-when-wet",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Slippery when wet.",
+      "ru": "Скользко, когда мокро.",
+      "note": "На табличках часто опускают подлежащее и глагол be."
+    },
+    {
+      "id": "hotel-p-the-floor-is-slippery-when-wet",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "The floor is slippery when wet.",
+      "ru": "Пол скользкий, когда мокрый.",
+      "note": "Полный вариант: The floor is slippery when it is wet. На табличке Floor slippery when wet — сокращение.",
+      "alts": [
+        "The floor is slippery when it is wet."
+      ]
+    },
+    {
+      "id": "hotel-p-sanitary-bag",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Sanitary bag",
+      "ru": "Гигиенический пакет",
+      "note": "В данном контексте — пакет для использованных средств гигиены."
+    },
+    {
+      "id": "hotel-p-feminine-care",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Feminine care",
+      "ru": "Женская гигиена",
+      "note": "Feminine care products — средства женской гигиены."
+    },
+    {
+      "id": "hotel-p-made-easy",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Made easy",
+      "ru": "Сделано простым, упрощено",
+      "note": "Feminine care made easy — женская гигиена без лишних сложностей."
+    },
+    {
+      "id": "hotel-p-save-the-world-together",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Save the world together.",
+      "ru": "Спасём мир вместе.",
+      "note": "Save + объект: save water — экономить воду; save the world — спасать мир."
+    },
+    {
+      "id": "hotel-p-on-the-floor",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "On the floor",
+      "ru": "На полу",
+      "note": "On — на поверхности."
+    },
+    {
+      "id": "hotel-p-on-the-rack",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "On the rack",
+      "ru": "На держателе",
+      "note": "Rack — стойка или держатель."
+    },
+    {
+      "id": "hotel-p-i-will-use-it-again",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "I will use it again.",
+      "ru": "Я воспользуюсь этим снова.",
+      "note": "Will + начальная форма глагола. На табличке will use again — сокращённый вариант.",
+      "alts": [
+        "I'll use it again."
+      ]
+    },
+    {
+      "id": "hotel-p-please-change-the-towels",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Please change the towels.",
+      "ru": "Пожалуйста, замените полотенца.",
+      "note": "Естественная просьба вместо сокращения need change."
+    },
+    {
+      "id": "hotel-p-the-towel-needs-to-be-changed",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "The towel needs to be changed.",
+      "ru": "Полотенце нужно заменить.",
+      "note": "Needs to be changed — нуждается в замене."
+    },
+    {
+      "id": "hotel-p-enjoy-your-stay",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Enjoy your stay!",
+      "ru": "Приятного пребывания!",
+      "note": "Стандартное пожелание в отеле."
+    },
+    {
+      "id": "hotel-p-environmental-footprint",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Environmental footprint",
+      "ru": "Экологический след",
+      "note": "Воздействие на окружающую среду."
+    },
+    {
+      "id": "hotel-p-think-first",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Think first.",
+      "ru": "Сначала подумай.",
+      "note": "First в конце здесь означает сначала."
+    },
+    {
+      "id": "hotel-p-thank-you-and-enjoy-your-stay",
+      "type": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Thank you and enjoy your stay.",
+      "ru": "Спасибо и приятного пребывания.",
+      "note": "Типичное пожелание гостям отеля."
     }
   ],
   "packs": {
