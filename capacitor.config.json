@@ -1,0 +1,8 @@
+{
+  "appId": "com.nemocreat.englishtrainer",
+  "appName": "English Trainer",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

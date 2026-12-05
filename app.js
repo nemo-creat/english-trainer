@@ -2818,7 +2818,7 @@
       root.innerHTML = '<div class="panel center"><h2>Нет карточек</h2><p class="muted">Не удалось загрузить cards.json. Открой приложение с интернетом один раз.</p></div>';
     });
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  if (!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function () { /* офлайн-режим необязателен */ }); });
   }
 })();
