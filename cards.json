@@ -5434,7 +5434,10 @@
       "lesson": "2026-12-05",
       "pack": "core1",
       "en": "as soon as",
-      "ru": "как только"
+      "ru": "как только",
+      "ex": "I'll call you as soon as I arrive.",
+      "exRu": "Я позвоню тебе, как только приеду.",
+      "note": "В будущем после as soon as обычно Present Simple."
     },
     {
       "id": "unit-because-of",

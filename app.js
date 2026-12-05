@@ -209,9 +209,9 @@
     data.entries.forEach(function(x){
       if(!x||!/^lex-/.test(x.id)||ids.has(x.id)||typeof x.lemma!=='string'||!Array.isArray(x.senses)||!x.senses.length)return;
       var meanings=x.senses.filter(function(z){return z&&typeof z.ru==='string'&&typeof z.pos==='string';});if(!meanings.length)return;
-      ids.add(x.id);result.push({id:x.id,type:'word',en:x.lemma,ru:meanings.map(function(z){return z.ru;}).join('; '),senses:meanings,forms:x.forms||{},lexicon:true,lexOrder:x.order||99999,tier:x.tier||1,topics:x.topics||[],priority:x.priority||3,ex:x.example&&x.example.en,exRu:x.example&&x.example.ru});
+      ids.add(x.id);result.push({id:x.id,type:'word',en:x.lemma,ru:meanings.map(function(z){return z.ru;}).join('; '),senses:meanings,forms:x.forms||{},lexicon:true,lexOrder:x.order||99999,tier:x.tier||1,topics:x.topics||[],priority:x.priority||3,family:x.family||'',ex:x.example&&x.example.en,exRu:x.example&&x.example.ru});
     });
-    data.phrases.forEach(function(x){if(x&&/^lexp-/.test(x.id)&&!ids.has(x.id)&&typeof x.en==='string'&&typeof x.ru==='string'){ids.add(x.id);result.push({id:x.id,type:'phrase',unit:x.unit,en:x.en,ru:x.ru,lexicon:true,lexOrder:100000,tier:x.tier||1,topics:x.topic?[x.topic]:[],priority:x.priority||3});}});
+    data.phrases.forEach(function(x){if(x&&/^lexp-/.test(x.id)&&!ids.has(x.id)&&typeof x.en==='string'&&typeof x.ru==='string'){ids.add(x.id);result.push({id:x.id,type:'phrase',unit:x.unit,en:x.en,ru:x.ru,lexicon:true,lexOrder:100000,tier:x.tier||1,topics:x.topic?[x.topic]:[],priority:x.priority||3,family:x.family||'',ex:x.example&&x.example.en,exRu:x.example&&x.example.ru,note:x.note});}});
     return result;
   }
   function lexReference(base,st,lex){
@@ -222,7 +222,7 @@
       var k=vocabKey(c.en),old=byKey.get(k);
       if(old&&(old.id===c.id||!(st.cards[c.id]||st.focus[c.id]))){
         // Keep the existing card ID/translation; enrich dictionary lookup with separate senses.
-        var i=current.indexOf(old);var merged=Object.assign({},old,{unit:old.unit||c.unit,forms:c.forms||{},senses:c.senses||[],lexRef:c.id,topics:c.topics||[]});current[i]=merged;byKey.set(k,merged);return;
+        var i=current.indexOf(old);var merged=Object.assign({},old,{unit:old.unit||c.unit,forms:c.forms||{},senses:c.senses||[],lexRef:c.id,topics:c.topics||[],family:old.family||c.family||'',ex:old.ex||c.ex,exRu:old.ex?old.exRu:c.exRu,note:old.note||c.note});current[i]=merged;byKey.set(k,merged);return;
       }
       if(!ids.has(c.id)){extra.push(c);ids.add(c.id);}
     });
@@ -1049,11 +1049,17 @@
     return chosen;
   }
 
+  function vocabularyFamilies(all,st){
+    var groups=new Map();all.forEach(function(c){if(!c.family||!vocabularyUnit(c,st))return;var group=groups.get(c.family)||{name:c.family,ids:new Set(),seen:new Set()};var k=vocabKey(c.en);group.ids.add(k);if(st.cards[c.id])group.seen.add(k);groups.set(c.family,group);});
+    return Array.from(groups.values()).map(function(g){return {name:g.name,total:g.ids.size,seen:g.seen.size};}).sort(function(a,b){return a.name.localeCompare(b.name);});
+  }
+
   // Explicit vocabulary filters; daily allowance is shared with the lesson.
   function vocabularySelection(all, st, day, limit, packs, scope) {
     var byKey=new Map();all.filter(function(c){return vocabularyUnit(c,st)&&(packOn(c,packs)||c.personal||focused(st,c.id)||st.cards[c.id]);}).forEach(function(c){var k=vocabKey(c.en),old=byKey.get(k);function rank(x){return (focused(st,x.id)?100000:0)+(st.cards[x.id]?1000+(Number(st.cards[x.id].reps)||0):0);}if(!old||rank(c)>rank(old))byKey.set(k,c);});var vocab=Array.from(byKey.values());
     var weakKeys=new Set(weakList(st.weak).filter(function(x){return x.e.k==='w';}).map(function(x){return vocabKey(x.e.w);}));
     var active=vocab.filter(function(c){
+      if(scope&&scope.indexOf('family:')===0)return c.family===scope.slice(7);
       if(scope==='known')return !!st.cards[c.id];
       if(scope==='mine')return !!(c.personal||st.focus[c.id]);
       if(scope==='units')return vocabularyUnit(c,st)!=='word';
@@ -1070,7 +1076,7 @@
   }
 
   var pure = {
-    vocabularySelection:vocabularySelection,vocabularyUnit:vocabularyUnit,vocabularyMatches:vocabularyMatches,vocabularyTokens:vocabularyTokens,vocabularyMemory:vocabularyMemory,vocabularyRecallMode:vocabularyRecallMode,smartVocabulary:smartVocabulary,
+    vocabularyFamilies:vocabularyFamilies,vocabularySelection:vocabularySelection,vocabularyUnit:vocabularyUnit,vocabularyMatches:vocabularyMatches,vocabularyTokens:vocabularyTokens,vocabularyMemory:vocabularyMemory,vocabularyRecallMode:vocabularyRecallMode,smartVocabulary:smartVocabulary,
     uniqueExplanations:uniqueExplanations,generatedSpeechTip:generatedSpeechTip,trainingTotals:trainingTotals,
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,silentTiles:silentTiles,silentAnswer:silentAnswer,
     sentenceTasks: sentenceTasks, extendedSentenceTasks:extendedSentenceTasks, selectSentenceTasks: selectSentenceTasks,
@@ -1301,6 +1307,8 @@
           (card.exRu ? '<div class="muted small">' + esc(card.exRu) + '</div>' : '') + '</div>';
       }
     }
+    if(card.family) h+='<div class="small muted">Семейство: '+esc(card.family)+'</div>';
+    if(card.forms&&Object.keys(card.forms).length) h+='<div class="small muted">Формы: '+esc(Object.values(card.forms).filter(Boolean).join(' · '))+'</div>';
     if (card.note) h += '<div class="note">' + escBr(card.note) + '</div>';
     return h;
   }
@@ -1377,16 +1385,19 @@
   }
 
   function vocabularyData(scope){
-    return vocabularySelection(cards,state,today(),settings.newPerDay+(state.extra[today()]||0),settings.packs,scope||vocabularyScope);
+    var selected=scope||vocabularyScope;
+    return vocabularySelection(selected.indexOf('family:')===0?referenceCards:cards,state,today(),settings.newPerDay+(state.extra[today()]||0),settings.packs,selected);
   }
   function wordsPageHTML(){
     var v=vocabularyData(),all=vocabularyData('all'),weak=vocabularyData('weak'),mine=vocabularyData('mine'),scopes=[['all','Все'],['mine','Мои слова'],['weak','Проблемные'],['units','Конструкции'],['known','Знакомые'],['hotel','Отель']];
     Object.keys(meta.packs||{}).forEach(function(k){scopes.push(['pack:'+k,meta.packs[k].title]);});
+    var families=vocabularyFamilies(referenceCards,state),familyName=vocabularyScope.indexOf('family:')===0?vocabularyScope.slice(7):'',selectedScope=scopes.find(function(s){return s[0]===vocabularyScope;});
     var smart=smartVocabulary(v,state,today());
-    var h=headerPage('Слова')+quietToggleHTML()+'<section class="vocab-hero"><div class="eyebrow">ПЕРСОНАЛЬНЫЙ СЛОВАРЬ</div><h2>Вспоминай, а не угадывай</h2><p class="small muted">Слова и речевые блоки. Программа сама подбирает повторения.</p><div class="vocab-stats"><div><strong>'+all.due.length+'</strong><span>К повторению</span></div><div><strong>'+weak.active.length+'</strong><span>Проблемных</span></div><div><strong>'+mine.active.length+'</strong><span>Мои слова</span></div></div><button class="btn primary" data-act="word-learn" data-mode="smart"'+(!smart.length?' disabled':'')+'>Начать тренировку · '+smart.length+'</button><p class="small muted vocab-foot">'+esc(scopes.find(function(s){return s[0]===vocabularyScope;})[1])+' · новые и повторения по сроку</p></section>';
+    var h=headerPage('Слова')+quietToggleHTML()+'<section class="vocab-hero"><div class="eyebrow">ПЕРСОНАЛЬНЫЙ СЛОВАРЬ</div><h2>Вспоминай, а не угадывай</h2><p class="small muted">Слова и речевые блоки. Программа сама подбирает повторения.</p><div class="vocab-stats"><div><strong>'+all.due.length+'</strong><span>К повторению</span></div><div><strong>'+weak.active.length+'</strong><span>Проблемных</span></div><div><strong>'+mine.active.length+'</strong><span>Мои слова</span></div></div><button class="btn primary" data-act="word-learn" data-mode="smart"'+(!smart.length?' disabled':'')+'>Начать тренировку · '+smart.length+'</button><p class="small muted vocab-foot">'+esc(selectedScope?selectedScope[1]:familyName||'Все')+' · новые и повторения по сроку</p></section>';
     h+='<div class="panel"><h2>Что учим?</h2><div class="vocab-filters" role="group" aria-label="Набор слов">';
     scopes.forEach(function(s){h+='<button class="vocab-chip" data-act="word-scope" data-scope="'+esc(s[0])+'" aria-pressed="'+(vocabularyScope===s[0]?'true':'false')+'">'+esc(s[1])+'</button>';});
     h+='</div><p class="small muted vocab-foot">'+v.active.length+' единиц · '+v.seen.length+' встречались · '+v.fresh.length+' новых</p></div>';
+    if(families.length){h+='<details class="panel vocab-more"'+(familyName?' open':'')+'><summary>Семейства слов · '+families.length+'</summary><p class="small muted">Словоформы, производные слова и разговорные сочетания. Выбор семейства не отменяет дневной лимит.</p><div class="vocab-filters" role="group" aria-label="Семейства слов">';families.forEach(function(f){h+='<button class="vocab-chip" data-act="word-scope" data-scope="'+esc('family:'+f.name)+'" aria-pressed="'+(familyName===f.name?'true':'false')+'">'+esc(f.name)+' · '+f.seen+'/'+f.total+'</button>';});h+='</div></details>';}
     var selected=v.active.filter(function(c){return focused(state,c.id);}).slice(0,6);
     if(selected.length){h+='<div class="panel"><h2>В приоритете</h2>';selected.forEach(function(c){h+='<div class="vocab-list-row"><div><b>'+esc(c.en)+'</b><small>'+esc(c.ru)+'</small></div>'+speakBtn(c.en)+'</div>';});h+='</div>';}
     h+='<button class="personal-quick" data-act="personal"><span class="personal-plus">+</span><span><b>Добавить слово или конструкцию</b><small>Или нажми на слово в английском тексте задания</small></span>'+uiIcon('arrow')+'</button>';
@@ -1802,7 +1813,7 @@
     var q = norm(libQuery);
     var list = (q?referenceCards:cards).filter(function (c) {
       if (!q) return true;
-      var hay = norm([c.en, c.ru, c.front, c.back, c.text, c.answer,lexForms(c).join(' '),(c.senses||[]).map(function(z){return z.ru;}).join(' ')].join(' '));
+      var hay = norm([c.en, c.ru, c.front, c.back, c.text, c.answer,c.family,lexForms(c).join(' '),(c.senses||[]).map(function(z){return z.ru;}).join(' ')].join(' '));
       return hay.indexOf(q) !== -1;
     });
     var h = '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">Все карточки</h2><div class="badge">' + list.length + '</div></div>';
@@ -1816,7 +1827,7 @@
       h += '<div class="list-item"><div class="line"><div class="en">' + esc(title) + '<span class="chip">' + esc(c.type) + '</span></div>' +
         '<div class="small muted">' + (c.type === 'word' || c.type === 'phrase' ? esc(LADDER[ladder(c, rec, state.used[c.id])]) + ' · ' : '') + esc(dueLabel(rec, day)) + '</div></div>' +
         '<div class="muted small">' + esc(String(sub).replace(/\n/g, ' ')) + '</div>' +
-        '<div class="dots">' + stageDots(rec ? rec.stage : 0) + '</div>'+(c.lexicon?'<button class="btn small" data-act="personal-focus" data-id="'+esc(c.id)+'">В обучение</button>':'')+'</div>';
+        (c.family?'<button class="btn small ghost" data-act="family-open" data-family="'+esc(c.family)+'">Семейство: '+esc(c.family)+'</button>':'')+(c.forms&&Object.keys(c.forms).length?'<div class="small muted">Формы: '+esc(Object.values(c.forms).filter(Boolean).join(' · '))+'</div>':'')+'<div class="dots">' + stageDots(rec ? rec.stage : 0) + '</div>'+(c.lexicon?'<button class="btn small" data-act="personal-focus" data-id="'+esc(c.id)+'">В обучение</button>':'')+'</div>';
     });
     if(list.length>120)h+='<p class="muted small">Показано 120 из '+list.length+'. Уточни поиск.</p>';
     if (!list.length) h += '<p class="muted center">Ничего не найдено</p>';
@@ -2204,7 +2215,7 @@
       var eligible=untried(list);if(daily&&!eligible.length&&kind==='chapter')eligible=untried(drillData.drills);items = pickWeighted(eligible, state.drills, goal).map(drillItem);
     } else {
       var scoped=typeof ch==='string'&&ch.indexOf('words:')===0;
-      var src = scoped?vocabularyData(ch.slice(6)).quiz:wordSource(), pool = wordPool();
+      var src = scoped?vocabularyData(ch.slice(6)).quiz:wordSource(), pool = scoped&&ch.indexOf('words:family:')===0?vocabularyData(ch.slice(6)).active:wordPool();
       if(kind!=='sentence'){src=src.filter(function(c){return vocabularyUnit(c,state);});pool=pool.filter(function(c){return vocabularyUnit(c,state);});}
       if (kind === 'assemble') src = src.filter(assembleOk);
       if (kind === 'sentence') {
@@ -2638,6 +2649,7 @@
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
       case 'word-scope': vocabularyScope=el.getAttribute('data-scope')||'all'; render(); break;
+      case 'family-open': vocabularyScope='family:'+el.getAttribute('data-family');view='words';session=null;ts=null;render();break;
       case 'word-learn': startVocabulary(el.getAttribute('data-mode')); break;
       case 'word-quiz': startTraining(el.getAttribute('data-kind'),'words:'+vocabularyScope); break;
       case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
