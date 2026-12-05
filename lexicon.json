@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-03-situations-2",
+ "version": "2026-12-05-vocabulary-units",
  "target": {
   "lemmas": 5000,
   "phrases": 1000
@@ -30068,7 +30068,8 @@
   {
    "id": "lexp-how%20long%20does%20it%20take",
    "en": "how long does it take?",
-   "ru": "сколько времени это занимает?"
+   "ru": "сколько времени это занимает?",
+   "unit": "phrase"
   },
   {
    "id": "lexp-go%20home",
@@ -30088,7 +30089,8 @@
   {
    "id": "lexp-go%20back",
    "en": "go back",
-   "ru": "возвращаться"
+   "ru": "возвращаться",
+   "unit": "chunk"
   },
   {
    "id": "lexp-get%20up",
@@ -30108,37 +30110,44 @@
   {
    "id": "lexp-look%20for",
    "en": "look for",
-   "ru": "искать"
+   "ru": "искать",
+   "unit": "chunk"
   },
   {
    "id": "lexp-look%20at",
    "en": "look at",
-   "ru": "смотреть на"
+   "ru": "смотреть на",
+   "unit": "chunk"
   },
   {
    "id": "lexp-look%20after",
    "en": "look after",
-   "ru": "присматривать за"
+   "ru": "присматривать за",
+   "unit": "chunk"
   },
   {
    "id": "lexp-find%20out",
    "en": "find out",
-   "ru": "выяснить"
+   "ru": "выяснить",
+   "unit": "chunk"
   },
   {
    "id": "lexp-turn%20on",
    "en": "turn on",
-   "ru": "включить"
+   "ru": "включить",
+   "unit": "chunk"
   },
   {
    "id": "lexp-turn%20off",
    "en": "turn off",
-   "ru": "выключить"
+   "ru": "выключить",
+   "unit": "chunk"
   },
   {
    "id": "lexp-pick%20up",
    "en": "pick up",
-   "ru": "поднять, забрать"
+   "ru": "поднять, забрать",
+   "unit": "chunk"
   },
   {
    "id": "lexp-put%20down",
@@ -30153,7 +30162,8 @@
   {
    "id": "lexp-come%20back",
    "en": "come back",
-   "ru": "вернуться"
+   "ru": "вернуться",
+   "unit": "chunk"
   },
   {
    "id": "lexp-sit%20down",
@@ -30173,7 +30183,8 @@
   {
    "id": "lexp-no%20problem",
    "en": "no problem",
-   "ru": "без проблем"
+   "ru": "без проблем",
+   "unit": "phrase"
   },
   {
    "id": "lexp-of%20course",
@@ -30183,12 +30194,14 @@
   {
    "id": "lexp-i%20don't%20know",
    "en": "I don't know.",
-   "ru": "Я не знаю."
+   "ru": "Я не знаю.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i%20don't%20understand",
    "en": "I don't understand.",
-   "ru": "Я не понимаю."
+   "ru": "Я не понимаю.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-what%20does%20it%20mean",
@@ -30213,12 +30226,14 @@
   {
    "id": "lexp-can%20you%20help%20me",
    "en": "Can you help me?",
-   "ru": "Можете мне помочь?"
+   "ru": "Можете мне помочь?",
+   "unit": "phrase"
   },
   {
    "id": "lexp-just%20a%20moment",
    "en": "Just a moment.",
-   "ru": "Одну минуту."
+   "ru": "Одну минуту.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-how%20much%20is%20it",
@@ -30303,12 +30318,14 @@
   {
    "id": "lexp-i'm%20not%20sure",
    "en": "I'm not sure.",
-   "ru": "Я не уверен."
+   "ru": "Я не уверен.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i%20think%20so",
    "en": "I think so.",
-   "ru": "Думаю, да."
+   "ru": "Думаю, да.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i%20don't%20think%20so",
@@ -30333,7 +30350,8 @@
   {
    "id": "lexp-nice%20to%20meet%20you",
    "en": "Nice to meet you.",
-   "ru": "Приятно познакомиться."
+   "ru": "Приятно познакомиться.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-have%20a%20nice%20day",
@@ -30353,12 +30371,14 @@
   {
    "id": "lexp-it%20depends",
    "en": "It depends.",
-   "ru": "Зависит от обстоятельств."
+   "ru": "Зависит от обстоятельств.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-what%20happened",
    "en": "What happened?",
-   "ru": "Что случилось?"
+   "ru": "Что случилось?",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i%20feel%20better",
@@ -30413,7 +30433,8 @@
   {
    "id": "lexp-let%20me%20check",
    "en": "Let me check.",
-   "ru": "Дай мне проверить."
+   "ru": "Дай мне проверить.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i'll%20be%20right%20back",
@@ -30428,7 +30449,8 @@
   {
    "id": "lexp-never%20mind",
    "en": "Never mind.",
-   "ru": "Неважно."
+   "ru": "Неважно.",
+   "unit": "phrase"
   },
   {
    "id": "lexp-i'm%20sorry%20i'm%20late",
@@ -30791,7 +30813,8 @@
    "ru": "Что ты думаешь?",
    "topic": "общение",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "phrase"
   },
   {
    "id": "lexp-in%20my%20opinion",
@@ -30839,7 +30862,8 @@
    "ru": "Кстати.",
    "topic": "общение",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-actually%2C%20i%20don't%20know",
@@ -30879,7 +30903,8 @@
    "ru": "Это имеет смысл, понятно.",
    "topic": "общение",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "phrase"
   },
   {
    "id": "lexp-i'll%20think%20about%20it",
@@ -32623,7 +32648,8 @@
    "ru": "Проверь наличие обновлений.",
    "topic": "телефон и техника",
    "tier": 1,
-   "priority": 2
+   "priority": 2,
+   "unit": "chunk"
   },
   {
    "id": "lexp-clear%20the%20cache",
@@ -32711,7 +32737,8 @@
    "ru": "Что-то пошло не так.",
    "topic": "телефон и техника",
    "tier": 1,
-   "priority": 2
+   "priority": 2,
+   "unit": "phrase"
   },
   {
    "id": "lexp-the%20file%20failed%20to%20load",
@@ -33511,7 +33538,8 @@
    "ru": "всё это",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-all%20that",
@@ -33591,7 +33619,8 @@
    "ru": "некоторые из них",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-some%20of%20it",
@@ -33623,7 +33652,8 @@
    "ru": "большинство из них",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-most%20of%20it",
@@ -33639,7 +33669,8 @@
    "ru": "мы оба",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-both%20of%20them",
@@ -33671,7 +33702,8 @@
    "ru": "никто / ни один из них",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-none%20of%20this",
@@ -33703,7 +33735,8 @@
    "ru": "один из них",
    "topic": "количество и часть группы",
    "tier": 1,
-   "priority": 1
+   "priority": 1,
+   "unit": "chunk"
   },
   {
    "id": "lexp-one%20of%20these",

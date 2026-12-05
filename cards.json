@@ -42,7 +42,8 @@
       "recommendation": {
         "en": "Nice to meet you too.",
         "why": "При первом знакомстве так отвечают на Nice to meet you. See you — фраза прощания."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "c-shows",
@@ -807,7 +808,8 @@
       "recommendation": {
         "en": "What do you do?",
         "why": "Обычный вопрос о профессии. What are you doing? — вопрос о том, чем человек занят сейчас."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "c-fixed",
@@ -867,7 +869,8 @@
       "recommendation": {
         "en": "How was your day?",
         "why": "В повседневном разговоре today часто можно опустить: из контекста понятно, о каком дне речь."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "c-worked",
@@ -1408,7 +1411,8 @@
       "recommendation": {
         "en": "Could you help me, please?",
         "why": "Can you help me? — правильно; could и please делают просьбу мягче."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-whatmean",
@@ -1427,7 +1431,8 @@
       "recommendation": {
         "en": "What does this word mean?",
         "why": "Для вопроса о значении слова используется does + mean, без -s."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-howdoi",
@@ -1442,7 +1447,8 @@
       "alts": [
         "How can I turn it off?",
         "How do I turn this off?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-dontunderstand",
@@ -1476,7 +1482,8 @@
       "recommendation": {
         "en": "Could you say that again?",
         "why": "Could you…? — вежливый способ попросить повторить."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-notsure",
@@ -1494,7 +1501,8 @@
       "recommendation": {
         "en": "I'm not sure.",
         "why": "Естественная короткая реплика, когда не уверен."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-thinkso",
@@ -1505,7 +1513,8 @@
       "ru": "Я так думаю.",
       "ex": "Is it a bug? I think so.",
       "exRu": "Это баг? Думаю, да.",
-      "note": "Короткий ответ вместо «yes». Противоположное: I don't think so."
+      "note": "Короткий ответ вместо «yes». Противоположное: I don't think so.",
+      "unit": "phrase"
     },
     {
       "id": "k-letmecheck",
@@ -1519,7 +1528,8 @@
       "note": "Let me + глагол без to и без окончаний (гл. 1).",
       "alts": [
         "Let me check it."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-moment",
@@ -1552,7 +1562,8 @@
       "note": "that + makes (he/she/it + s, гл. 2). Очень частая реакция в разговоре.",
       "alts": [
         "It makes sense."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-depends",
@@ -1589,7 +1600,8 @@
       "ru": "Что случилось?",
       "ex": "What happened to the file?",
       "exRu": "Что случилось с файлом?",
-      "note": "happened: прошедшее (-ed, гл. 4). Вопрос «what happened» без did: what здесь подлежащее."
+      "note": "happened: прошедшее (-ed, гл. 4). Вопрос «what happened» без did: what здесь подлежащее.",
+      "unit": "phrase"
     },
     {
       "id": "k-forgot",
@@ -1672,7 +1684,8 @@
       "recommendation": {
         "en": "How long does it take?",
         "why": "Для обычной продолжительности — does; How long will it take? — о конкретной будущей ситуации."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-looksgood",
@@ -1687,7 +1700,8 @@
       "alts": [
         "This looks good.",
         "It looks great."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-idlike",
@@ -1716,7 +1730,8 @@
       "ru": "Как ты думаешь?",
       "ex": "What do you think about this idea?",
       "exRu": "Что ты думаешь об этой идее?",
-      "note": "Вопрос с do: think без -s (гл. 6). Думать о чём-то: think about (гл. 11)."
+      "note": "Вопрос с do: think без -s (гл. 6). Думать о чём-то: think about (гл. 11).",
+      "unit": "phrase"
     },
     {
       "id": "k-agree",
@@ -1730,7 +1745,8 @@
       "note": "agree with + кто/что: предлог with (гл. 11). Не «I am agree».",
       "alts": [
         "I agree."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-thanksfor",
@@ -1749,7 +1765,8 @@
       "recommendation": {
         "en": "Thanks for your help.",
         "why": "Thanks — неформально; Thank you for your help — чуть более нейтрально."
-      }
+      },
+      "unit": "phrase"
     },
     {
       "id": "k-noproblem",
@@ -1763,7 +1780,8 @@
       "note": "Ответ на «спасибо» и «извини». Ещё: no worries.",
       "alts": [
         "No worries."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-mistake",
@@ -1806,7 +1824,8 @@
       "ru": "У меня есть вопрос.",
       "ex": "I have a question about the price.",
       "exRu": "У меня вопрос о цене.",
-      "note": "have a question: a (гл. 8). Вопрос о чём-то: about (гл. 11)."
+      "note": "have a question: a (гл. 8). Вопрос о чём-то: about (гл. 11).",
+      "unit": "phrase"
     },
     {
       "id": "k-askq",
@@ -1821,7 +1840,8 @@
       "alts": [
         "Can I ask something?",
         "Can I ask you a question?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "k-usually",
@@ -2078,7 +2098,8 @@
       "ru": "Вернись назад.",
       "ex": "Go back to the main screen.",
       "exRu": "Вернись на главный экран.",
-      "note": "go back TO + куда (гл. 11). Назад: back."
+      "note": "go back TO + куда (гл. 11). Назад: back.",
+      "unit": "chunk"
     },
     {
       "id": "u-scroll",
@@ -2092,7 +2113,8 @@
       "note": "scroll down = вниз, scroll up = вверх. to see = чтобы увидеть (цель, гл. 10).",
       "alts": [
         "Scroll down the page."
-      ]
+      ],
+      "unit": "chunk"
     },
     {
       "id": "u-choosemodel",
@@ -2148,7 +2170,8 @@
       "note": "check FOR updates (гл. 11). updates: во множественном числе.",
       "alts": [
         "Check for an update."
-      ]
+      ],
+      "unit": "chunk"
     },
     {
       "id": "u-wentwrong",
@@ -2159,7 +2182,8 @@
       "ru": "Что-то пошло не так.",
       "ex": "Something went wrong. Please try again.",
       "exRu": "Что-то пошло не так. Попробуй ещё раз.",
-      "note": "went = прошедшее от go (особый глагол, гл. 4). Самое частое сообщение об ошибке."
+      "note": "went = прошедшее от go (особый глагол, гл. 4). Самое частое сообщение об ошибке.",
+      "unit": "phrase"
     },
     {
       "id": "u-tryagain",
@@ -2231,7 +2255,8 @@
       "note": "permission = разрешение / права; denied = отказано (гл. 4: форма -ed). Не путать с «permit».",
       "alts": [
         "Access denied."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "u-notfound",
@@ -3125,7 +3150,8 @@
         "Could you speak more slowly?",
         "Could you speak slower, please?",
         "Please speak more slowly."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-repeat",
@@ -3143,7 +3169,8 @@
         "Could you repeat that?",
         "Can you say that again?",
         "Please repeat that."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-dontunderstand",
@@ -3155,7 +3182,8 @@
       "note": "don't + глагол.",
       "alts": [
         "I do not understand."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-coffee",
@@ -3199,7 +3227,8 @@
         "I'd like it without milk.",
         "Can I have it without milk, please?",
         "Without milk."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-ice",
@@ -3214,7 +3243,8 @@
         "With ice.",
         "I'd like some ice, please.",
         "Can I have it with ice, please?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-thatsall",
@@ -3231,7 +3261,8 @@
         "That's all, thanks a lot.",
         "No, thanks. That's all.",
         "No, thank you. That's all."
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-pay",
@@ -3247,7 +3278,8 @@
         "Could I pay with a card?",
         "Can I pay with my card?",
         "Do you accept cards?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-pharmacy",
@@ -3261,7 +3293,8 @@
         "Where's the nearest pharmacy?",
         "Where can I find the nearest pharmacy?",
         "Could you tell me where the nearest pharmacy is?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-atm",
@@ -3276,7 +3309,8 @@
         "Is there an ATM around here?",
         "Is there an ATM close by?",
         "Is there a nearby ATM?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-restaurant",
@@ -3305,7 +3339,8 @@
         "Where's the nearest supermarket?",
         "Where can I find the nearest supermarket?",
         "Could you tell me where the nearest supermarket is?"
-      ]
+      ],
+      "unit": "phrase"
     },
     {
       "id": "tr-p-tea",
@@ -4533,7 +4568,8 @@
             "sam-w-wifi"
           ]
         }
-      ]
+      ],
+      "unit": "chunk"
     },
     {
       "id": "sam-w-turn-off",
@@ -4562,7 +4598,8 @@
             "sam-w-bluetooth"
           ]
         }
-      ]
+      ],
+      "unit": "chunk"
     },
     {
       "id": "sam-w-share",
@@ -4958,7 +4995,8 @@
       "pack": "travel1",
       "en": "Slippery when wet.",
       "ru": "Скользко, когда мокро.",
-      "note": "На табличках часто опускают подлежащее и глагол be."
+      "note": "На табличках часто опускают подлежащее и глагол be.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-the-floor-is-slippery-when-wet",
@@ -4979,7 +5017,8 @@
       "pack": "travel1",
       "en": "Sanitary bag",
       "ru": "Гигиенический пакет",
-      "note": "В данном контексте — пакет для использованных средств гигиены."
+      "note": "В данном контексте — пакет для использованных средств гигиены.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-feminine-care",
@@ -4988,7 +5027,8 @@
       "pack": "travel1",
       "en": "Feminine care",
       "ru": "Женская гигиена",
-      "note": "Feminine care products — средства женской гигиены."
+      "note": "Feminine care products — средства женской гигиены.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-made-easy",
@@ -4997,7 +5037,8 @@
       "pack": "travel1",
       "en": "Made easy",
       "ru": "Сделано простым, упрощено",
-      "note": "Feminine care made easy — женская гигиена без лишних сложностей."
+      "note": "Feminine care made easy — женская гигиена без лишних сложностей.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-save-the-world-together",
@@ -5015,7 +5056,8 @@
       "pack": "travel1",
       "en": "On the floor",
       "ru": "На полу",
-      "note": "On — на поверхности."
+      "note": "On — на поверхности.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-on-the-rack",
@@ -5024,7 +5066,8 @@
       "pack": "travel1",
       "en": "On the rack",
       "ru": "На держателе",
-      "note": "Rack — стойка или держатель."
+      "note": "Rack — стойка или держатель.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-i-will-use-it-again",
@@ -5045,7 +5088,8 @@
       "pack": "travel1",
       "en": "Please change the towels.",
       "ru": "Пожалуйста, замените полотенца.",
-      "note": "Естественная просьба вместо сокращения need change."
+      "note": "Естественная просьба вместо сокращения need change.",
+      "unit": "phrase"
     },
     {
       "id": "hotel-p-the-towel-needs-to-be-changed",
@@ -5063,7 +5107,8 @@
       "pack": "travel1",
       "en": "Enjoy your stay!",
       "ru": "Приятного пребывания!",
-      "note": "Стандартное пожелание в отеле."
+      "note": "Стандартное пожелание в отеле.",
+      "unit": "phrase"
     },
     {
       "id": "hotel-p-environmental-footprint",
@@ -5072,7 +5117,8 @@
       "pack": "travel1",
       "en": "Environmental footprint",
       "ru": "Экологический след",
-      "note": "Воздействие на окружающую среду."
+      "note": "Воздействие на окружающую среду.",
+      "unit": "chunk"
     },
     {
       "id": "hotel-p-think-first",
@@ -5081,7 +5127,8 @@
       "pack": "travel1",
       "en": "Think first.",
       "ru": "Сначала подумай.",
-      "note": "First в конце здесь означает сначала."
+      "note": "First в конце здесь означает сначала.",
+      "unit": "phrase"
     },
     {
       "id": "hotel-p-thank-you-and-enjoy-your-stay",
@@ -5091,6 +5138,564 @@
       "en": "Thank you and enjoy your stay.",
       "ru": "Спасибо и приятного пребывания.",
       "note": "Типичное пожелание гостям отеля."
+    },
+    {
+      "id": "unit-i-need-to",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I need to",
+      "ru": "Мне нужно… (что-то сделать)",
+      "ex": "I need to check the stock.",
+      "exRu": "Мне нужно проверить остатки.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-i-would-like",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I would like",
+      "ru": "Я хотел бы…",
+      "ex": "I would like a coffee.",
+      "exRu": "Я хотел бы кофе.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-can-i-have",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Can I have",
+      "ru": "Можно мне…?",
+      "ex": "Can I have some water?",
+      "exRu": "Можно мне воды?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-could-you",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Could you",
+      "ru": "Не могли бы вы…?",
+      "ex": "Could you help me?",
+      "exRu": "Не могли бы вы помочь мне?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-can-you",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Can you",
+      "ru": "Можешь / можете…?",
+      "ex": "Can you speak slowly?",
+      "exRu": "Можете говорить медленно?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-is-there",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Is there",
+      "ru": "Есть ли…? (один предмет)",
+      "ex": "Is there an ATM nearby?",
+      "exRu": "Есть ли поблизости банкомат?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-are-there",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Are there",
+      "ru": "Есть ли…? (несколько предметов)",
+      "ex": "Are there any shops nearby?",
+      "exRu": "Есть ли поблизости магазины?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-where-is",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Where is",
+      "ru": "Где находится…?",
+      "ex": "Where is the nearest pharmacy?",
+      "exRu": "Где ближайшая аптека?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-how-much-is",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "How much is",
+      "ru": "Сколько стоит…?",
+      "ex": "How much is this ticket?",
+      "exRu": "Сколько стоит этот билет?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-do-you-have",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Do you have",
+      "ru": "У вас есть…?",
+      "ex": "Do you have a smaller size?",
+      "exRu": "У вас есть размер поменьше?",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-i-am-looking-for",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I am looking for",
+      "ru": "Я ищу…",
+      "ex": "I am looking for a supermarket.",
+      "exRu": "Я ищу супермаркет.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-i-am-going-to",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I am going to",
+      "ru": "Я собираюсь… (что-то сделать)",
+      "ex": "I am going to buy a ticket.",
+      "exRu": "Я собираюсь купить билет.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-i-am-trying-to",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I am trying to",
+      "ru": "Я пытаюсь…",
+      "ex": "I am trying to understand.",
+      "exRu": "Я пытаюсь понять.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-i-want-to",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I want to",
+      "ru": "Я хочу… (что-то сделать)",
+      "ex": "I want to learn English.",
+      "exRu": "Я хочу выучить английский.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-let-me",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Let me",
+      "ru": "Дай мне… / позвольте мне…",
+      "ex": "Let me check.",
+      "exRu": "Дай мне проверить.",
+      "note": "Речевая рамка: добавь подходящее продолжение."
+    },
+    {
+      "id": "unit-right-now",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "right now",
+      "ru": "прямо сейчас"
+    },
+    {
+      "id": "lexp-all%20of%20this",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "all of this",
+      "ru": "всё это"
+    },
+    {
+      "id": "lexp-most%20of%20them",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "most of them",
+      "ru": "большинство из них"
+    },
+    {
+      "id": "lexp-some%20of%20them",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "some of them",
+      "ru": "некоторые из них"
+    },
+    {
+      "id": "lexp-both%20of%20us",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "both of us",
+      "ru": "мы оба"
+    },
+    {
+      "id": "lexp-none%20of%20them",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "none of them",
+      "ru": "никто / ни один из них"
+    },
+    {
+      "id": "lexp-one%20of%20them",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "one of them",
+      "ru": "один из них"
+    },
+    {
+      "id": "unit-next-to",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "next to",
+      "ru": "рядом с"
+    },
+    {
+      "id": "unit-in-front-of",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "in front of",
+      "ru": "перед"
+    },
+    {
+      "id": "unit-at-the-moment",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "at the moment",
+      "ru": "в данный момент"
+    },
+    {
+      "id": "lexp-by%20the%20way",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "by the way",
+      "ru": "кстати"
+    },
+    {
+      "id": "unit-on-the-way",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "on the way",
+      "ru": "по дороге"
+    },
+    {
+      "id": "unit-as-soon-as",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "as soon as",
+      "ru": "как только"
+    },
+    {
+      "id": "unit-because-of",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "because of",
+      "ru": "из-за"
+    },
+    {
+      "id": "unit-instead-of",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "instead of",
+      "ru": "вместо"
+    },
+    {
+      "id": "unit-a-little-bit",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "a little bit",
+      "ru": "немного"
+    },
+    {
+      "id": "unit-a-lot-of",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "a lot of",
+      "ru": "много"
+    },
+    {
+      "id": "lexp-find%20out",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "find out",
+      "ru": "выяснить"
+    },
+    {
+      "id": "lexp-look%20for",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "look for",
+      "ru": "искать"
+    },
+    {
+      "id": "lexp-look%20at",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "look at",
+      "ru": "смотреть на"
+    },
+    {
+      "id": "lexp-look%20after",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "look after",
+      "ru": "присматривать за"
+    },
+    {
+      "id": "lexp-pick%20up",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "pick up",
+      "ru": "подобрать, забрать"
+    },
+    {
+      "id": "unit-get-back",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "get back",
+      "ru": "вернуться"
+    },
+    {
+      "id": "lexp-come%20back",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "come back",
+      "ru": "вернуться"
+    },
+    {
+      "id": "unit-check-in",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "check in",
+      "ru": "зарегистрироваться, заселиться"
+    },
+    {
+      "id": "unit-check-out",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "check out",
+      "ru": "выехать из отеля, оформить выезд"
+    },
+    {
+      "id": "lexp-it%20depends",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "It depends",
+      "ru": "Это зависит от обстоятельств."
+    },
+    {
+      "id": "lexp-never%20mind",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Never mind",
+      "ru": "Неважно / забудь."
+    },
+    {
+      "id": "unit-that-s-all",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "That's all",
+      "ru": "Это всё."
+    },
+    {
+      "id": "unit-what-does-this-mean",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "What does this mean?",
+      "ru": "Что это означает?"
+    },
+    {
+      "id": "lexp-just%20a%20moment",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Just a moment",
+      "ru": "Одну минуту."
+    },
+    {
+      "id": "lexp-nice%20to%20meet%20you",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "Nice to meet you",
+      "ru": "Приятно познакомиться."
+    },
+    {
+      "id": "unit-how-are-you",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "How are you?",
+      "ru": "Как дела?"
+    },
+    {
+      "id": "lexp-i%20don't%20know",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "I don't know",
+      "ru": "Я не знаю."
+    },
+    {
+      "id": "unit-with-ice",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "with ice",
+      "ru": "со льдом"
+    },
+    {
+      "id": "unit-without-milk",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "without milk",
+      "ru": "без молока"
+    },
+    {
+      "id": "unit-by-card",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "by card",
+      "ru": "картой"
+    },
+    {
+      "id": "unit-every-day",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "every day",
+      "ru": "каждый день"
+    },
+    {
+      "id": "unit-please-try-again",
+      "type": "phrase",
+      "unit": "phrase",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "please try again",
+      "ru": "пожалуйста, попробуйте снова"
+    },
+    {
+      "id": "unit-sign-in",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "sign in",
+      "ru": "войти в аккаунт"
+    },
+    {
+      "id": "unit-sign-out",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "sign out",
+      "ru": "выйти из аккаунта"
+    },
+    {
+      "id": "unit-copy-and-paste",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "core1",
+      "en": "copy and paste",
+      "ru": "копировать и вставить"
     }
   ],
   "packs": {

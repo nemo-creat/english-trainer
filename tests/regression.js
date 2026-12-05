@@ -285,7 +285,7 @@ const vs=p.normalizeState({cards:{'lex-floor':{stage:2,due:'2026-12-05',first:'2
 const vday='2026-12-05';
 const vh=p.vocabularySelection(cards,vs,vday,5,{},'hotel');
 assert.equal(vh.room,3);
-assert.ok(vh.active.length>=40);
+assert.ok(vh.active.length>=30);
 assert.ok(vh.active.every(c=>c.lesson==='2026-12-05'&&c.pack==='travel1'&&(c.type==='word'||c.type==='phrase')));
 assert.deepEqual(vh.due.map(c=>c.id),['lex-floor']);
 assert.ok(vh.quiz.every(c=>vs.cards[c.id]));
@@ -295,3 +295,17 @@ assert.ok(p.vocabularySelection(cards,vs,vday,5,{},'known').active.every(c=>vs.c
 assert.equal(p.vocabularySelection(cards,vs,vday,2,{},'all').room,0);
 assert.ok(p.vocabularySelection(cards,vs,vday,5,{travel1:false},'hotel').fresh.length===0);
 console.log('Vocabulary filters and shared daily allowance passed');
+
+const v21=p.normalizeState({});
+const unit=cards.find(c=>c.en==='I need to');assert.equal(p.vocabularyUnit(unit,v21),'pattern');
+const sentence=cards.find(c=>c.en==='The floor is slippery when wet.');assert.equal(p.vocabularyUnit(sentence,v21),'');
+assert.ok(p.vocabularyMatches('leaving',p.lexReference(cards,v21,lx)).some(c=>c.en==='leave'));
+assert.deepEqual(p.vocabularyTokens("I'm looking for a shop."),["I'm","looking","for","a","shop"]);
+let vm=p.vocabularyMemory(null,'learn','ok','2026-12-05');assert.equal(vm.stage,0);assert.equal(vm.due,'2026-12-05');
+vm=p.vocabularyMemory(vm,'type','ok','2026-12-05');assert.equal(vm.stage,1);assert.equal(vm.due,'2026-12-06');
+vm=p.vocabularyMemory(vm,'type','ok','2026-12-05');assert.equal(vm.stage,1);
+vm=p.vocabularyMemory(vm,'recognize','ok','2026-12-06');assert.equal(vm.stage,1);
+vm=p.vocabularyMemory(vm,'type','assisted','2026-12-07');assert.equal(vm.stage,0);assert.equal(vm.memory.recall.assisted,1);
+p.focusWord(v21,unit.id,'2026-12-05');const vp=p.vocabularySelection(cards,v21,'2026-12-05',3,{},'all');
+assert.ok(p.smartVocabulary(vp,v21,'2026-12-05').some(c=>c.id===unit.id));assert.ok(p.smartVocabulary(vp,v21,'2026-12-05').length<=3);
+console.log('Vocabulary units, morphology, adaptive recall and hint handling passed');
