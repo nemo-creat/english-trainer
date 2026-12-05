@@ -309,3 +309,9 @@ vm=p.vocabularyMemory(vm,'type','assisted','2026-12-07');assert.equal(vm.stage,0
 p.focusWord(v21,unit.id,'2026-12-05');const vp=p.vocabularySelection(cards,v21,'2026-12-05',3,{},'all');
 assert.ok(p.smartVocabulary(vp,v21,'2026-12-05').some(c=>c.id===unit.id));assert.ok(p.smartVocabulary(vp,v21,'2026-12-05').length<=3);
 console.log('Vocabulary units, morphology, adaptive recall and hint handling passed');
+
+const legacy=p.normalizeState({cards:{'lex-leave':{stage:2,first:'2026-12-04',due:'2026-12-06',reps:3}}});
+const enriched=p.lexReference(cards,legacy,lx).find(c=>c.id==='lex-leave');assert.ok(enriched.forms&&enriched.forms.ing==='leaving');
+const dups=p.vocabularySelection([{id:'a',en:'leave',ru:'уходить',type:'word'},{id:'lex-leave',en:'leave',ru:'уходить',type:'word'}],legacy,'2026-12-05',10,{},'all');assert.equal(dups.active.length,1);assert.equal(dups.active[0].id,'lex-leave');
+const sm=p.smartVocabulary(p.vocabularySelection(cards,p.normalizeState({}),'2026-12-05',3,{},'all'),p.normalizeState({}),'2026-12-05');assert.ok(sm.some(c=>c.unit));assert.ok(sm.some(c=>c.type==='word'));
+console.log('Unified daily lesson, active ID deduplication and lexical variety passed');
