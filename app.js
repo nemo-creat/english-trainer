@@ -3,7 +3,7 @@
 (function () {
   var INTERVALS = [0, 1, 3, 7, 14, 30]; // дней до следующего показа по ступеням (stage)
   var MAX_AGAIN = 3;                    // сколько раз за сессию возвращаем ошибочную карточку
-  var LS = { progress: 'et_progress_v1', cards: 'et_cards_v1', settings: 'et_settings_v1', drills: 'et_drills_v1' };
+  var LS = { progress: 'et_progress_v1', cards: 'et_cards_v1', settings: 'et_settings_v1', drills: 'et_drills_v1', beforeImport:'et_before_import_v2' };
 
   /* ---------- чистые функции (экспортируются для тестов) ---------- */
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -364,6 +364,31 @@
       weak: (s && s.weak) || {},       // слабые места: 'r:<глава>' или 'w:<слово>' -> {k, ch, w, bad, ok, last, ex}
       used: (s && s.used) || {}        // сколько раз слово использовано в собранных предложениях: id -> n
     };
+  }
+
+  /* Portable backup: legacy v1 state remains readable by old web versions. */
+  var BACKUP_MAX=10*1024*1024;
+  function backupObject(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
+  function cleanBackupSettings(s,fallback){
+    var base=Object.assign({newPerDay:10,rate:0.9,packs:{},quiet:false},fallback||{});
+    if(!backupObject(s))return base;
+    if([5,10,15,20].indexOf(s.newPerDay)>=0)base.newPerDay=s.newPerDay;
+    if(typeof s.rate==='number'&&Number.isFinite(s.rate)&&s.rate>=0.5&&s.rate<=1.2)base.rate=s.rate;
+    if(typeof s.quiet==='boolean')base.quiet=s.quiet;
+    if(backupObject(s.packs)){base.packs={};Object.keys(s.packs).forEach(function(k){if(!['__proto__','constructor','prototype'].includes(k)&&typeof s.packs[k]==='boolean')base.packs[k]=s.packs[k];});}
+    return base;
+  }
+  function buildBackup(progress,prefs){
+    return Object.assign({},normalizeState(progress),{backupVersion:2,settings:cleanBackupSettings(prefs)});
+  }
+  function parseBackup(raw,currentSettings){
+    if(typeof raw!=='string'||raw.length>BACKUP_MAX)throw Error('size');
+    var data=JSON.parse(raw,function(k,v){if(['__proto__','constructor','prototype'].includes(k))throw Error('unsafe key');return v;});
+    if(!backupObject(data)||!backupObject(data.cards)||(data.backupVersion!=null&&data.backupVersion!==2)||(data.v!=null&&data.v!==1))throw Error('format');
+    ['days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used','personal','focus','pending','engagement'].forEach(function(k){if(data[k]!=null&&!backupObject(data[k]))throw Error('format');});
+    Object.keys(data.cards).forEach(function(k){var c=data.cards[k];if(!backupObject(c)||!Number.isInteger(c.stage)||c.stage<0||c.stage>=INTERVALS.length||typeof c.due!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(c.due))throw Error('card format');});
+    if(data.backupVersion===2&&!backupObject(data.settings))throw Error('settings format');
+    return {state:normalizeState(data),settings:cleanBackupSettings(data.backupVersion===2?data.settings:null,currentSettings)};
   }
 
   /* ---------- тренажёры: чистые функции ---------- */
@@ -1076,6 +1101,7 @@
   }
 
   var pure = {
+    buildBackup:buildBackup,parseBackup:parseBackup,cleanBackupSettings:cleanBackupSettings,
     vocabularyFamilies:vocabularyFamilies,vocabularySelection:vocabularySelection,vocabularyUnit:vocabularyUnit,vocabularyMatches:vocabularyMatches,vocabularyTokens:vocabularyTokens,vocabularyMemory:vocabularyMemory,vocabularyRecallMode:vocabularyRecallMode,smartVocabulary:smartVocabulary,
     uniqueExplanations:uniqueExplanations,generatedSpeechTip:generatedSpeechTip,trainingTotals:trainingTotals,
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,silentTiles:silentTiles,silentAnswer:silentAnswer,
@@ -1886,9 +1912,10 @@
     h += '</div>';
     h += '<div class="panel"><h2>Тихий режим</h2><p class="muted small">Отключает автоматическое воспроизведение и кнопку микрофона. Озвучка по твоему нажатию остаётся доступной.</p>'+quietToggleHTML()+'</div>';
     h += packsPanelHTML();
-    h += '<div class="panel"><h2>Прогресс</h2><p class="muted small">Прогресс хранится в браузере телефона. Если очистить данные Chrome, он пропадёт — сохраняй копию.</p>' +
+    h += '<div class="panel"><h2>Прогресс</h2><p class="muted small">Прогресс хранится на этом устройстве. При очистке данных или удалении приложения он может пропасть. Копия включает прогресс и настройки; сохраняй её вне приложения.</p>' +
       '<div class="stack"><button class="btn" data-act="report">📋 Отчёт для бади</button><button class="btn" data-act="export">Сохранить копию прогресса</button>' +
       '<label class="btn" style="cursor:pointer">Загрузить копию<input type="file" id="imp" accept="application/json,.json" hidden></label>' +
+      '<button class="btn ghost small" data-act="backup-text">Перенос через текст JSON</button>'+(loadJSON(LS.beforeImport,null)?'<button class="btn ghost small" data-act="backup-undo">Восстановить состояние до импорта</button>':'')+
       '<button class="btn ghost" data-act="reload">Проверить новые карточки</button>' +
       '<button class="btn bad small" data-act="reset">Сбросить весь прогресс</button></div></div>';
     h += '<p class="muted small center">Карточек: ' + cards.length + ' · обновлено ' + esc(meta.updated || '—') + '</p>';
@@ -2689,6 +2716,9 @@
       case 'listen-to-type': if(view==='session'&&session&&session.step==='ask'&&session.queue[0].mode==='listen'){session.queue[0].mode='type';session.queue[0].silent='type';render();}break;
       case 'silent-switch': if(view==='session'&&session&&session.step==='ask'&&session.queue[0].mode==='silentBuild'){session.queue[0].mode='type';session.queue[0].silent='type';render();}break;
       case 'export': exportProgress(); break;
+      case 'backup-text': showBackupText(); break;
+      case 'backup-copy': copyBackupText(); break;
+      case 'backup-undo': restoreBeforeImport(); break;
       case 'reload':
         Promise.all([loadCards(), loadDrills(),loadLexicon()]).then(function (data) {
           baseCards = data[0].cards; meta = data[0]; drillData = data[1];setLexicon(data[2]);
@@ -2708,6 +2738,7 @@
   });
 
   root.addEventListener('submit', function (e) {
+    if(e.target.closest('[data-form="backup-import"]')){e.preventDefault();var t=document.getElementById('backup-input');if(t)applyBackup(t.value);return;}
     if(e.target.closest('[data-form="gloss-add"]')){e.preventDefault();addGlossTranslation();return;}
     if(e.target.closest('[data-form="personal-search"]')){e.preventDefault();personalQuery=document.getElementById('personal-q').value.trim().slice(0,240);personalDraft=null;personalNotice='';pendingKey=null;render();return;}
     if(e.target.closest('[data-form="personal-add"]')){e.preventDefault();submitPersonal();return;}
@@ -2776,36 +2807,54 @@
   }
 
   /* ---------- экспорт / импорт ---------- */
-  function exportProgress() {
+  function backupText(){
     flushEngagement(Date.now(),false);
-    var blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'english-trainer-progress-' + today() + '.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
-    toast('Копия сохранена в «Загрузки»');
+    return JSON.stringify(buildBackup(state,settings),null,1);
   }
-
-  function importProgress(file) {
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var data = JSON.parse(reader.result);
-        if (!data || !data.cards || typeof data.cards !== 'object' || Array.isArray(data.cards)) throw new Error('format');
-        ['cards','days','extra','drills','train','sentence','generated','generatedBuild','generatedType','activity','dialogue','journal','reinforce','coachStats','weak','used','personal','focus','pending','engagement'].forEach(function (k) { if (data[k] != null && (typeof data[k] !== 'object' || Array.isArray(data[k]))) throw new Error('format'); });
-        state = normalizeState(data);
-        resetTracking();refreshStudyCards();
-        saveJSON(LS.progress, state);
-        toast('Прогресс загружен');
-        view = 'home';
-        render();
-      } catch (e) { toast('Файл не подходит'); }
-    };
-    reader.readAsText(file);
+  function exportProgress() {
+    var blob = new Blob([backupText()], {type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='english-trainer-progress-'+today()+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+    toast('Запрошено сохранение файла. Проверь папку загрузок.');
+  }
+  function showBackupText(){
+    var old=document.getElementById('backup-panel');if(old){old.remove();return;}
+    root.insertAdjacentHTML('beforeend','<section id="backup-panel" class="panel"><h2>Перенос между устройствами</h2><p class="small muted">Скопируй JSON в безопасное место. Он содержит личный словарь и историю; не публикуй его.</p><textarea id="backup-output" readonly rows="5"></textarea><button class="btn" data-act="backup-copy">Скопировать копию</button><form data-form="backup-import"><label class="field" for="backup-input">Вставь JSON с другого устройства</label><textarea id="backup-input" rows="5" required></textarea><button type="submit" class="btn primary">Проверить и импортировать</button></form></section>');
+    document.getElementById('backup-output').value=backupText();
+    document.getElementById('backup-panel').scrollIntoView({block:'start'});
+  }
+  function copyBackupText(){
+    var t=document.getElementById('backup-output');if(!t)return;
+    function fallback(){t.focus();t.select();try{if(document.execCommand('copy')){toast('Копия скопирована');return;}}catch(e){}toast('Выдели и скопируй текст вручную');}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(function(){toast('Копия скопирована');},fallback);else fallback();
+  }
+  function applyBackup(raw){
+    var next;try{next=parseBackup(raw,settings);}catch(e){toast('Копия не подходит. Прежний прогресс сохранён.');return false;}
+    var count=Object.keys(next.state.cards).length;
+    if(!window.confirm('Импортировать '+count+' записей прогресса? Текущая копия останется доступна для восстановления.'))return false;
+    flushEngagement(Date.now(),false);
+    var previous=buildBackup(state,settings),oldState=JSON.stringify(state),oldSettings=JSON.stringify(settings);
+    try{
+      localStorage.setItem(LS.beforeImport,JSON.stringify(previous));
+      localStorage.setItem(LS.progress,JSON.stringify(next.state));
+      localStorage.setItem(LS.settings,JSON.stringify(next.settings));
+    }catch(e){
+      try{localStorage.setItem(LS.progress,oldState);localStorage.setItem(LS.settings,oldSettings);}catch(err){}
+      toast('Не удалось записать копию. Не удаляй исходный файл.');return false;
+    }
+    state=next.state;settings=next.settings;view='home';session=null;ts=null;
+    resetTracking();refreshStudyCards();render();toast('Прогресс и настройки загружены');return true;
+  }
+  function restoreBeforeImport(){
+    var previous=loadJSON(LS.beforeImport,null);if(previous)applyBackup(JSON.stringify(previous));
+    else toast('Предыдущей копии нет');
+  }
+  function importProgress(file){
+    if(!file)return;
+    if(file.size>BACKUP_MAX){toast('Файл слишком большой');return;}
+    var reader=new FileReader();reader.onload=function(){applyBackup(String(reader.result));};
+    reader.onerror=function(){toast('Не удалось прочитать файл');};reader.readAsText(file);
   }
 
   /* ---------- запуск ---------- */

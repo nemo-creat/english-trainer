@@ -17,6 +17,7 @@ jobs:
       - run: node tests/regression.js
       - run: node tests/conversation-vocabulary.js
       - run: node tests/families.js
+      - run: node tests/backup.js
   mobile-smoke:
     runs-on: ubuntu-24.04
     steps:

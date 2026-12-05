@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const p=require('../app.js');
+const old={v:1,cards:{'lex-get':{stage:2,due:'2026-12-06',first:'2026-12-04',reps:5}},days:{'2026-12-05':5},personal:{'personal-1':{id:'personal-1',en:'my phrase',ru:'моя фраза',type:'phrase'}},personalSeq:1};
+const prefs={newPerDay:15,rate:0.8,packs:{travel1:false},quiet:true};
+const legacy=p.parseBackup(JSON.stringify(old),prefs);
+assert.deepEqual(legacy.settings,prefs);
+assert.equal(legacy.state.cards['lex-get'].reps,5);
+const full=p.buildBackup(legacy.state,prefs);
+assert.equal(full.backupVersion,2);
+assert.equal(full.v,1);
+const restored=p.parseBackup(JSON.stringify(full),{});
+assert.deepEqual(restored.state,legacy.state);
+assert.deepEqual(restored.settings,prefs);
+for(const input of ['null','[]','{"cards":[]}', '{"cards":{"x":{"stage":8,"due":"bad"}}}','{"cards":{},"backupVersion":999}','{"cards":{},"backupVersion":2,"settings":[]}','{"cards":{},"personal":{"__proto__":{"x":1}}}'])assert.throws(()=>p.parseBackup(input,prefs),input);
+const settings=p.cleanBackupSettings({newPerDay:1000,rate:-1,quiet:'yes',packs:{travel1:false,x:'bad'}});
+assert.equal(settings.newPerDay,10);assert.equal(settings.rate,0.9);assert.equal(settings.quiet,false);assert.deepEqual(settings.packs,{travel1:false});
+console.log('Portable backup v1/v2, settings, personal words and malformed input checks passed');
