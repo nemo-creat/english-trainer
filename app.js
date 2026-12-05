@@ -1001,7 +1001,26 @@
     return {correct:(stats.ok||0)-close,close:close,wrong:stats.bad||0,total:(stats.ok||0)+(stats.bad||0)};
   }
 
+  // Explicit vocabulary filters; daily allowance is shared with the lesson.
+  function vocabularySelection(all, st, day, limit, packs, scope) {
+    var vocab=all.filter(function(c){return (c.type==='word'||c.type==='phrase')&&c.en&&c.ru&&(packOn(c,packs)||c.personal||focused(st,c.id)||st.cards[c.id]);});
+    var weakKeys=new Set(weakList(st.weak).filter(function(x){return x.e.k==='w';}).map(function(x){return vocabKey(x.e.w);}));
+    var active=vocab.filter(function(c){
+      if(scope==='known')return !!st.cards[c.id];
+      if(scope==='weak')return weakKeys.has(vocabKey(c.en)) || !!(st.train[c.id]&&st.train[c.id].bad*2>st.train[c.id].ok);
+      if(scope==='hotel')return c.lesson==='2026-12-05'&&c.pack==='travel1';
+      if(scope&&scope.indexOf('pack:')===0)return c.pack===scope.slice(5);
+      return true;
+    });
+    var seen=active.filter(function(c){return !!st.cards[c.id];});
+    var due=seen.filter(function(c){return st.cards[c.id].due<=day;}).sort(function(a,b){return Number(focused(st,b.id))-Number(focused(st,a.id))||st.cards[a.id].due.localeCompare(st.cards[b.id].due)||st.cards[a.id].stage-st.cards[b.id].stage;});
+    var fresh=interleaveFresh(active.filter(function(c){return !st.cards[c.id]&&(packOn(c,packs)||c.personal||focused(st,c.id));}),st);
+    var used=all.filter(function(c){return st.cards[c.id]&&st.cards[c.id].first===day;}).length;
+    return {active:active,seen:seen,due:due,fresh:fresh,room:Math.max(0,limit-used),quiz:scope==='weak'?active:seen};
+  }
+
   var pure = {
+    vocabularySelection:vocabularySelection,
     uniqueExplanations:uniqueExplanations,generatedSpeechTip:generatedSpeechTip,trainingTotals:trainingTotals,
     shuffle: shuffle, pickWeighted: pickWeighted, makeChoices: makeChoices, makeTiles: makeTiles,silentTiles:silentTiles,silentAnswer:silentAnswer,
     sentenceTasks: sentenceTasks, extendedSentenceTasks:extendedSentenceTasks, selectSentenceTasks: selectSentenceTasks,
@@ -1030,12 +1049,13 @@
   var libQuery = '', personalQuery='', personalDraft=null, personalNotice='', pendingKey=null;
   var drillData = { chapters: {}, drills: [] };
   var ts = null; // сессия тренажёра
+  var vocabularyScope='all';
 
 
   // Track only foreground, recently-interacted-with study screens. Render never resets the idle clock.
   var engagementTracker=null;
   function studyScreen(){
-    return (view==='session'&&session&&session.queue.length>0)||(view==='tsession'&&ts&&ts.items.length>0)||view==='coach'||view==='library'||view==='personal';
+    return (view==='session'&&session&&session.queue.length>0)||(view==='tsession'&&ts&&ts.items.length>0)||view==='coach'||view==='library'||view==='personal'||view==='words';
   }
   function visibleNow(){return document.visibilityState!=='hidden';}
   function flushEngagement(now,allowVisit){
@@ -1270,7 +1290,7 @@
     return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(UI_ICONS[name]||'')+'</svg>';
   }
   function bottomNavHTML() {
-    var group=({home:'home',plan:'home',personal:'library',train:'train',dialogues:'train',phone:'train',sentences:'train',library:'library',skills:'skills',journal:'skills',report:'skills',settings:'home'})[view];
+    var group=({home:'home',plan:'home',personal:'library',train:'train',words:'train',grammar:'train',dialogues:'train',phone:'train',sentences:'train',library:'library',skills:'skills',journal:'skills',report:'skills',settings:'home'})[view];
     if(!group)return '';
     return '<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-inner">'+[
       ['home','home','Урок'],['train','practice','Практика'],['library','book','Словарь'],['skills','chart','Прогресс']
@@ -1304,6 +1324,34 @@
   }
   function sentencesPageHTML() {
     return headerPage('Предложения')+'<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря: утверждения, отрицания, вопросы в Present Simple.</p><div class="stack"><button class="btn primary" data-act="tstart" data-kind="generatedBuild">'+uiIcon('puzzle')+' Собрать из слов</button><button class="btn" data-act="tstart" data-kind="generatedType">'+uiIcon('keyboard')+' Написать самостоятельно</button><button class="btn" data-act="tstart" data-kind="sentence">Собрать готовые фразы</button></div></div>';
+  }
+
+  function vocabularyData(scope){
+    return vocabularySelection(cards,state,today(),settings.newPerDay+(state.extra[today()]||0),settings.packs,scope||vocabularyScope);
+  }
+  function wordsPageHTML(){
+    var v=vocabularyData(), scopes=[['all','Все'],['known','Знакомые'],['weak','Проблемные'],['hotel','Отель · 5 декабря']];
+    Object.keys(meta.packs||{}).forEach(function(k){scopes.push(['pack:'+k,meta.packs[k].title]);});
+    var h=headerPage('Слова')+quietToggleHTML()+'<div class="panel"><h2>Учить и повторять</h2><p class="muted small">Слова и выражения: сначала знакомимся, затем вспоминаем по памяти. Повторения сохраняются в общем прогрессе.</p><div class="stack">';
+    h+='<button class="btn primary split" data-act="word-learn" data-mode="fresh"'+(!v.fresh.length||!v.room?' disabled':'')+'><span>Новые слова</span><span class="chip">'+Math.min(5,v.fresh.length,v.room)+'</span></button>';
+    h+='<button class="btn split" data-act="word-learn" data-mode="due"'+(!v.due.length?' disabled':'')+'><span>Повторить сегодня</span><span class="chip">'+v.due.length+'</span></button>';
+    h+='<button class="btn split" data-act="word-learn" data-mode="seen"'+(!v.seen.length?' disabled':'')+'><span>Повторить знакомые сейчас</span><span class="chip">'+v.seen.length+'</span></button></div><p class="small muted">Доступно новых сегодня: '+v.room+' · в выбранном наборе ещё '+v.fresh.length+' новых.</p>';
+    if(!v.room&&v.fresh.length)h+='<button class="btn ghost small" data-act="extra">+ Ещё 10 новых на сегодня</button>';
+    h+='</div><div class="panel"><h2>Какой набор учим?</h2><div class="stack">';
+    scopes.forEach(function(s){var n=vocabularyData(s[0]).active.length;h+='<button class="btn split '+(vocabularyScope===s[0]?'primary':'ghost')+'" data-act="word-scope" data-scope="'+esc(s[0])+'" aria-pressed="'+(vocabularyScope===s[0]?'true':'false')+'"><span>'+esc(s[1])+'</span><span class="chip">'+n+'</span></button>';});
+    h+='</div></div><div class="panel"><h2>Проверка памяти · '+v.quiz.length+'</h2><p class="muted small">'+(vocabularyScope==='weak'?'Слова с ошибками.':'Тренируем уже встречавшиеся слова и выражения из выбранного набора. Сначала открой новые карточки, чтобы они появились здесь.')+' Результаты упражнений не меняют интервалы карточек.</p><div class="stack">';
+    WORD_KINDS.filter(function(k){return k.kind!=='sentence'&&(!k.needTts||ttsOk);}).forEach(function(k){
+      var count=k.kind==='assemble'?v.quiz.filter(assembleOk).length:v.quiz.length;
+      h+='<button class="btn split" data-act="word-quiz" data-kind="'+k.kind+'"'+(count<(k.kind==='pairs'?3:1)?' disabled':'')+'><span>'+k.icon+' '+esc(k.title)+'</span></button><div class="muted small" style="margin-top:-4px">'+esc(k.sub)+'</div>';
+    });
+    return h+'</div></div><div class="stack"><button class="btn" data-act="personal">+ Мои слова</button><button class="btn ghost" data-act="library">Открыть общий словарь</button></div>';
+  }
+  function startVocabulary(mode){
+    var v=vocabularyData(),chosen=mode==='fresh'?v.fresh.slice(0,Math.min(5,v.room)):mode==='due'?v.due.slice(0,10):mode==='seen'?pickWeighted(v.seen,state.train,10):[];
+    if(!chosen.length){toast('В выбранном наборе пока нет карточек для этого режима');return;}
+    var day=today();
+    session={queue:chosen.map(function(c){return {card:c,mode:modeFor(c,state.cards[c.id],day,ttsOk),tries:0,activityKind:state.cards[c.id]?'review':'fresh'};}),total:chosen.length,done:0,step:'ask',result:null,stats:{good:0,easy:0,again:0},back:'words'};
+    view='session';render();
   }
 
   function headerPage(title) {return '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button><h2 style="margin:0">'+esc(title)+'</h2><span></span></div>';}
@@ -1382,16 +1430,17 @@
     h+=quietToggleHTML();
     var headline=next?'Шаг за шагом к разговорному английскому':done===rows.length?'План практики выполнен!':'Продолжим в удобном темпе';
     h+='<section class="lesson-hero"><div class="hero-top"><span class="eyebrow">УРОК НА СЕГОДНЯ</span><span class="hero-pill">'+done+'/'+rows.length+' блоков</span></div><h2>'+headline+'</h2><div class="hero-progress" role="progressbar" aria-label="Блоки урока" aria-valuemin="0" aria-valuemax="'+rows.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/rows.length*100)+'%"></i></div><div class="hero-next">'+(next?'Следующий шаг: '+esc(next.title):!live?'Живой разговор и журнал доступны в плане.':'Можно разобрать ошибки или повторить материал.')+'</div><button class="btn primary hero-cta" data-act="continue">'+(next?'Продолжить обучение':'Открыть план дня')+uiIcon('arrow')+'</button>'+(next?'<button class="hero-link" data-act="plan">Весь план дня</button>':'')+'</section>';
+    h+='<div class="section-heading"><h2>Что учим?</h2></div><div class="shortcut-grid">'+
+      shortcut('book','Слова',vocabularyData('all').due.length+' к повторению · учить новые','words')+
+      shortcut('puzzle','Предложения','Собирай и пиши','sentences')+
+      shortcut('practice','Грамматика','Правила и упражнения','grammar')+
+      shortcut('chat','Диалоги','Реальные ситуации','dialogues')+'</div>';
     h+='<button class="personal-quick" data-act="personal"><span class="personal-plus">+</span><span><b>Мне не хватило слова</b><small>Добавить или вернуть в повторение</small></span>'+uiIcon('arrow')+'</button>';
     h+='<div class="section-heading"><h2>Твой прогресс</h2><button data-act="skills" class="text-link">Подробнее '+uiIcon('arrow')+'</button></div><div class="mini-stats">'+[
       ['book',familiar,'Знакомых слов и фраз'],['repeat',queue.due.length,'К повторению'],['spark',queue.fresh.length,'Новых сегодня']
     ].map(function(x){return '<div class="mini-stat">'+uiIcon(x[0])+'<strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>';}).join('')+'</div>';
     h+=timeStatsHTML(false);
-    h+='<div class="section-heading"><h2>Быстрая практика</h2></div><div class="shortcut-grid">'+
-      shortcut('puzzle','Предложения','Собирай и пиши','sentences')+
-      shortcut('chat','Диалоги','Реальные ситуации','dialogues')+
-      (meta.packs&&meta.packs.samsung1?shortcut('phone','Samsung / Android','Интерфейс телефона','phone'):'')+
-      shortcut('target','Мои ошибки',weak?weak+' слабых мест':'Пока нет слабых мест','tstart','weak',!weak)+'</div>';
+    h+='<div class="home-links"><button class="btn ghost small" data-act="phone">Samsung / Android</button><button class="btn ghost small" data-act="tstart" data-kind="weak"'+(!weak?' disabled':'')+'>Мои ошибки · '+weak+'</button></div>';
     h+='<div class="home-links"><button class="btn ghost small" data-act="journal">'+uiIcon('journal')+' Журнал занятий</button><button class="btn ghost small" data-act="report">Отчёт для бади</button></div></main>';
     return h;
   }
@@ -1529,7 +1578,7 @@
     var answered=session.step==='result'&&session.result&&(session.result.status==='ok'||session.result.status==='close');
     var complete=resultProgress(session.done,session.total,!!answered);
     var pct = Math.round((complete / session.total) * 100);
-    var h = '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Выйти">✕</button>' +
+    var h = '<div class="topbar"><button class="icon-btn" data-act="'+(session.back||'home')+'" aria-label="Выйти">✕</button>' +
       '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="badge" aria-label="Завершено карточек">' + complete + '/' + session.total + '</div></div>';
 
@@ -1606,7 +1655,7 @@
     cards.forEach(function(c){var r=state.cards[c.id];if(!r)return;if(r.due<=day)todayCount++;else if(r.due<=tomorrow)tomorrowCount++;});
     return summaryHero('Карточки пройдены','Каждое повторение помогает запоминать.',[[session.done,'Карточек'],[stats.good+stats.easy,'Успешных оценок'],[stats.again,'Повторных попыток']])+
       '<section class="panel"><h2>Следующие повторения</h2><div class="line"><span>Осталось на сегодня</span><b>'+todayCount+'</b></div><div class="line"><span>Добавятся завтра</span><b>'+tomorrowCount+'</b></div><p class="small muted">Одна карточка может повторяться несколько раз. Оценки включают и самооценку при изучении новых слов.</p></section>'+
-      '<div class="stack"><button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button><button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
+      '<div class="stack">'+(session.back==='words'?'<button class="btn primary" data-act="words">Продолжить изучение слов '+uiIcon('arrow')+'</button>':'<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>')+'<button class="btn ghost" data-act="home">На главную</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
   }
 
   function personalHTML(){
@@ -1771,6 +1820,8 @@
     else if (view === 'settings') root.innerHTML = settingsHTML();
     else if (view === 'report') root.innerHTML = reportHTML();
     else if (view === 'train') root.innerHTML = trainHTML();
+    else if (view === 'grammar') root.innerHTML = trainHTML(true);
+    else if (view === 'words') root.innerHTML = wordsPageHTML();
     else if (view === 'tsession') { root.innerHTML = tsessionHTML(); afterTsessionRender(); }
     var nav=bottomNavHTML(); if(nav)root.innerHTML+=nav;
     if(root.classList)root.classList.toggle('has-nav',!!nav);
@@ -2051,7 +2102,8 @@
       if (kind === 'chapter') list = list.filter(function (d) { return String(d.ch) === String(ch); });
       var eligible=untried(list);if(daily&&!eligible.length&&kind==='chapter')eligible=untried(drillData.drills);items = pickWeighted(eligible, state.drills, goal).map(drillItem);
     } else {
-      var src = wordSource(), pool = wordPool();
+      var scoped=typeof ch==='string'&&ch.indexOf('words:')===0;
+      var src = scoped?vocabularyData(ch.slice(6)).quiz:wordSource(), pool = wordPool();
       if (kind === 'assemble') src = src.filter(assembleOk);
       if (kind === 'sentence') {
         src = pool.filter(function (c) { return (c.ex && c.exRu) || c.type === 'phrase'; });
@@ -2264,11 +2316,12 @@
     return h;
   }
 
-  function trainHTML() {
+  function trainHTML(grammarOnly) {
     var h = '<div class="topbar"><button class="icon-btn" data-act="home" aria-label="Назад">←</button>' +
-      '<div style="flex:1"><h1>Тренажёры</h1><div class="muted small">Отдельно от карточек: прогресс карточек не меняется</div></div></div>';
+      '<div style="flex:1"><h1>'+(grammarOnly?'Грамматика':'Тренажёры')+'</h1><div class="muted small">Отдельно от карточек: прогресс карточек не меняется</div></div></div>';
 
-    h += weakPanelHTML();
+    if(!grammarOnly)h+='<div class="shortcut-grid">'+shortcut('book','Слова','Учить и повторять','words')+shortcut('puzzle','Предложения','Собрать и написать','sentences')+shortcut('practice','Грамматика','Правила','grammar')+shortcut('chat','Диалоги','Практика общения','dialogues')+'</div>';
+    if(!grammarOnly)h += weakPanelHTML();
     h += '<button class="btn" data-act="report" style="margin-bottom:12px">📋 Отчёт для бади</button>';
     var drills = drillData.drills || [];
     var cs = chapterStats(drills, state.drills);
@@ -2290,6 +2343,7 @@
       h += '</div></div>';
     }
 
+    if(grammarOnly)return h;
     h += '<div class="panel"><h2>Строю предложение</h2><p class="muted small">Новые комбинации из словаря. Present Simple: утверждения, отрицания, вопросы. Приоритет знакомым словам и ошибкам; добавляем новую лексику.</p><div class="stack">' +
       '<button class="btn primary" data-act="tstart" data-kind="generatedBuild">🧩 Собрать из слов</button>' +
       '<button class="btn" data-act="tstart" data-kind="generatedType">⌨️ Написать самостоятельно</button></div></div>';
@@ -2323,7 +2377,7 @@
     var asking = ts.step === 'ask';
     var complete=resultProgress(ts.done,ts.total,!asking);
     var pct = Math.round((complete / ts.total) * 100);
-    var h = '<div class="topbar"><button class="icon-btn" data-act="train" aria-label="Выйти">✕</button>' +
+    var h = '<div class="topbar"><button class="icon-btn" data-act="'+(String(ts.ch||'').indexOf('words:')===0?'words':'train')+'" aria-label="Выйти">✕</button>' +
       '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="badge" aria-label="Выполнено заданий">' + complete + '/' + ts.total + '</div></div>';
 
@@ -2435,7 +2489,7 @@
     var h=summaryHero((pairs?'Найдено пар: ':'Выполнено заданий: ')+a.total,review.length?'Ошибки — часть обучения. Закрепим то, что пока трудно.':'Хорошая работа! Продолжай в своём темпе.',[[a.correct,'Верно'],[a.close,'Почти верно'],[a.wrong,'На повторение']]);
     h+='<div class="stack finish-actions">'+(review.length?'<button class="btn primary" data-act="tretry">Закрепить ошибки · '+review.length+'</button><button class="btn" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>':'<button class="btn primary" data-act="continue">Продолжить обучение '+uiIcon('arrow')+'</button>')+'</div>';
     if(review.length){h+='<div class="section-heading"><h2>Над чем поработать</h2></div>';review.forEach(function(it){h+=summaryError(it);});}
-    h+='<div class="stack"><button class="btn ghost" data-act="tstart" data-kind="'+esc(ts.kind)+'" data-ch="'+esc(ts.ch||'')+'">Новая тренировка этого типа</button><button class="btn ghost" data-act="train">В меню тренажёров</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
+    h+='<div class="stack"><button class="btn ghost" data-act="tstart" data-kind="'+esc(ts.kind)+'" data-ch="'+esc(ts.ch||'')+'">Новая тренировка этого типа</button><button class="btn ghost" data-act="'+(String(ts.ch||'').indexOf('words:')===0?'words':'train')+'">'+(String(ts.ch||'').indexOf('words:')===0?'К словам':'В меню тренажёров')+'</button><button class="btn ghost small" data-act="plan">К плану дня</button></div>';
     return h;
   }
 
@@ -2469,8 +2523,11 @@
       case 'word-close': closeWordGloss(); break;
       case 'daily-review': startSession('review'); break;
       case 'daily-fresh': startSession('fresh'); break;
+      case 'word-scope': vocabularyScope=el.getAttribute('data-scope')||'all'; render(); break;
+      case 'word-learn': startVocabulary(el.getAttribute('data-mode')); break;
+      case 'word-quiz': startTraining(el.getAttribute('data-kind'),'words:'+vocabularyScope); break;
       case 'pack-learn': startSession('pack',el.getAttribute('data-packid')); break;
-      case 'plan': case 'skills': case 'dialogues': case 'journal': case 'phone': case 'sentences': view=act; session=null; ts=null; render(); break;
+      case 'plan': case 'skills': case 'dialogues': case 'journal': case 'phone': case 'sentences': case 'words': case 'grammar': view=act; session=null; ts=null; render(); break;
       case 'extra':
         state.extra[today()] = (state.extra[today()] || 0) + 10;
         saveJSON(LS.progress, state);
@@ -2626,10 +2683,10 @@
 
   /* ---------- запуск ---------- */
   initTracking();
-  loadDrills().then(function (d) { drillData = d; if (view === 'train') render(); });
+  loadDrills().then(function (d) { drillData = d; if (view === 'train'||view==='grammar') render(); });
   loadCards()
     .then(function (data) { baseCards=data.cards; refreshStudyCards(); meta = data; render(); return loadLexicon(); })
-    .then(function(d){if(d){setLexicon(d);if(view==='home'||view==='library'||view==='personal')render();}})
+    .then(function(d){if(d){setLexicon(d);if(view==='home'||view==='library'||view==='personal'||view==='words')render();}})
     .catch(function () {
       root.innerHTML = '<div class="panel center"><h2>Нет карточек</h2><p class="muted">Не удалось загрузить cards.json. Открой приложение с интернетом один раз.</p></div>';
     });

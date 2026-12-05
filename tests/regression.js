@@ -278,3 +278,20 @@ for(const phrase of ['Can I have a cold coffee with sugar?','Can I have a hot co
  assert.equal(p.checkText(phrase,[coffee.en].concat(coffee.alts),false),'bad',phrase);
 assert.equal(p.checkText('Can I pay by card please',['Can I pay by card?'],false),'ok');
 assert.equal(p.checkText('Can I pay by cash please',['Can I pay by card?'],false),'bad');
+
+ 
+// Dedicated vocabulary selection: no grammar, stable progress IDs, daily cap and hotel context.
+const vs=p.normalizeState({cards:{'lex-floor':{stage:2,due:'2026-12-05',first:'2026-12-04'},'lex-towel':{stage:1,due:'2026-12-06',first:'2026-12-05'},'r-ing':{stage:1,due:'2026-12-05',first:'2026-12-05'}},weak:{'w:floor':{k:'w',w:'floor',bad:1,ok:0,last:'2026-12-05'}}});
+const vday='2026-12-05';
+const vh=p.vocabularySelection(cards,vs,vday,5,{},'hotel');
+assert.equal(vh.room,3);
+assert.ok(vh.active.length>=40);
+assert.ok(vh.active.every(c=>c.lesson==='2026-12-05'&&c.pack==='travel1'&&(c.type==='word'||c.type==='phrase')));
+assert.deepEqual(vh.due.map(c=>c.id),['lex-floor']);
+assert.ok(vh.quiz.every(c=>vs.cards[c.id]));
+assert.ok(vh.fresh.every(c=>!vs.cards[c.id]));
+assert.ok(p.vocabularySelection(cards,vs,vday,5,{},'weak').quiz.some(c=>c.id==='lex-floor'));
+assert.ok(p.vocabularySelection(cards,vs,vday,5,{},'known').active.every(c=>vs.cards[c.id]));
+assert.equal(p.vocabularySelection(cards,vs,vday,2,{},'all').room,0);
+assert.ok(p.vocabularySelection(cards,vs,vday,5,{travel1:false},'hotel').fresh.length===0);
+console.log('Vocabulary filters and shared daily allowance passed');
