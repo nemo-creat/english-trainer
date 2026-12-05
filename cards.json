@@ -5696,6 +5696,384 @@
       "pack": "core1",
       "en": "copy and paste",
       "ru": "копировать и вставить"
+    },
+    {
+      "id": "lex-laundry",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "laundry",
+      "ru": "стирка, бельё",
+      "ex": "The hotel offers a laundry service.",
+      "exRu": "В отеле есть услуга стирки."
+    },
+    {
+      "id": "lex-call",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "call",
+      "ru": "звонить, вызывать",
+      "ex": "Please call Guest Services.",
+      "exRu": "Пожалуйста, позвоните в службу обслуживания гостей."
+    },
+    {
+      "id": "lex-guest",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "guest",
+      "ru": "гость, постоялец",
+      "ex": "The guest is in the room.",
+      "exRu": "Гость находится в номере."
+    },
+    {
+      "id": "lex-service",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "service",
+      "ru": "услуга, обслуживание",
+      "ex": "We need a laundry service.",
+      "exRu": "Нам нужна услуга стирки."
+    },
+    {
+      "id": "lex-collect",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "collect",
+      "ru": "забирать, собирать",
+      "ex": "We will collect your clothes.",
+      "exRu": "Мы заберём вашу одежду."
+    },
+    {
+      "id": "hotel-w-item",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "item",
+      "ru": "предмет, вещь, единица товара",
+      "ex": "How many items are in the bag?",
+      "exRu": "Сколько вещей в пакете?",
+      "forms": {
+        "plural": "items"
+      }
+    },
+    {
+      "id": "hotel-w-simply",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "simply",
+      "ru": "просто, всего лишь",
+      "ex": "Simply leave the bag in your room.",
+      "exRu": "Просто оставьте пакет в номере."
+    },
+    {
+      "id": "hotel-w-list",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "list",
+      "ru": "список, перечень",
+      "ex": "Please fill in this list.",
+      "exRu": "Пожалуйста, заполните этот список."
+    },
+    {
+      "id": "lex-clothes",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "clothes",
+      "ru": "одежда",
+      "ex": "My clothes are wet.",
+      "exRu": "Моя одежда мокрая."
+    },
+    {
+      "id": "hotel-w-provide",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "provide",
+      "ru": "предоставлять, обеспечивать",
+      "ex": "The hotel provides a laundry bag.",
+      "exRu": "Отель предоставляет пакет для белья.",
+      "forms": {
+        "third": "provides",
+        "past": "provided",
+        "participle": "provided",
+        "ing": "providing"
+      }
+    },
+    {
+      "id": "lex-outside",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "outside",
+      "ru": "снаружи, за пределами",
+      "ex": "Do not leave the bag outside.",
+      "exRu": "Не оставляйте пакет снаружи."
+    },
+    {
+      "id": "lex-room",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "room",
+      "ru": "комната, гостиничный номер",
+      "ex": "Please leave it in your room.",
+      "exRu": "Пожалуйста, оставьте это в своём номере."
+    },
+    {
+      "id": "lex-before",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "before",
+      "ru": "до, перед",
+      "ex": "Call before five.",
+      "exRu": "Позвоните до пяти."
+    },
+    {
+      "id": "lex-delivery",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "delivery",
+      "ru": "доставка",
+      "ex": "Delivery is tomorrow.",
+      "exRu": "Доставка завтра."
+    },
+    {
+      "id": "lex-next",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "next",
+      "ru": "следующий",
+      "ex": "See you next week.",
+      "exRu": "Увидимся на следующей неделе."
+    },
+    {
+      "id": "lex-day",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "day",
+      "ru": "день",
+      "ex": "It takes one day.",
+      "exRu": "Это занимает один день."
+    },
+    {
+      "id": "lex-wash",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "wash",
+      "ru": "мыть, стирать",
+      "ex": "Can you wash my clothes?",
+      "exRu": "Можете постирать мою одежду?"
+    },
+    {
+      "id": "lex-dry",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "dry",
+      "ru": "сухой; сушить",
+      "ex": "Please dry my clothes.",
+      "exRu": "Пожалуйста, высушите мою одежду."
+    },
+    {
+      "id": "hotel-w-press",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "press",
+      "ru": "гладить; нажимать",
+      "ex": "Can you press this shirt?",
+      "exRu": "Можете погладить эту рубашку?",
+      "forms": {
+        "third": "presses",
+        "past": "pressed",
+        "participle": "pressed",
+        "ing": "pressing"
+      }
+    },
+    {
+      "id": "lex-count",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "count",
+      "ru": "считать; количество",
+      "ex": "Check the item count.",
+      "exRu": "Проверьте количество вещей."
+    },
+    {
+      "id": "lex-price",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "price",
+      "ru": "цена",
+      "ex": "What is the price?",
+      "exRu": "Какая цена?"
+    },
+    {
+      "id": "lex-amount",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "amount",
+      "ru": "сумма, количество",
+      "ex": "What is the total amount?",
+      "exRu": "Какова общая сумма?"
+    },
+    {
+      "id": "laundry-laundry-service",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "laundry service",
+      "ru": "услуга стирки, прачечная"
+    },
+    {
+      "id": "laundry-guest-services",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "Guest Services",
+      "ru": "служба обслуживания гостей"
+    },
+    {
+      "id": "laundry-collect-items",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "collect items",
+      "ru": "забирать вещи"
+    },
+    {
+      "id": "laundry-we-will-collect",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "we will collect",
+      "ru": "мы заберём…"
+    },
+    {
+      "id": "laundry-simply-leave",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "simply leave",
+      "ru": "просто оставьте…"
+    },
+    {
+      "id": "laundry-this-list",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "this list",
+      "ru": "этот список"
+    },
+    {
+      "id": "laundry-the-provided-bag",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "the provided bag",
+      "ru": "предоставленный пакет"
+    },
+    {
+      "id": "laundry-in-the-bag",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "in the bag",
+      "ru": "в пакете"
+    },
+    {
+      "id": "laundry-outside-your-room",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "outside your room",
+      "ru": "за пределами вашего номера"
+    },
+    {
+      "id": "laundry-do-not-leave",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "do not leave",
+      "ru": "не оставляйте… / не уходите"
+    },
+    {
+      "id": "laundry-call-before",
+      "type": "phrase",
+      "unit": "pattern",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "call before",
+      "ru": "позвоните до…"
+    },
+    {
+      "id": "laundry-next-day",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "next day",
+      "ru": "на следующий день"
+    },
+    {
+      "id": "laundry-wash-and-dry",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "wash and dry",
+      "ru": "постирать и высушить; стирка и сушка"
+    },
+    {
+      "id": "laundry-guest-count",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "guest count",
+      "ru": "количество вещей по подсчёту гостя"
+    },
+    {
+      "id": "laundry-hotel-count",
+      "type": "phrase",
+      "unit": "chunk",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "hotel count",
+      "ru": "количество вещей по подсчёту отеля"
+    },
+    {
+      "id": "laundry-pressing",
+      "type": "word",
+      "lesson": "2026-12-05",
+      "pack": "travel1",
+      "en": "pressing",
+      "ru": "глажка (одежды)"
     }
   ],
   "packs": {
