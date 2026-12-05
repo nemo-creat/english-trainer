@@ -39,7 +39,29 @@ jobs:
       - name: Generate Android project
         run: |
           if [ ! -d android ]; then npm run android:add; fi
-      - run: npm run android:debug
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK (retry only transient repository errors)
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if npm run android:debug 2>&1 | tee "$RUNNER_TEMP/android-build.log"; then
+              exit 0
+            fi
+            if ! grep -Eq 'status code (429|502|503|504)|Read timed out|Connection reset' "$RUNNER_TEMP/android-build.log"; then
+              exit 1
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Transient repository failure; retrying after backoff"
+            sleep "$((attempt * 45))"
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: android-build-diagnostics
+          path: ${{ runner.temp }}/android-build.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify APK includes local learning assets
         run: |
           python3 - <<'PY'
