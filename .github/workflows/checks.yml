@@ -17,3 +17,13 @@ jobs:
       - run: node tests/regression.js
       - run: node tests/conversation-vocabulary.js
       - run: node tests/families.js
+  mobile-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/mobile-smoke.js
