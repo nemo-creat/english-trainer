@@ -1,0 +1,88 @@
+name: Android alpha APK
+on:
+  push:
+    branches:
+      - 'dev/android-*'
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'scripts/**'
+      - 'android/**'
+      - 'app.js'
+      - 'lexicon.json'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Setup Android command-line tools
+        uses: android-actions/setup-android@v4.0.3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Install pinned direct dependencies
+        run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:web
+      - name: Generate Android project
+        run: |
+          if [ ! -d android ]; then npm run android:add; fi
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK (retry only transient repository errors)
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if npm run android:debug 2>&1 | tee "$RUNNER_TEMP/android-build.log"; then
+              exit 0
+            fi
+            if ! grep -Eq 'status code (429|502|503|504)|Read timed out|Connection reset' "$RUNNER_TEMP/android-build.log"; then
+              exit 1
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Transient repository failure; retrying after backoff"
+            sleep "$((attempt * 45))"
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: android-build-diagnostics
+          path: ${{ runner.temp }}/android-build.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Verify APK includes local learning assets
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          p = Path('android/app/build/outputs/apk/debug/app-debug.apk')
+          assert p.is_file()
+          with ZipFile(p) as z:
+              for f in ['index.html','app.js','style.css','lexicon.json','cards.json','drills.json']:
+                  assert 'assets/public/'+f in z.namelist(), f
+          print('APK verified:',p,p.stat().st_size,'bytes')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-trainer-android-alpha-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 30
